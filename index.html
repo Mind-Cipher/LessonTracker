@@ -276,6 +276,7 @@
   .sendTo strong{color:var(--navy)}
   .warnTxt{color:#a07a2e;font-weight:600}
   .sendHint{flex-basis:100%;font-size:12px;color:var(--faint);line-height:1.4}
+  .toLeave{font-size:12px;white-space:nowrap;margin-right:2px}
   /* iPhones and iPads give date and time boxes a minimum width and ignore the
      page's sizing, so they spill out of their column. Keep them in line. */
   input[type="date"], input[type="time"]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;
@@ -524,19 +525,31 @@ function leaveRow(l){
     (l.note ? '<span class="lnote">'+esc(l.note)+"</span>" : "")+"</span>"+
     '<button class="xbtn" onclick="delLeave(\''+l.id+'\')" title="Remove">'+I.x+"</button></div>";
 }
-function openLeave(d){
-  ui.leaveFor = d; renderPage();
+function openLeave(d, replaceId){
+  ui.leaveFor = d; ui.replaceLesson = replaceId || null; renderPage();
   setTimeout(() => { const el = document.getElementById("leavePanel"); if(el) el.scrollIntoView({ block:"nearest", behavior:"smooth" }); }, 30);
 }
-function closeLeave(){ ui.leaveFor = null; renderPage(); }
+// turn a recorded lesson (not yet invoiced) into a leave day
+function lessonToLeave(lid){
+  const s = getSel(); if(!s) return;
+  const idx = s.lessons.findIndex(l => l.id === lid); if(idx < 0) return;
+  if(idx < invoicedTo(s)){ toast("That lesson is on an invoice — delete the invoice first"); return; }
+  openLeave(s.lessons[idx].date, lid);
+}
+function closeLeave(){ ui.leaveFor = null; ui.replaceLesson = null; renderPage(); }
 function saveLeave(reason){
   const s = getSel(); if(!s || !ui.leaveFor) return;
   const d = ui.leaveFor;
-  if(s.lessons.some(l => l.date === d)){ toast("There's already a lesson on that day — remove it first"); return; }
+  const les = s.lessons.find(l => l.date === d);
+  if(les){
+    if(ui.replaceLesson !== les.id){ toast("There's a lesson recorded that day — use Make leave on it instead"); return; }
+    if(s.lessons.indexOf(les) < invoicedTo(s)){ toast("That lesson is on an invoice — delete the invoice first"); return; }
+    s.lessons = s.lessons.filter(l => l.id !== les.id);      // the lesson becomes a leave day
+  }
   const note = ((document.getElementById("leaveNote") || {}).value || "").trim();
   s.leaves = (s.leaves || []).filter(l => l.date !== d).concat([{ id: uid(), date: d, reason, note }]);
-  ui.leaveFor = null; save(); render();
-  toast("Leave recorded for " + fmtDate(d));
+  ui.leaveFor = null; ui.replaceLesson = null; save(); render();
+  toast((les ? "Changed to leave: " : "Leave recorded for ") + fmtDate(d));
 }
 function delLeave(id){
   const s = getSel(); if(!s) return;
@@ -1021,7 +1034,8 @@ function renderPage(){
       '<button class="leaveBtn" onclick="openLeave(\''+todayISO()+'\')">Mark leave today</button>';
 
   if(ui.leaveFor){
-    h += '<div class="leavePanel" id="leavePanel"><div class="lpHead">Leave on '+fmtDate(ui.leaveFor)+" — choose a reason</div>"+
+    h += '<div class="leavePanel" id="leavePanel"><div class="lpHead">'+
+      (ui.replaceLesson ? "Change the lesson on "+fmtDate(ui.leaveFor)+" to leave" : "Leave on "+fmtDate(ui.leaveFor))+" — choose a reason</div>"+
       '<input class="tinp" id="leaveNote" placeholder="Note (optional)" style="width:100%">'+
       '<div class="lpChips">'+LEAVE_REASONS.map(r => '<button class="chip" onclick="saveLeave(\''+r+'\')">'+r+"</button>").join("")+"</div>"+
       '<button class="link" onclick="closeLeave()">Cancel</button></div>';
@@ -1038,7 +1052,8 @@ function renderPage(){
   const lrow = (l, n, locked) =>
     '<div class="lrow"><span class="lnum">#'+n+'</span><span class="ldate">'+fmtDate(l.date)+
       (l.makeup ? '<span class="mtag">make-up</span>' : "")+"</span>"+
-      (locked ? "" : '<button class="xbtn" onclick="delLesson(\''+l.id+'\')" title="Remove">'+I.x+"</button>")+"</div>";
+      (locked ? "" : '<button class="link toLeave" onclick="lessonToLeave(\''+l.id+'\')">Make leave</button>'+
+        '<button class="xbtn" onclick="delLesson(\''+l.id+'\')" title="Remove">'+I.x+"</button>")+"</div>";
 
   // current cycle — open, with the invoice actions for it
   // leave days already on an invoice go to Leave history; later ones wait in the current cycle
@@ -1164,10 +1179,11 @@ function backfillPanel(s){
       '<button class="link" onclick="setAll(1)">Select all</button>'+
       '<button class="link" onclick="setAll(0)">Clear</button></span></div>'+
     '<div id="bfBody">'+backfillBody(s)+'</div>'+
-    '<div class="manual"><span class="small">Or add any date manually</span>'+
-      '<div style="display:flex;gap:10px;margin-top:8px">'+
-        '<input class="tinp" style="flex:1" type="date" value="'+ui.bDate+'" onchange="ui.bDate=this.value">'+
-        '<button class="btn primary" onclick="addManual()">Add date</button></div></div></div>';
+    '<div class="manual"><span class="small">Or add any date — as a lesson or as a leave day</span>'+
+      '<div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">'+
+        '<input class="tinp" style="flex:1;min-width:140px" type="date" value="'+ui.bDate+'" onchange="ui.bDate=this.value">'+
+        '<button class="btn primary" onclick="addManual()">Add date</button>'+
+        '<button class="btn" onclick="openLeave(ui.bDate)">Add as leave</button></div></div></div>';
 }
 
 function backfillBody(s){
