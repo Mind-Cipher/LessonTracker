@@ -22,6 +22,7 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%}
+  html,body{overflow-x:hidden;max-width:100%}      /* the page never slides sideways on a phone */
   body{font-family:'Helvetica Neue',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
     background:var(--cream);color:var(--navy);display:flex;flex-direction:column;min-height:100vh}
   button{font-family:inherit;cursor:pointer}
@@ -190,12 +191,13 @@
   .pTotal{display:flex;justify-content:flex-end;align-items:baseline;gap:20px;margin-top:16px;font-size:13.5px;color:#5f6574}
   .pTotal strong{font-size:17px;color:#3f4757}
   .pPay{margin-top:20px;font-size:12.5px;line-height:1.75}
-  .pThanks{font-size:20px;margin-top:28px}
-  .pFoot{font-size:10.5px;letter-spacing:1.6px;color:#5f6574;margin-top:16px;line-height:1.7}
+  .pThanks{font-size:16px;margin-top:28px}
+  .pFoot{font-size:10.5px;letter-spacing:1.6px;color:#5f6574;margin-top:16px;line-height:1.7;
+    border-top:1px solid #cfccc4;padding-top:12px;margin-bottom:10px}
   /* Scale the invoice with its own width, using the same proportions as the
      receipt image, so both look alike on any screen. (1cqw = 1% of the page.) */
   @supports (width:1cqw){
-    .paper{container-type:inline-size;padding:5% 5% 4.5%;line-height:1.35}
+    .paper{container-type:inline-size;padding:5% 5% 7%;line-height:1.35}
     .pLogo{margin-bottom:9cqw}
     .pLogo img{max-width:18cqw;max-height:16cqw}
     .pLogo svg{width:10.2cqw;height:10.2cqw}
@@ -220,12 +222,16 @@
     .paper .xbtn svg{width:max(11px,2.2cqw);height:max(11px,2.2cqw)}
     .paper .addX{font-size:max(10px,2.1cqw);margin-top:1.6cqw}
     .paper .pkg{font-size:1.9cqw;margin-top:2.6cqw}
+    .pLeave{font-size:1.9cqw;margin-top:2.6cqw}
+    .pTerms{margin-top:5.5cqw}
+    .termsIn{font-size:max(11px,2.1cqw);padding:.5cqw .9cqw}
+    .pDue{font-size:2.22cqw;margin-top:1cqw}
     .pTotal{font-size:2.67cqw;gap:5cqw;margin-top:4.5cqw}
     .pTotal strong{font-size:3.1cqw}
     .pPay{font-size:2.22cqw;margin-top:6cqw;line-height:1.6}
     .pPay .pLbl{font-size:2.44cqw;margin-bottom:.6cqw}
-    .pThanks{font-size:4cqw;margin-top:8cqw}
-    .pFoot{font-size:2.1cqw;letter-spacing:.29cqw;margin-top:10cqw;line-height:1.5}
+    .pThanks{font-size:3.1cqw;margin-top:8cqw}
+    .pFoot{font-size:2.1cqw;letter-spacing:.29cqw;margin-top:10cqw;line-height:1.5;padding-top:2.8cqw;margin-bottom:2cqw}
   }
   .rateBox{margin-bottom:12px}
   .rf{flex:1;min-width:140px}
@@ -270,6 +276,43 @@
   .sendTo strong{color:var(--navy)}
   .warnTxt{color:#a07a2e;font-weight:600}
   .sendHint{flex-basis:100%;font-size:12px;color:var(--faint);line-height:1.4}
+  /* iPhones and iPads give date and time boxes a minimum width and ignore the
+     page's sizing, so they spill out of their column. Keep them in line. */
+  input[type="date"], input[type="time"]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;
+    display:block;line-height:1.3}
+  input[type="date"]::-webkit-date-and-time-value, input[type="time"]::-webkit-date-and-time-value{text-align:left}
+  .inp{min-height:42px;line-height:1.3}
+  .field, .row2 > *{min-width:0}
+  .copyBtns{display:flex;gap:8px;flex-wrap:wrap}
+  .copyBtns .btn{padding:6px 11px;font-size:12.5px}
+  .pTerms{margin-top:18px}
+  .termsIn{width:100%;font:inherit;font-size:12.5px;color:#3f4757;line-height:1.5;background:rgba(255,255,255,.45);
+    border:1px dashed #cfccc4;border-radius:6px;padding:5px 7px;resize:vertical}
+  .pDue{font-size:13px;font-weight:600;margin-top:6px}
+  .pLeave{font-size:12px;color:#5f6574;margin-top:12px;line-height:1.5}
+  .lvToggle{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--navy);cursor:pointer}
+  .leaveBtn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--card);color:var(--navy);
+    border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px;font-weight:600;margin:-4px 0 12px}
+  .leaveBanner{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:#fbf4e6;color:#8a6420;
+    border:1px solid #ecd9b0;border-radius:12px;padding:16px;font-size:15.5px;font-weight:700;margin-bottom:12px;text-align:center}
+  .leavePanel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+  .lpHead{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:10px}
+  .lpChips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .chip{border:1px solid var(--navy);background:var(--cream);color:var(--navy);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+  .missBox{background:#fbf4e6;border:1px solid #ecd9b0;border-radius:12px;padding:12px 14px;margin-bottom:14px}
+  .missHead{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#8a6420}
+  .missHint{font-size:12.5px;color:#8a6420;margin:2px 0 8px}
+  .missRow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:7px 0;
+    border-top:1px solid #ecd9b0;font-size:14px;color:var(--navy)}
+  .missBtns{display:flex;gap:8px}
+  .missBtns .btn{padding:6px 12px;font-size:13px}
+  .leaveRow .ldate{color:var(--faint)}
+  .ltag{font-size:11.5px;font-weight:600;color:#8a6420;background:#fbf4e6;border:1px solid #ecd9b0;border-radius:6px;padding:1px 7px}
+  .lnote{font-size:12px;color:var(--faint);font-style:italic}
+  .misstag{font-size:10.5px;font-weight:700;color:#8a6420;background:#fbf4e6;border:1px solid #ecd9b0;border-radius:6px;padding:1px 6px}
+  .lvtag{font-size:11px;font-weight:700;color:#8a6420}
+  .leaveFold{background:var(--card);border-color:var(--line);color:var(--navy);margin-top:12px}
+  .leaveHist{padding:2px 4px 8px}
   .logoSlot{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);
     border-radius:10px;padding:10px 12px;margin-bottom:8px}
   .lsPrev{width:64px;height:52px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
@@ -452,6 +495,55 @@ function minsUntil(slot){
 }
 const slotLabel = s => (!s || s.day == null || !s.time) ? "No time set" : DAYS[s.day] + " " + fmtTime(s.time);
 const checkedToday = s => s.lessons.some(l => l.date === todayISO());
+const leaveOn = (s, d) => (s.leaves || []).find(l => l.date === d) || null;
+const takenDates = s => new Set(s.lessons.map(l => l.date).concat((s.leaves || []).map(l => l.date)));
+const LEAVE_REASONS = ["Sick", "Away", "Holiday", "Teacher away", "Other"];
+/* Weekly lesson days in the last 6 weeks (before today) with neither a lesson
+   nor a leave recorded — so no week slips through unnoticed. */
+function unrecordedDates(s){
+  if(!s.slot || s.slot.day == null) return [];
+  const have = takenDates(s);
+  const starts = [...have].concat(s.created ? [s.created] : []).sort();
+  if(!starts.length) return [];                          // nothing recorded yet: nothing to chase
+  const today = todayISO(), out = [];
+  // only days from when reminders began are chased; earlier records are left as they are
+  const start = [starts[0], settings.remindFrom || today].sort()[1];
+  const d = new Date(); d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() - ((d.getDay() - s.slot.day + 7) % 7));
+  for(let i = 0; i < 7; i++){
+    const iso = isoLocal(d);
+    if(iso < start) break;
+    if(iso !== today && !have.has(iso)) out.push(iso);   // today is handled by the check-in buttons
+    d.setDate(d.getDate() - 7);
+  }
+  return out.reverse();
+}
+function leaveRow(l){
+  return '<div class="lrow leaveRow"><span class="lnum">–</span><span class="ldate">'+fmtDate(l.date)+
+    '<span class="ltag">Leave · '+esc(l.reason || "Leave")+"</span>"+
+    (l.note ? '<span class="lnote">'+esc(l.note)+"</span>" : "")+"</span>"+
+    '<button class="xbtn" onclick="delLeave(\''+l.id+'\')" title="Remove">'+I.x+"</button></div>";
+}
+function openLeave(d){
+  ui.leaveFor = d; renderPage();
+  setTimeout(() => { const el = document.getElementById("leavePanel"); if(el) el.scrollIntoView({ block:"nearest", behavior:"smooth" }); }, 30);
+}
+function closeLeave(){ ui.leaveFor = null; renderPage(); }
+function saveLeave(reason){
+  const s = getSel(); if(!s || !ui.leaveFor) return;
+  const d = ui.leaveFor;
+  if(s.lessons.some(l => l.date === d)){ toast("There's already a lesson on that day — remove it first"); return; }
+  const note = ((document.getElementById("leaveNote") || {}).value || "").trim();
+  s.leaves = (s.leaves || []).filter(l => l.date !== d).concat([{ id: uid(), date: d, reason, note }]);
+  ui.leaveFor = null; save(); render();
+  toast("Leave recorded for " + fmtDate(d));
+}
+function delLeave(id){
+  const s = getSel(); if(!s) return;
+  s.leaves = (s.leaves || []).filter(l => l.id !== id);
+  save(); render();
+}
+function attendDate(d){ if(addLessons([d], false)){ render(); toast("Lesson recorded for " + fmtDate(d)); } }
 /* Invoices are stored as a list: {id, from, to, sent}
    "from"/"to" are 1-based lesson numbers, so any size invoice is possible. */
 function migrate(s){
@@ -463,6 +555,7 @@ function migrate(s){
     delete s.invoicedBlocks;
   }
   if(!Array.isArray(s.lessons)) s.lessons = [];
+  if(!Array.isArray(s.leaves)) s.leaves = [];          // days on leave: not billed, not counted
   // one email per student: fold in a parent email entered in an earlier version
   if(!String(s.email||"").trim() && String(s.parentEmail||"").trim()) s.email = String(s.parentEmail).trim();
   delete s.parentEmail;
@@ -512,6 +605,81 @@ const invTotal     = (s, inv) => lessonsTotal(s, inv) + extrasTotal(inv);
 // blank, $0 extra items (added but never filled in) are left off documents and emails
 const printExtras  = inv => invExtras(inv).filter(e => String(e.desc || "").trim() || Number(e.amount) > 0);
 const extraLabel   = e => String(e.desc || "").trim() || "Extra item";
+/* Where an invoice's period ends, for leave days:
+   - its last lesson, at the least;
+   - if it has been sent: the day it was sent (fixed from then on);
+   - if it is the newest and not yet sent: today.
+   Each invoice takes the leave days after the previous invoice's end, up to its own,
+   so every leave day lands on exactly one invoice and a sent invoice never changes. */
+function invEnd(s, idx){
+  const inv = s.invoices[idx]; if(!inv) return "";
+  const last = s.lessons[inv.to - 1], lastD = last ? last.date : "";
+  let cut = lastD;
+  if(inv.sent && inv.issued) cut = inv.issued;
+  else if(!inv.sent && idx === s.invoices.length - 1) cut = todayISO();
+  return cut > lastD ? cut : lastD;
+}
+function invLeaves(s, inv){
+  const idx = s.invoices.findIndex(i => i.id === inv.id); if(idx < 0) return [];
+  const from = idx > 0 ? invEnd(s, idx - 1) : "", to = invEnd(s, idx);
+  return (s.leaves || []).filter(l => l.date > from && l.date <= to)
+                         .sort((a, b) => a.date.localeCompare(b.date));
+}
+// e.g. "Leave days (not charged): 26 Sep (Holiday), 17 Oct (Sick)" — reasons only, never private notes
+function leaveSummary(s, inv){
+  if(inv.hideLeave) return "";
+  const lv = invLeaves(s, inv); if(!lv.length) return "";
+  const short = d => { const [y, m, dd] = d.split("-").map(Number);
+    return new Date(y, m - 1, dd).toLocaleDateString(undefined, { day: "numeric", month: "short" }); };
+  return "Leave days (not charged): " + lv.map(l =>
+    short(l.date) + (l.reason && l.reason !== "Other" ? " (" + l.reason + ")" : "")).join(", ");
+}
+/* Invoice date: today until the invoice is marked sent, then fixed —
+   so a resent invoice keeps its dates. Due date = invoice date + payment days. */
+const issueISO = inv => inv.issued || todayISO();
+const payDays = () => { const n = Math.round(Number(settings.payDays)); return n > 0 ? n : 7; };
+function dueISO(inv){
+  const [y, m, d] = issueISO(inv).split("-").map(Number);
+  return isoLocal(new Date(y, m - 1, d + payDays()));
+}
+const ddmmyyyy = iso => { const [y, m, d] = iso.split("-"); return d + "/" + m + "/" + y; };
+const defaultTerms = () => "Fees are payable within " + payDays() + " days of the invoice date.";
+// the note on an invoice: its own wording if edited there, otherwise the Settings wording
+function termsText(inv){
+  if(inv && typeof inv.terms === "string") return inv.terms;
+  return typeof settings.invNote === "string" ? settings.invNote : defaultTerms();
+}
+function setInvTerms(v){
+  const inv = ctxInv(); if(!inv) return;
+  const t = String(v).trim();
+  if(t === termsText(null)) delete inv.terms; else inv.terms = t;   // matches Settings → follow Settings
+  save(); refreshInvoiceSheet();
+}
+// free (complimentary) lessons on an invoice = lesson lines at $0
+const freeCount = (s, inv) => invLines(s, inv).filter(l => l.amount === 0).length;
+function freeSummary(s, inv){
+  const n = freeCount(s, inv);
+  return n ? "Includes " + n + " complimentary lesson" + (n === 1 ? "" : "s") : "";
+}
+/* "Free lessons: 3" → the last 3 lessons on this invoice become $0.
+   Notes on lines are kept; any line can still be changed by hand afterwards. */
+function setFreeCount(v){
+  const inv = ctxInv(); if(!inv) return;
+  const cnt = inv.to - inv.from + 1;
+  const n = Math.max(0, Math.min(cnt, Math.round(Number(v)) || 0));
+  inv.adj = inv.adj || {};
+  Object.keys(inv.adj).forEach(k => {
+    if(inv.adj[k].amt === 0){ delete inv.adj[k].amt; if(!inv.adj[k].note) delete inv.adj[k]; }
+  });
+  for(let k = inv.to; k > inv.to - n; k--) inv.adj[k] = Object.assign(inv.adj[k] || {}, { amt: 0 });
+  if(!Object.keys(inv.adj).length) delete inv.adj;
+  save(); openInvoice(inv.id);
+}
+function toggleInvLeave(){
+  const inv = ctxInv(); if(!inv) return;
+  if(inv.hideLeave) delete inv.hideLeave; else inv.hideLeave = true;
+  save(); openInvoice(inv.id);
+}
 function extrasPhrase(inv){
   const ex = printExtras(inv);
   return ex.length ? ", plus " + ex.map(extraLabel).join(", ") : "";
@@ -642,9 +810,25 @@ function signOff(){
   return n ? "\n\nThank you for studying with " + n + ".\n\nKind regards,\n" + n : "\n\nThank you!\n\nKind regards,";
 }
 let selectedId = null;
-let ui = { edit:false, backfill:false, partial:false, paidOpen:false, openGroups:{}, count:4, picked:{}, bDate:todayISO() };
+let ui = { edit:false, backfill:false, partial:false, leaveFor:null, leaveOpen:false, paidOpen:false, openGroups:{}, count:4, picked:{}, bDate:todayISO() };
 
+/* If this device has records saved by an earlier build under different labels,
+   copy them across once (the originals are left untouched). */
+function adoptOlderData(){
+  try{
+    if(localStorage.getItem(KEY)) return;                    // already has records under the current labels
+    const pre = KEY.slice(0, KEY.length - "students.v1".length);
+    const old = Object.keys(localStorage).find(k => k !== KEY && /\.students\.v1$/.test(k));
+    if(!old) return;
+    const oldPre = old.slice(0, old.length - "students.v1".length);
+    [KEY, SET, LOGO, LOGO_MARK, LASTSAVE, LASTBACKUP].forEach(k => {
+      const v = localStorage.getItem(oldPre + k.slice(pre.length));
+      if(v != null && localStorage.getItem(k) == null) localStorage.setItem(k, v);
+    });
+  }catch(e){}
+}
 function load(){
+  adoptOlderData();
   try{ students = JSON.parse(localStorage.getItem(KEY)) || []; }catch(e){ students = []; }
   students.forEach(migrate);
   try{ logoData = localStorage.getItem(LOGO) || null; }catch(e){ logoData = null; }
@@ -756,7 +940,9 @@ function renderRoster(){
     const cls = "srow" + (s.id === selectedId ? " active" : "") + (soon ? " now" : "");
     h += '<button class="'+cls+'" onclick="select(\''+s.id+'\')">'+
       '<span><span class="sname">'+esc(s.name)+
-        (checkedToday(s) ? '<span class="intag">'+I.checkSm+" in</span>" : "")+'</span>'+
+        (checkedToday(s) ? '<span class="intag">'+I.checkSm+" in</span>" : "")+
+        (leaveOn(s, todayISO()) ? '<span class="lvtag">leave</span>' : "")+
+        (unrecordedDates(s).length ? '<span class="misstag" title="Weekly lessons not recorded">'+unrecordedDates(s).length+" to record</span>" : "")+'</span>'+
       '<span class="smeta">'+I.clock+" "+slotLabel(s.slot)+
         (soon ? '<span class="nowbadge">now</span>' : "")+'</span></span>'+
       '<span class="sright">'+(countDue(s) ? '<span class="dot" title="Invoice due"></span>' : "")+
@@ -815,9 +1001,31 @@ function renderPage(){
   for(let i = 0; i < BLOCK; i++) h += '<div class="tick'+(i<filled?" on":"")+'"></div>';
   h += "</div>";
 
-  h += checkedToday(s)
-    ? '<div class="checked">'+I.check+" Checked in today</div>"
-    : '<button class="checkin" onclick="checkIn()">'+I.check+" Check in for today's lesson</button>";
+  // weeks with nothing recorded
+  const miss = unrecordedDates(s);
+  if(miss.length){
+    h += '<div class="missBox"><div class="missHead">'+I.clock+" Not recorded yet · "+miss.length+(miss.length===1?" lesson day":" lesson days")+"</div>"+
+      '<div class="missHint">Was there a lesson on these days?</div>'+
+      miss.map(d => '<div class="missRow"><span>'+fmtDate(d)+" · "+DAYS_FULL[new Date(d+"T12:00").getDay()]+"</span>"+
+        '<span class="missBtns"><button class="btn primary" onclick="attendDate(\''+d+'\')">'+I.checkSm+" Attended</button>"+
+        '<button class="btn" onclick="openLeave(\''+d+'\')">Leave</button></span></div>').join("")+
+    "</div>";
+  }
+
+  // today: check in, or mark leave
+  const lvToday = leaveOn(s, todayISO());
+  if(checkedToday(s)) h += '<div class="checked">'+I.check+" Checked in today</div>";
+  else if(lvToday) h += '<div class="leaveBanner">On leave today · '+esc(lvToday.reason)+(lvToday.note ? " — "+esc(lvToday.note) : "")+
+      ' <button class="link" onclick="delLeave(\''+lvToday.id+'\')">Undo</button></div>';
+  else h += '<button class="checkin" onclick="checkIn()">'+I.check+" Check in for today's lesson</button>"+
+      '<button class="leaveBtn" onclick="openLeave(\''+todayISO()+'\')">Mark leave today</button>';
+
+  if(ui.leaveFor){
+    h += '<div class="leavePanel" id="leavePanel"><div class="lpHead">Leave on '+fmtDate(ui.leaveFor)+" — choose a reason</div>"+
+      '<input class="tinp" id="leaveNote" placeholder="Note (optional)" style="width:100%">'+
+      '<div class="lpChips">'+LEAVE_REASONS.map(r => '<button class="chip" onclick="saveLeave(\''+r+'\')">'+r+"</button>").join("")+"</div>"+
+      '<button class="link" onclick="closeLeave()">Cancel</button></div>';
+  }
 
   h += '<button class="dashed" style="margin-bottom:'+(ui.backfill?10:24)+'px" onclick="tog(\'backfill\')">'+I.cal+" Add past lessons (auto-fill weekly dates)</button>";
   if(ui.backfill) h += backfillPanel(s);
@@ -833,7 +1041,11 @@ function renderPage(){
       (locked ? "" : '<button class="xbtn" onclick="delLesson(\''+l.id+'\')" title="Remove">'+I.x+"</button>")+"</div>";
 
   // current cycle — open, with the invoice actions for it
-  if(left > 0){
+  // leave days already on an invoice go to Leave history; later ones wait in the current cycle
+  const lastBilledDate = s.invoices.length ? invEnd(s, s.invoices.length - 1) : "";
+  const curLeaves = (s.leaves || []).filter(l => l.date > lastBilledDate);
+  const oldLeaves = (s.leaves || []).filter(l => l.date <= lastBilledDate).sort((a,b) => b.date.localeCompare(a.date));
+  if(left > 0 || curLeaves.length){
     h += '<div class="cycBox">'+
       '<div class="cycTop"><div class="cycHead">Current cycle · '+left+(left===1?" lesson":" lessons")+
         ' <span class="gcount">not yet invoiced</span></div>'+
@@ -841,13 +1053,14 @@ function renderPage(){
           ? '<button class="btn primary" onclick="createInvoice('+BLOCK+')">'+I.file+" Invoice lessons "+(billedTo+1)+"–"+(billedTo+BLOCK)+"</button>"
           : "")+
       "</div>";
-    if(ui.partial){
-      const max = Math.min(left, BLOCK);
+    if(left === 0){ /* only leave days so far this cycle */ }
+    else if(ui.partial){
+      const max = left, dflt = Math.min(left, BLOCK);       // any number up to all lessons waiting
       h += '<div class="newinv" style="margin:4px 0 10px"><div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap">'+
           '<span class="small">Invoice</span>'+
           '<input class="tinp" id="invQty" style="width:64px" type="number" inputmode="numeric" min="1" max="'+max+
-            '" value="'+max+'" onfocus="this.select()">'+
-          '<span class="small">'+(max===1?"lesson":"lessons")+" from lesson "+(billedTo+1)+"</span>"+
+            '" value="'+dflt+'" onfocus="this.select()">'+
+          '<span class="small">lessons from lesson '+(billedTo+1)+" (up to "+max+")</span>"+
           '<button class="btn primary" style="margin-left:auto" onclick="createInvoice()">Create</button>'+
           '<button class="btn" onclick="tog(\'partial\')">Cancel</button>'+
         "</div></div>";
@@ -855,7 +1068,10 @@ function renderPage(){
       h += '<button class="link cycLink" onclick="tog(\'partial\')">'+
         (left >= BLOCK ? "Invoice a different number of lessons" : "Invoice "+left+(left===1?" lesson":" lessons")+" now")+"</button>";
     }
-    for(let n = done; n > billedTo; n--) h += lrow(s.lessons[n-1], n, false);
+    const rows = [];
+    for(let n = done; n > billedTo; n--) rows.push({ d: s.lessons[n-1].date, html: lrow(s.lessons[n-1], n, false) });
+    curLeaves.forEach(l => rows.push({ d: l.date, html: leaveRow(l) }));
+    rows.sort((a,b) => b.d.localeCompare(a.d)).forEach(r => { h += r.html; });
     h += "</div>";
   } else if(done){
     h += '<div class="empty" style="padding:6px 4px 12px">All lessons so far are invoiced. New check-ins start the next cycle.</div>';
@@ -916,6 +1132,14 @@ function renderPage(){
     h += "</div>";
   });
 
+  // earlier leave days, folded
+  if(oldLeaves.length){
+    h += '<button class="paidFold leaveFold" onclick="tog(\'leaveOpen\')">'+
+      '<span class="chev'+(ui.leaveOpen?" open":"")+'">›</span><span>Leave history <span class="gcount">'+
+      oldLeaves.length+(oldLeaves.length===1?" day":" days")+"</span></span></button>";
+    if(ui.leaveOpen) h += '<div class="leaveHist">'+oldLeaves.map(leaveRow).join("")+"</div>";
+  }
+
   // running total of what's been received
   const paidAll = s.invoices.filter(i => i.paid);
   if(paidAll.length >= 2){
@@ -947,7 +1171,7 @@ function backfillPanel(s){
 }
 
 function backfillBody(s){
-  const existing = new Set(s.lessons.map(l => l.date));
+  const existing = takenDates(s);
   const pred = pastWeekly(s.slot, Number(ui.count) || 0);
   const isOn = d => ui.picked[d] === undefined ? !existing.has(d) : ui.picked[d];
   const sel = pred.filter(d => !existing.has(d) && isOn(d));
@@ -958,7 +1182,7 @@ function backfillBody(s){
     h += '<button data-d="'+d+'" class="pick'+(dup?" dup":(on?" on":""))+'"'+(dup?" disabled":' onclick="togDate(\''+d+'\')"')+'>'+
       '<span class="box'+(!dup&&on?" on":"")+'">'+(dup?"–":(on?I.checkSm:""))+'</span>'+
       '<span class="pdate">'+fmtDate(d)+" · "+DAYS_FULL[s.slot.day]+"</span>"+
-      (dup?'<span class="dupnote">already logged</span>':"")+"</button>";
+      (dup?'<span class="dupnote">'+(leaveOn(s, d) ? "on leave" : "already logged")+"</span>":"")+"</button>";
   });
   h += "</div>"+
     '<button id="bfLog" class="btn primary" style="width:100%;justify-content:center"'+(sel.length?"":" disabled")+
@@ -968,7 +1192,7 @@ function backfillBody(s){
 
 // count how many dates are currently ticked
 function selectedDates(s){
-  const existing = new Set(s.lessons.map(l => l.date));
+  const existing = takenDates(s);
   const isOn = d => ui.picked[d] === undefined ? !existing.has(d) : ui.picked[d];
   return pastWeekly(s.slot, Number(ui.count) || 0).filter(d => !existing.has(d) && isOn(d));
 }
@@ -1000,7 +1224,7 @@ function refreshBackfill(){
 /* ────────── actions ────────── */
 function select(id){
   selectedId = id;
-  ui = { edit:false, backfill:false, partial:false, paidOpen:false, openGroups:{}, count:4, picked:{}, bDate:todayISO() };
+  ui = { edit:false, backfill:false, partial:false, leaveFor:null, leaveOpen:false, paidOpen:false, openGroups:{}, count:4, picked:{}, bDate:todayISO() };
   render();
 }
 function tog(k){ ui[k] = !ui[k]; renderPage(); }
@@ -1018,7 +1242,7 @@ function fixCount(v){
 }
 function setAll(on){
   const s = getSel(); if(!s) return;
-  const existing = new Set(s.lessons.map(l => l.date));
+  const existing = takenDates(s);
   ui.picked = {};
   pastWeekly(s.slot, Number(ui.count)||0).forEach(d => {
     if(!existing.has(d)){ ui.picked[d] = !!on; paintRow(d, !!on); }
@@ -1027,7 +1251,7 @@ function setAll(on){
 }
 function togDate(d){
   const s = getSel(); if(!s) return;
-  const existing = new Set(s.lessons.map(l => l.date));
+  const existing = takenDates(s);
   const cur = ui.picked[d] === undefined ? !existing.has(d) : ui.picked[d];
   ui.picked[d] = !cur;
   paintRow(d, !cur);   // in place — list does not scroll back to the top
@@ -1048,6 +1272,7 @@ function addLessons(dates, makeup){
   const add = dates.filter(d => d && !have.has(d))
     .map(d => ({id:uid(), date:d, makeup:!!makeup, at:new Date().toISOString()}));
   if(!add.length){ toast("Already logged"); return 0; }
+  s.leaves = (s.leaves || []).filter(l => !add.some(a => a.date === l.date));
   const billed = invoicedTo(s);
   const frozen = s.lessons.slice(0, billed);          // already on an invoice — never reordered
   const open = s.lessons.slice(billed).concat(add).sort((a,b) => a.date.localeCompare(b.date));
@@ -1113,7 +1338,7 @@ function doAdd(){
     rate: (n => (n > 0 && n !== Number(settings.rate)) ? n : 0)(Number(document.getElementById("nRate").value)),
     blockRate: (n => (n > 0 && n !== Number(settings.blockRate)) ? n : 0)(Number(document.getElementById("nBlockRate").value)),
     slot: { day: Number(document.getElementById("nDay").value), time: document.getElementById("nTime").value || "16:00" },
-    lessons: [], invoices: []
+    lessons: [], invoices: [], leaves: [], created: todayISO()
   };
   students.push(s); save(); closeModal(); select(s.id);
 }
@@ -1175,7 +1400,7 @@ function openInvoice(id){
       '<div class="pLogo">'+head+"</div>"+
       '<div class="pTop">'+
         '<div><div class="pTitle">INVOICE</div>'+
-          '<div class="pLbl">Date issued:</div><div class="pVal">'+fmtDate(todayISO())+"</div>"+
+          '<div class="pLbl">Date issued:</div><div class="pVal">'+fmtDate(issueISO(inv))+"</div>"+
           '<div class="pLbl">Lessons:</div><div class="pVal">'+invSpan(s, inv)+"</div></div>"+
         '<div class="pWho"><div class="pName">'+esc(billName(s))+"</div>"+
           (forLine(s) ? '<div class="pSub">'+esc(forLine(s))+"</div>" : "")+
@@ -1184,14 +1409,21 @@ function openInvoice(id){
       '<table class="pTable"><thead><tr><th>Description</th><th class="c">Date</th><th class="r">Amount</th></tr></thead>'+
         "<tbody>"+rows+xrows+"</tbody></table>"+
       '<button class="link addX" onclick="addExtra()">+ Add an extra item (event, ensemble…)</button>'+
+      '<div class="pLeave" id="freeNote"'+(freeSummary(s, inv) ? "" : ' style="display:none"')+">"+esc(freeSummary(s, inv))+"</div>"+
+      (leaveSummary(s, inv) ? '<div class="pLeave">'+esc(leaveSummary(s, inv))+"</div>" : "")+
       '<div class="pkg" id="pkgNote"'+(pkgText(s, inv) ? "" : ' style="display:none"')+'>'+pkgText(s, inv)+"</div>"+
       '<div class="pTotal"><span>Total due:</span><strong id="invTotalVal">'+money(total)+"</strong></div>"+
+      '<div class="pTerms"><textarea class="termsIn" rows="2" placeholder="Add a payment note (optional)" '+
+        'onchange="setInvTerms(this.value)">'+esc(termsText(inv))+"</textarea>"+
+        '<div class="pDue">Payment due date: '+ddmmyyyy(dueISO(inv))+"</div></div>"+
       (hasPayInfo()
         ? '<div class="pPay"><div class="pLbl">Payment details:</div>'+
           payLines().map(l => '<div><span class="pVal">'+esc(l[0])+":</span> "+esc(l[1])+"</div>").join("")+"</div>"
         : "")+
       '<div class="pThanks">Thank you !</div>'+
-      '<div class="pFoot">'+esc(studioName())+(settings.abn ? (studioName() ? "<br>" : "")+"ABN: "+esc(settings.abn) : "")+"</div>"+
+      ((studioName() || settings.abn)
+        ? '<div class="pFoot">'+esc(studioName())+(settings.abn ? (studioName() ? "<br>" : "")+"ABN: "+esc(settings.abn) : "")+"</div>"
+        : "")+
     "</div>"+
     '<div class="rateBar">'+
       '<span class="small">Price per lesson on this invoice</span>'+
@@ -1201,13 +1433,21 @@ function openInvoice(id){
       '<span class="small">per lesson · '+lessons.length+(lessons.length===1?" lesson":" lessons")+"</span>"+
       '<button class="link" style="margin-left:auto" onclick="setInvRate(0)">Reset rate</button>'+
       '<button class="link" id="clrLines" onclick="resetLines()"'+(anyAdj ? "" : ' style="display:none"')+'>Clear line changes</button>'+
+      (invLeaves(s, inv).length
+        ? '<label class="lvToggle"><input type="checkbox"'+(inv.hideLeave ? "" : " checked")+' onchange="toggleInvLeave()"> Show leave days</label>'
+        : "")+
+      '<label class="lvToggle">Free lessons <input class="tinp" id="freeQty" type="number" min="0" max="'+lessons.length+
+        '" inputmode="numeric" style="width:58px" value="'+freeCount(s, inv)+'" onfocus="this.select()" onchange="setFreeCount(this.value)"></label>'+
     "</div>"+
     '<div class="sendTo">'+
       (billEmail(s)
-        ? '<span>Send to: <strong>'+esc(billName(s))+"</strong> · "+esc(billEmail(s))+"</span>"+
-          '<button class="link" onclick="copyBillEmail()">Copy email</button>'+
-          (canShareFiles() ? '<span class="sendHint">The address is copied for you when you tap Email — in Mail, tap \u201cTo\u201d and paste.</span>' : "")
+        ? '<span>Send to: <strong>'+esc(billName(s))+"</strong> · "+esc(billEmail(s))+"</span>"
         : '<span class="warnTxt">No email saved — add one in Edit details</span>')+
+      '<span class="copyBtns">'+
+        '<button class="btn" onclick="copyBillEmail()">Copy email address</button>'+
+        '<button class="btn" onclick="copyMailBody()">Copy email text</button>'+
+      "</span>"+
+      (billEmail(s) && canShareFiles() ? '<span class="sendHint">The address is also copied for you when you tap Email — in Mail, tap \u201cTo\u201d and paste.</span>' : "")+
     "</div>"+
     '<div class="acts">'+
       '<button class="btn" onclick="closeModal()">Close</button>'+
@@ -1221,9 +1461,9 @@ function openInvoice(id){
     "</div></div>";
 }
 function pkgText(s, inv){
-  const anyAdj = !!(inv.adj && Object.keys(inv.adj).length);
   const n = inv.to - inv.from + 1, RATE = invRate(s, inv);
-  return (!anyAdj && n >= BLOCK && RATE < unitRate(s, 1))
+  const paidAtRate = invLines(s, inv).every(l => l.amount === 0 || l.amount === RATE);
+  return (paidAtRate && n >= BLOCK && RATE < unitRate(s, 1))
     ? BLOCK+"-lesson package price — "+money(RATE)+" per lesson instead of "+money(unitRate(s,1))
     : "";
 }
@@ -1246,6 +1486,10 @@ function refreshInvoiceSheet(){
   if(rb && document.activeElement !== rb) rb.value = invRate(s, inv);
   const cl = document.getElementById("clrLines");
   if(cl) cl.style.display = (inv.adj && Object.keys(inv.adj).length) ? "" : "none";
+  const fn = document.getElementById("freeNote");
+  if(fn){ const t = freeSummary(s, inv); fn.textContent = t; fn.style.display = t ? "" : "none"; }
+  const fq = document.getElementById("freeQty");
+  if(fq && document.activeElement !== fq) fq.value = freeCount(s, inv);
   // the attachable image is rebuilt quietly in the background
   invCtx.blob = null;
   invCtx.pdf = null;
@@ -1304,13 +1548,40 @@ function resetRate(field){
   if(el) el.value = unitRate(st, field === "rate" ? 1 : BLOCK) || "";
   paintRateUI(st);
 }
+/* Copy text, trying the methods in turn — the published page can block one
+   of them without saying so. If none works, the text is shown ready to copy. */
+async function copyText(text, label){
+  let ok = false;
+  try{                                                     // 1. classic copy, works inside embedded pages
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:-1000px;left:0;opacity:0;font-size:16px";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+    ok = document.execCommand && document.execCommand("copy");
+    ta.remove();
+  }catch(e){ ok = false; }
+  if(!ok){                                                 // 2. modern clipboard
+    try{ if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(text); ok = true; } }catch(e){ ok = false; }
+  }
+  if(ok) toast(label + " copied");
+  else showTextDialog(label, text);                         // 3. show it, ready to select
+}
 function copyBillEmail(){
-  const st = ctxStudent() || getSel(); if(!st) return;
+  const st = (document.getElementById("rcptView") ? rcptStudent() : ctxStudent()) || getSel(); if(!st) return;
   const e = billEmail(st);
   if(!e){ toast("No email saved — add one in Edit details"); return; }
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(e).then(() => toast("Copied "+e)).catch(() => showTextDialog("Email address", e));
-  } else showTextDialog("Email address", e);
+  copyText(e, "Email address");
+}
+// the message for whichever window is open: invoice or receipt
+function copyMailBody(){
+  if(document.getElementById("rcptView")){
+    const s = rcptStudent(), inv = rcptInv(); if(!s || !inv) return;
+    copyText(receiptText(s, inv).body, "Email text");
+  } else {
+    const s = ctxStudent(), inv = ctxInv(); if(!s || !inv) return;
+    copyText(emailText(s, inv).body, "Email text");
+  }
 }
 function invNo(s, inv){
   let code = s.name.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,3);
@@ -1358,7 +1629,7 @@ function invoiceHTML(s, inv){
   "<div class='itop'>"+head+"</div><div class='irule'></div>"+
   "<div class='imeta'><div><div class='ikick'>Billed to</div><div class='istrong'>"+esc(billName(s))+"</div>"+
     (forLine(s) ? "<div class='ifor'>"+esc(forLine(s))+"</div>" : "")+"</div>"+
-  "<div style='text-align:right'><div class='ikick'>Date issued</div><div class='istrong'>"+fmtDate(todayISO())+"</div></div></div>"+
+  "<div style='text-align:right'><div class='ikick'>Date issued</div><div class='istrong'>"+fmtDate(issueISO(inv))+"</div></div></div>"+
   "<div class='imeta'><div></div>"+
   "<div style='text-align:right'><div class='ikick'>Lessons covered</div><div class='istrong'>"+invSpan(s, inv)+"</div></div></div>"+
   "<table><thead><tr><th style='text-align:left'>Description</th><th class='c'>Date</th><th class='r'>Amount</th></tr></thead><tbody>"+rows+"</tbody></table>"+
@@ -1497,7 +1768,25 @@ async function invoiceBlob(s, inv){
 
   // page grows if there are many lines; A4 at minimum
   const STEP = 44, TOP = 618;
-  const flowEnd = TOP + (LINES.length + EX.length)*STEP + (note ? 44 : 0) + 56 + (PL.length ? 70 + PL.length*32 : 0);
+  // leave-day note, wrapped to the page width (measured before the page height is fixed)
+  const NOTES = [freeSummary(s, inv), leaveSummary(s, inv)].filter(Boolean);
+  let LV = [];
+  if(NOTES.length){
+    const mc = document.createElement("canvas").getContext("2d");
+    NOTES.forEach(t => { if(mc){ mc.font = "400 17px " + FF; LV = LV.concat(wrapText(mc, t, R - L)); } else LV.push(t); });
+  }
+  // payment note (may have line breaks) + due date
+  let TERMS = [];
+  const termsRaw = termsText(inv);
+  if(termsRaw){
+    const mc2 = document.createElement("canvas").getContext("2d");
+    termsRaw.split(/\n/).forEach(par => {
+      if(!par.trim()) return;
+      if(mc2){ mc2.font = "400 19px " + FF; TERMS = TERMS.concat(wrapText(mc2, par.trim(), R - L)); } else TERMS.push(par.trim());
+    });
+  }
+  const flowEnd = TOP + (LINES.length + EX.length)*STEP + (LV.length ? 34 + (LV.length - 1)*24 : 0) +
+                  (note ? 44 : 0) + 56 + 64 + TERMS.length*28 + 6 + (PL.length ? 70 + PL.length*32 : 0);
   const thanksY = Math.max(1138, flowEnd + 90);
   const H = Math.max(1414, thanksY + 276);
 
@@ -1522,7 +1811,7 @@ async function invoiceBlob(s, inv){
   x.textAlign = "left"; x.fillStyle = INK;
   x.font = F(26, 700); x.fillText("INVOICE", L, 298);
   x.font = F(22, 600); x.fillText("Date issued:", L, 352);
-  x.font = F(22, 400); x.fillStyle = SOFT; x.fillText(fmtDate(todayISO()), L, 388);
+  x.font = F(22, 400); x.fillStyle = SOFT; x.fillText(fmtDate(issueISO(inv)), L, 388);
   x.fillStyle = INK; x.font = F(22, 600); x.fillText("Lessons:", L, 436);
   x.font = F(22, 400); x.fillStyle = SOFT; x.fillText(invSpan(s, inv), L, 472);
 
@@ -1563,12 +1852,23 @@ async function invoiceBlob(s, inv){
   LINES.forEach(l => row(lineLabel(l), fmtDate(l.date), l.amount));
   EX.forEach(e => row(extraLabel(e), "", Number(e.amount)||0));
 
+  if(LV.length){
+    y += 30; x.textAlign = "left"; x.fillStyle = SOFT; x.font = F(17, 400);
+    LV.forEach((ln, i) => x.fillText(ln, L, y + i*24));
+    y += (LV.length - 1)*24 + 4;
+  }
   if(note){ y += 26; x.textAlign = "right"; x.fillStyle = SOFT; x.font = "italic "+F(17, 400); x.fillText(note, R, y); y += 18; }
 
   // total
   y += 56;
   x.textAlign = "right"; x.fillStyle = SOFT; x.font = F(24, 400); x.fillText("Total due:", R - 200, y);
   x.fillStyle = INK; x.font = F(28, 700); x.fillText(money(total), R, y);
+
+  // payment note + due date
+  y += 64; x.textAlign = "left"; x.fillStyle = INK; x.font = F(19, 400);
+  TERMS.forEach(ln => { x.fillText(ln, L, y); y += 28; });
+  x.font = F(20, 600); x.fillText("Payment due date: " + ddmmyyyy(dueISO(inv)), L, y + 6);
+  y += 6;
 
   // payment details
   if(PL.length){
@@ -1581,10 +1881,15 @@ async function invoiceBlob(s, inv){
   }
 
   // thank you + studio
-  x.textAlign = "left"; x.fillStyle = INK; x.font = F(36, 400); x.fillText("Thank you !", L, thanksY);
-  x.fillStyle = SOFT; x.font = F(19, 500);
-  if(studioName()) spacedLeft(x, studioName(), L, H - 58, 2.6);
-  if(settings.abn) spacedLeft(x, "ABN: " + settings.abn, L, H - 30, 2.6);
+  x.textAlign = "left"; x.fillStyle = INK; x.font = F(28, 400); x.fillText("Thank you !", L, thanksY);
+  // footer: a thin line, then studio and ABN, sitting a little up from the bottom edge
+  if(studioName() || settings.abn){
+    x.fillStyle = RULE; x.fillRect(L, H - 132, R - L, 1.5);
+    x.fillStyle = SOFT; x.font = F(19, 500);
+    let fy = H - 92;
+    if(studioName()){ spacedLeft(x, studioName(), L, fy, 2.6); fy += 28; }
+    if(settings.abn) spacedLeft(x, "ABN: " + settings.abn, L, fy, 2.6);
+  }
 
   const png = await new Promise(res => cv.toBlob(res, "image/png"));
   if(png) drawingOf.set(png, cv);          // the PDF builder reuses this drawing
@@ -1624,7 +1929,12 @@ function emailText(s, inv){
     subject: String(s.name||"").trim().split(/\s+/)[0]+" - Guitar Lesson Invoice",
     body: "Hi "+billName(s)+",\n\nPlease find attached the invoice for "+(parentName(s) ? s.name+"'s " : "the ")+"past "+n+
       (n === 1 ? " guitar lesson (" : " guitar lessons (")+
-      invSpan(s, inv)+")"+extrasPhrase(inv)+".\n\nTotal due: "+money(total)+
+      invSpan(s, inv)+")"+extrasPhrase(inv)+"."+
+      (freeSummary(s, inv) ? "\n\n" + freeSummary(s, inv) + "." : "")+
+      (leaveSummary(s, inv) ? (freeSummary(s, inv) ? "\n" : "\n\n") + leaveSummary(s, inv) + "." : "")+
+      "\n\nTotal due: "+money(total)+
+      (termsText(inv) ? "\n\n" + termsText(inv) : "\n")+
+      "\nPayment due date: "+ddmmyyyy(dueISO(inv))+
       (payLines().length
         ? "\n\nPayment details:\n"+payLines().map(l => l[0]+": "+l[1]).join("\n")
         : "")+
@@ -1709,10 +2019,7 @@ function copyEmail(){
   const s = ctxStudent(); if(!s) return;
   const {subject, body} = emailText(s, ctxInv());
   const text = "To: "+(billEmail(s)||"(no email set)")+"\nSubject: "+subject+"\n\n"+body;
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(() => toast("Email text copied"))
-      .catch(() => showTextDialog("Copy the email text", text));
-  } else showTextDialog("Copy the email text", text);
+  copyText(text, "Email text");
 }
 function createInvoice(fixed){
   const s = getSel(); if(!s) return;
@@ -1754,7 +2061,7 @@ async function deleteInvoice(id){
 function markSent(){
   const s = ctxStudent(); if(!s) return;
   const inv = s.invoices.find(i => i.id === invCtx.id);
-  if(inv) inv.sent = true;
+  if(inv){ inv.sent = true; if(!inv.issued) inv.issued = todayISO(); }
   save(); closeModal(); render();
 }
 function unmarkSent(id){
@@ -1860,8 +2167,16 @@ async function receiptBlob(s, inv){
   });
   x.fillStyle = INK; x.fillRect(L, rowEnd, R - L, 1.5);
 
-  // totals
+  // notes under the table: complimentary lessons and leave days, same as on the invoice
   let ty = rowEnd + 64;
+  const RN = [freeSummary(s, inv), leaveSummary(s, inv)].filter(Boolean);
+  if(RN.length){
+    x.textAlign = "left"; x.fillStyle = SOFT; x.font = F(18, 400);
+    let ny = rowEnd + 38;
+    RN.forEach(t => wrapText(x, t, R - L).forEach(ln => { x.fillText(ln, L, ny); ny += 26; ty += 26; }));
+  }
+
+  // totals
   [["Total paid:", money(paid)], ["Total balance owing:", money(owing)]].forEach(([k, v]) => {
     x.textAlign = "right"; x.fillStyle = SOFT; x.font = F(23, 400); x.fillText(k, R - 190, ty);
     x.fillStyle = INK; x.fillText(v, R, ty);
@@ -1869,15 +2184,20 @@ async function receiptBlob(s, inv){
   });
 
   // thank you, signature, studio
-  x.textAlign = "left"; x.fillStyle = INK; x.font = F(36, 400);
+  x.textAlign = "left"; x.fillStyle = INK; x.font = F(28, 400);
   x.fillText("Thank you !", L, 1138);
   if(sig){
     const k = Math.min(150/sig.width, 66/sig.height);
     x.drawImage(sig, L, 1220, sig.width*k, sig.height*k);
   }
-  x.fillStyle = SOFT; x.font = F(19, 500);
-  if(studioName()) spacedLeft(x, studioName(), L, 1356, 2.6);
-  if(settings.abn) spacedLeft(x, "ABN: " + settings.abn, L, 1384, 2.6);
+  // footer: a thin line, then studio and ABN
+  if(studioName() || settings.abn){
+    x.fillStyle = "#cfccc4"; x.fillRect(L, 1302, R - L, 1.5);
+    x.fillStyle = SOFT; x.font = F(19, 500);
+    let fy = 1338;
+    if(studioName()){ spacedLeft(x, studioName(), L, fy, 2.6); fy += 28; }
+    if(settings.abn) spacedLeft(x, "ABN: " + settings.abn, L, fy, 2.6);
+  }
 
   const png = await new Promise(res => cv.toBlob(res, "image/png"));
   if(png) drawingOf.set(png, cv);          // the PDF builder reuses this drawing
@@ -1901,10 +2221,13 @@ function openReceipt(id){
     '<div class="rcptView" id="rcptView"><div class="rcptLoading">Preparing receipt…</div></div>'+
     '<div class="sendTo">'+
       (billEmail(s)
-        ? '<span>Send to: <strong>'+esc(billName(s))+"</strong> · "+esc(billEmail(s))+"</span>"+
-          '<button class="link" onclick="copyBillEmail()">Copy email</button>'+
-          (canShareFiles() ? '<span class="sendHint">The address is copied for you when you tap Email — in Mail, tap \u201cTo\u201d and paste.</span>' : "")
+        ? '<span>Send to: <strong>'+esc(billName(s))+"</strong> · "+esc(billEmail(s))+"</span>"
         : '<span class="warnTxt">No email saved — add one in Edit details</span>')+
+      '<span class="copyBtns">'+
+        '<button class="btn" onclick="copyBillEmail()">Copy email address</button>'+
+        '<button class="btn" onclick="copyMailBody()">Copy email text</button>'+
+      "</span>"+
+      (billEmail(s) && canShareFiles() ? '<span class="sendHint">The address is also copied for you when you tap Email — in Mail, tap \u201cTo\u201d and paste.</span>' : "")+
     "</div>"+
     '<div class="acts">'+
       '<button class="btn" onclick="closeModal()">Close</button>'+
@@ -1959,6 +2282,8 @@ function receiptText(s, inv){
     body: "Hi "+billName(s)+",\n\nThank you for your payment of "+money(paid)+" received on "+
       fmtDate(inv.paid.on)+(parentName(s) ? " for "+s.name+"'s lessons" : "")+
       ". Please find your receipt attached.\n\n"+rcptDesc(s, inv)+
+      (freeSummary(s, inv) ? "\n" + freeSummary(s, inv) + "." : "")+
+      (leaveSummary(s, inv) ? "\n" + leaveSummary(s, inv) + "." : "")+
       (owing > 0 ? "\n\nBalance still owing: "+money(owing) : "")+
       signOff()
   };
@@ -2050,6 +2375,13 @@ function openSettings(){
         '<input class="inp" id="sBlock" type="number" min="0" step="0.5" value="'+(settings.blockRate||"")+'" placeholder="e.g. 50"></label>'+
     "</div>"+
 
+    '<div class="step">Payment terms</div>'+
+    '<div class="small" style="margin-bottom:10px;line-height:1.45">Shown on invoices just above the payment details, with the due date worked out for you. You can still change the note on a single invoice.</div>'+
+    '<label class="field"><span class="flabel">Note on invoices</span>'+
+      '<textarea class="inp" id="sNote" rows="2" style="resize:vertical">'+esc(termsText(null))+"</textarea></label>"+
+    '<label class="field" style="max-width:220px"><span class="flabel">Payment due after (days)</span>'+
+      '<input class="inp" id="sDays" type="number" min="1" step="1" inputmode="numeric" value="'+payDays()+'"></label>'+
+
     '<div class="step">Payment details</div>'+
     '<div class="small" style="margin-bottom:10px;line-height:1.45">These appear on every invoice and in the email.</div>'+
     '<label class="field"><span class="flabel">Account name</span>'+
@@ -2083,6 +2415,14 @@ function saveSettingsForm(){
   settings.acct      = v("sAcct").trim();
   settings.abn       = v("sAbn").trim();
   settings.studio    = v("sStudio").trim();
+  {
+    const oldDays = payDays();
+    settings.payDays = Math.max(1, Math.round(Number(v("sDays"))) || 7);
+    const note = v("sNote").trim();
+    const oldDefault = "Fees are payable within " + oldDays + " days of the invoice date.";
+    // untouched default wording follows the number of days; anything else is kept as typed
+    if(note === oldDefault) delete settings.invNote; else settings.invNote = note;
+  }
   saveSettings(); closeModal(); render();
   toast("Settings saved");
 }
@@ -2405,6 +2745,7 @@ async function connectCloud(){
   try{
     const had = await pullCloud();
     Cloud.on = true;
+    ensureRemindFrom();
     if(had){
       if(selectedId && !students.some(x => x.id === selectedId)) selectedId = null;
       render();
@@ -2492,7 +2833,11 @@ function showTextDialog(title, text){
 }
 
 /* ────────── boot ────────── */
-load(); render(); initSaveBar(); connectCloud();
+// reminders for unrecorded lesson days start from the first day this version is used
+function ensureRemindFrom(){
+  if(!settings.remindFrom){ settings.remindFrom = todayISO(); saveSettings(); }
+}
+load(); ensureRemindFrom(); render(); initSaveBar(); connectCloud();
 if(!window.claude && navigator.storage && navigator.storage.persist){ navigator.storage.persist().catch(() => {}); }
 setInterval(renderRoster, 60000); // keep "now" highlighting current
 </script>
