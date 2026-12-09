@@ -4802,9 +4802,16 @@ TN.backToInvoice = function(){
 };
 
 /* ── a foldable student list on phones (side by side on wider screens, as before) ── */
-TN.rosterOpen = null;   // null: open only while no student is chosen
+/* Side panel (iPad and wider): stays as she leaves it, open unless she taps Hide (remembered).
+   Phone: folds once a student is picked, as the list sits above the page there. */
+const RFOLD_KEY = "lessons.rosterFolded.v1";
+const tnWide = () => window.innerWidth > 760;
+TN.rosterOpen = null;   // phone: null = open only while no student is chosen
 TN.rq = "";             // what's typed in the student search
-TN.isOpen = () => TN.rosterOpen === null ? !getSel() && !TN.on : TN.rosterOpen;
+TN.isOpen = function(){
+  if(tnWide()){ try{ return localStorage.getItem(RFOLD_KEY) !== "1"; }catch(e){ return true; } }
+  return TN.rosterOpen === null ? !getSel() && !TN.on : TN.rosterOpen;
+};
 TN.rosterFold = function(){
   const el = document.getElementById("roster"); if(!el) return;
   const s = getSel(), open = TN.isOpen();
@@ -4839,6 +4846,7 @@ TN.find = function(v){
   const el = document.getElementById("roster");
   if(v.trim() && el && el.classList.contains("folded")){       // typing opens the list without redrawing (keeps the keyboard up)
     TN.rosterOpen = true; el.classList.remove("folded");
+    if(tnWide()) try{ localStorage.removeItem(RFOLD_KEY); }catch(e){}
     const h = el.querySelector(".rfoldH"); if(h) h.textContent = "Hide";
     const c = el.querySelector(".rfoldTog .chev"); if(c) c.classList.add("open");
   }
@@ -4850,7 +4858,11 @@ TN.findKey = function(e){
     if(first && TN.rq.trim()){ e.preventDefault(); TN.rq = ""; e.target.blur(); select(first.dataset.sid); }
   } else if(e.key === "Escape"){ TN.rq = ""; e.target.value = ""; TN.filterRows(); }
 };
-TN.rosterTog = function(){ TN.rosterOpen = !TN.isOpen(); if(!TN.rosterOpen) TN.rq = ""; renderRoster(); };
+TN.rosterTog = function(){
+  const open = !TN.isOpen();
+  if(tnWide()){ try{ if(open) localStorage.removeItem(RFOLD_KEY); else localStorage.setItem(RFOLD_KEY, "1"); }catch(e){} }
+  TN.rosterOpen = open; if(!open) TN.rq = ""; renderRoster();
+};
 
 /* ── connecting the notes area to the rest of the app ──
    The existing functions are wrapped, not changed, so check-in, invoices
@@ -4871,7 +4883,7 @@ TN.rosterTog = function(){ TN.rosterOpen = !TN.isOpen(); if(!TN.rosterOpen) TN.r
   };
   const baseSelect = select;
   select = function(id){
-    TN.rosterOpen = false; TN.rq = "";           // the list folds away once a student is picked
+    TN.rq = ""; if(!tnWide()) TN.rosterOpen = false;   // on a phone the list folds once a student is picked; the side panel stays
     if(document.activeElement && document.activeElement.id === "rFind") document.activeElement.blur();
     if(TN.on){ TN.on = false; TN.imp = null; TN.pid = null; TN.q = ""; TN.closeViewer(); }
     if(id !== selectedId){ TN.rep = null; TN.stuView = "notes"; TN.editing = null; }
