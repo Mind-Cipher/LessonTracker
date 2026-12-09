@@ -558,6 +558,21 @@
     aside.folded{max-height:none;overflow:visible;padding:8px 12px}
   }
   @media(prefers-reduced-motion:reduce){ aside{transition:none} }
+  .rfoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 14px;padding:14px 4px 4px;width:100%}
+  .rfoot .link{color:var(--faint);font-weight:500}
+  .tnBulk{max-width:440px}
+  .tnBulkList{max-height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin:0 -4px;padding:0 4px}
+  .tnBulkRow{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+  .tnBulkRow.sure{cursor:default;align-items:center}
+  .tnBulkRow.on{border-color:#a2463c;background:#fbf3f1}
+  .tnBulkRow input{width:20px;height:20px;margin:1px 0 0;accent-color:#a2463c;flex-shrink:0}
+  .tnBulkN{font-weight:600;color:var(--navy);font-size:15px}
+  .tnBulkM{font-size:12.5px;color:var(--faint);margin-top:2px}
+  .tnBulkW{font-size:12.5px;color:#a04a4a;margin-top:3px}
+  .btn:disabled{opacity:.45;pointer-events:none}
+  .tnBulk .btn.primary.dangerFill{background:#a2463c;border-color:#a2463c;color:#fff}
+  .toast.undo{display:flex;align-items:center;gap:14px;white-space:nowrap}
+  .tnUndo{background:none;border:none;color:var(--cream);font:inherit;font-weight:700;text-decoration:underline;padding:0}
 </style>
 </head>
 <body>
@@ -4862,6 +4877,150 @@ TN.rosterTog = function(){
   const open = !TN.isOpen();
   if(tnWide()){ try{ if(open) localStorage.removeItem(RFOLD_KEY); else localStorage.setItem(RFOLD_KEY, "1"); }catch(e){} }
   TN.rosterOpen = open; if(!open) TN.rq = ""; renderRoster();
+};
+
+/* ── deleting students: one or several at a time, kept in Recently deleted for 30 days ── */
+const TRASH_KEY = "lessons.trash.v1", TRASH_DAYS = 30;
+TN.trash = function(){
+  let t = [];
+  try{ t = JSON.parse(localStorage.getItem(TRASH_KEY)) || []; }catch(e){ t = TN.trashMem || []; }
+  const cut = Date.now() - TRASH_DAYS * 864e5;
+  return t.filter(x => x && x.s && new Date(x.at).getTime() > cut);
+};
+TN.trashSave = function(t){
+  TN.trashMem = t;
+  try{ localStorage.setItem(TRASH_KEY, JSON.stringify(t)); return true; }catch(e){ return false; }
+};
+TN.stuWarn = function(s){
+  const w = [], u = uninvoiced(s), unpaid = (s.invoices || []).filter(i => !i.paid).length;
+  if(u) w.push(u + (u === 1 ? " lesson" : " lessons") + " not invoiced yet");
+  if(unpaid) w.push(unpaid + (unpaid === 1 ? " invoice" : " invoices") + " not paid");
+  return w;
+};
+TN.binStudents = function(ids){
+  const go = students.filter(s => ids.includes(s.id)); if(!go.length) return;
+  const at = new Date().toISOString();
+  const ok = TN.trashSave(go.map(s => ({ s, at })).concat(TN.trash()));
+  students = students.filter(s => !ids.includes(s.id));
+  if(ids.includes(selectedId)){ selectedId = null; TN.rep = null; TN.stuView = "notes"; }
+  save(); render();
+  TN.undoToast((go.length === 1 ? go[0].name : go.length + " students") + " deleted", () => TN.restore(go.map(s => s.id)), ok);
+};
+TN.restore = function(ids){
+  const t = TN.trash(), back = [], keep = [];
+  t.forEach(x => (ids.includes(x.s.id) ? back : keep).push(x));
+  const add = back.filter(x => !students.some(s => s.id === x.s.id)).map(x => migrate(x.s));
+  students = students.concat(add);
+  TN.trashSave(keep); save(); render();
+  if(add.length) toast(add.length === 1 ? add[0].name + " is back" : add.length + " students are back");
+};
+TN.undoToast = function(msg, undo, kept){
+  document.querySelectorAll(".toast.undo").forEach(x => x.remove());
+  const t = document.createElement("div");
+  t.className = "toast undo";
+  t.innerHTML = esc(msg) + ' <button class="tnUndo">Undo</button>';
+  t.querySelector("button").onclick = () => { t.remove(); undo(); };
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 7000);
+  if(!kept) toast("Couldn't keep a copy in Recently deleted on this device");
+};
+
+/* the list of students to tick */
+TN.bulk = null;
+TN.bulkOpen = function(){
+  if(!students.length) return;
+  TN.bulk = { pick: {}, q: "", sure: false };
+  TN.bulkDraw();
+};
+TN.bulkIds = () => students.filter(s => TN.bulk.pick[s.id]).map(s => s.id);
+TN.bulkDraw = function(){
+  const b = TN.bulk, root = document.getElementById("modalRoot"); if(!b || !root) return;
+  const ids = TN.bulkIds(), n = ids.length;
+  let h = '<div class="overlay" onclick="if(event.target===this)TN.bulkClose()"><div class="modal tnBulk">';
+  if(!b.sure){
+    h += "<h2>Delete students</h2>"+
+      '<div class="small" style="margin:-4px 0 12px;line-height:1.45">Tick the students to remove. Deleted students go to Recently deleted for '+TRASH_DAYS+' days, so you can bring them back with all their lessons, invoices and notes.</div>'+
+      (students.length > 8 ? '<input class="inp" id="tnBulkQ" type="search" autocomplete="off" placeholder="Find a student" value="'+esc(b.q)+'" oninput="TN.bulk.q=this.value;TN.bulkRows()" style="margin-bottom:10px">' : "")+
+      '<div id="tnBulkRows" class="tnBulkList"></div>'+
+      '<div class="acts"><button class="btn" onclick="TN.bulkClose()">Cancel</button>'+
+      '<button class="btn primary dangerFill" id="tnBulkGo" onclick="TN.bulkSure()"'+(n ? "" : " disabled")+">"+(n ? "Delete " + n : "Delete")+"</button></div>";
+  } else {
+    const go = students.filter(s => ids.includes(s.id));
+    h += "<h2>Delete "+(n === 1 ? "this student" : "these "+n+" students")+"?</h2>"+
+      '<div class="tnBulkList">'+go.map(s => {
+        const w = TN.stuWarn(s);
+        return '<div class="tnBulkRow sure"><div><div class="tnBulkN">'+esc(s.name)+"</div>"+
+          (w.length ? '<div class="tnBulkW">'+esc(w.join(" · "))+"</div>" : "")+"</div></div>";
+      }).join("")+"</div>"+
+      '<div class="small" style="margin-top:10px;line-height:1.45">You can restore them from Recently deleted, at the bottom of the student list, for '+TRASH_DAYS+" days.</div>"+
+      '<div class="acts"><button class="btn" onclick="TN.bulk.sure=false;TN.bulkDraw()">Back</button>'+
+      '<button class="btn primary dangerFill" onclick="TN.bulkDo()">Yes, delete '+n+"</button></div>";
+  }
+  root.innerHTML = h + "</div></div>";
+  if(!b.sure) TN.bulkRows();
+};
+TN.bulkRows = function(){
+  const b = TN.bulk, el = document.getElementById("tnBulkRows"); if(!b || !el) return;
+  const q = norm(b.q || "");
+  const list = students.slice().sort((x, y) => x.name.localeCompare(y.name))
+    .filter(s => !q || (" " + norm(s.name + " " + (s.parent || ""))).includes(" " + q));
+  el.innerHTML = list.length ? list.map(s => {
+    const w = TN.stuWarn(s), on = !!b.pick[s.id];
+    return '<label class="tnBulkRow'+(on ? " on" : "")+'"><input type="checkbox"'+(on ? " checked" : "")+' onchange="TN.bulkTick(\''+s.id+'\',this.checked)">'+
+      '<div><div class="tnBulkN">'+esc(s.name)+'</div><div class="tnBulkM">'+esc(slotLabel(s.slot))+" · "+s.lessons.length+(s.lessons.length === 1 ? " lesson" : " lessons")+"</div>"+
+      (w.length ? '<div class="tnBulkW">'+esc(w.join(" · "))+"</div>" : "")+"</div></label>";
+  }).join("") : '<div class="empty">No student matches.</div>';
+};
+TN.bulkTick = function(id, on){
+  if(on) TN.bulk.pick[id] = true; else delete TN.bulk.pick[id];
+  TN.bulkRows();
+  const n = TN.bulkIds().length, go = document.getElementById("tnBulkGo");
+  if(go){ go.disabled = !n; go.textContent = n ? "Delete " + n : "Delete"; }
+};
+TN.bulkSure = function(){ if(TN.bulkIds().length){ TN.bulk.sure = true; TN.bulkDraw(); } };
+TN.bulkDo = function(){ const ids = TN.bulkIds(); TN.bulk = null; closeModal(); TN.binStudents(ids); };
+TN.bulkClose = function(){ TN.bulk = null; closeModal(); };
+
+/* Recently deleted */
+TN.trashOpen = function(){
+  const t = TN.trash(), root = document.getElementById("modalRoot");
+  if(!t.length){ closeModal(); return; }
+  root.innerHTML = '<div class="overlay" onclick="if(event.target===this)closeModal()"><div class="modal tnBulk">'+
+    "<h2>Recently deleted</h2>"+
+    '<div class="small" style="margin:-4px 0 12px;line-height:1.45">Students stay here for '+TRASH_DAYS+" days after they're deleted, then they're removed for good.</div>"+
+    '<div class="tnBulkList">'+t.map(x => {
+      const left = Math.max(1, Math.ceil(TRASH_DAYS - (Date.now() - new Date(x.at).getTime()) / 864e5));
+      return '<div class="tnBulkRow sure"><div style="flex:1"><div class="tnBulkN">'+esc(x.s.name)+'</div>'+
+        '<div class="tnBulkM">Deleted '+fmtDate(x.at.slice(0, 10))+" · "+left+(left === 1 ? " day" : " days")+" left</div></div>"+
+        '<button class="btn" onclick="TN.restore([\''+x.s.id+'\']);TN.trashOpen()">Restore</button></div>';
+    }).join("")+"</div>"+
+    '<div class="acts" style="justify-content:space-between"><button class="link" style="color:#a04a4a" onclick="TN.trashEmpty()">Delete all now</button>'+
+    '<span style="display:flex;gap:8px">'+(t.length > 1 ? '<button class="btn" onclick="TN.restore(TN.trash().map(x=>x.s.id));closeModal()">Restore all</button>' : "")+
+    '<button class="btn primary" onclick="closeModal()">Done</button></span></div></div></div>';
+};
+TN.trashEmpty = async function(){
+  const n = TN.trash().length;
+  if(!(await askConfirm("Permanently delete "+(n === 1 ? "this student" : "these "+n+" students")+"? This can't be undone.", "Delete permanently", true))) return;
+  TN.trashSave([]); closeModal(); renderRoster();
+};
+
+/* the student list: links at the bottom */
+{
+  const baseFold = TN.rosterFold;
+  TN.rosterFold = function(){
+    baseFold();
+    const el = document.getElementById("roster"); if(!el || !students.length && !TN.trash().length) return;
+    const n = TN.trash().length;
+    el.insertAdjacentHTML("beforeend", '<div class="rfoot">'+
+      (students.length ? '<button class="link" onclick="TN.bulkOpen()">Delete students…</button>' : "")+
+      (n ? '<button class="link" onclick="TN.trashOpen()">Recently deleted ('+n+")</button>" : "")+"</div>");
+  };
+}
+/* deleting one student from Edit details also goes to Recently deleted */
+removeStudent = async function(){
+  const s = getSel(); if(!s) return;
+  if(!(await askConfirm("Delete "+s.name+"? You can restore them from Recently deleted, at the bottom of the student list, for "+TRASH_DAYS+" days.", "Delete student", true))) return;
+  TN.binStudents([s.id]);
 };
 
 /* ── connecting the notes area to the rest of the app ──
