@@ -483,6 +483,12 @@
   .tnpresets{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
   .tnpresets .btn{padding:6px 11px;font-size:12.5px}
   .tnchecks{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 12px;font-size:14px}
+  .tnDates{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 14px;max-height:180px;overflow-y:auto}
+  .tnDate{border:1px solid var(--line);background:var(--card);color:var(--navy);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:600}
+  .tnDate.in{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+  .tnDate.a{box-shadow:0 0 0 2px #c9a24a}
+  .tnDateY{font-size:12px;font-weight:700;color:var(--faint);width:100%;margin-top:4px}
+  .tnDateY:first-child{margin-top:0}
   .tnchecks label{display:inline-flex;align-items:center;gap:6px}
   /* music */
   .tnlib{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;
@@ -4526,7 +4532,26 @@ TN.periods = function(s){
   }).filter(Boolean).reverse();
   const open = s.lessons.slice(invoicedTo(s));
   if(open.length) out.unshift({ key: "open", label: "Lessons not invoiced yet (" + open.length + ")", from: open[0].date, to: todayISO() });
+  const nd = TN.noteDates(s);
+  if(nd.length) out.push({ key: "allnotes", label: "All notes · " + nd.length + (nd.length === 1 ? " date" : " dates") + " (" + (nd.length === 1 ? fmtDate(nd[0]) : fmtDate(nd[0]) + " – " + fmtDate(nd[nd.length - 1])) + ")", from: nd[0], to: nd[nd.length - 1] });
   return out;
+};
+/* the days this student has a lesson note, oldest first */
+TN.noteDates = s => Array.from(new Set((s.notes || []).filter(n => n.date && ((n.text || "").trim() || (n.practice || "").trim())).map(n => n.date))).sort();
+TN.datesHtml = function(r, s){
+  const nd = TN.noteDates(s); if(!nd.length || r.back) return "";
+  const years = Array.from(new Set(nd.map(d => d.slice(0, 4))));
+  const chip = d => '<button class="tnDate'+(d >= r.from && d <= r.to ? " in" : "")+(r.pickA === d ? " a" : "")+'" onclick="TN.repPick(\''+d+'\')">'+
+    esc(new Date(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)).toLocaleDateString(undefined, { day: "numeric", month: "short" }))+"</button>";
+  return '<span class="flabel">Dates with notes · '+(r.pickA ? "<strong>now tap the last date</strong>" : "tap the first and last date to include")+"</span>"+
+    '<div class="tnDates">'+years.map(y => (years.length > 1 ? '<span class="tnDateY">'+y+"</span>" : "")+nd.filter(d => d.startsWith(y)).map(chip).join("")).join("")+"</div>";
+};
+TN.repPick = function(d){
+  const r = TN.rep; if(!r) return;
+  r.period = "dates"; r.inv = null;
+  if(!r.pickA){ r.from = r.to = d; r.pickA = d; }
+  else { r.from = r.pickA < d ? r.pickA : d; r.to = r.pickA < d ? d : r.pickA; r.pickA = null; }
+  renderPage();
 };
 TN.applyPeriod = function(r){
   const s = students.find(x => x.id === r.sid), p = TN.periods(s).find(x => x.key === r.period);
@@ -4580,6 +4605,7 @@ TN.reportHtml = function(){
         '<option value="dates"'+(r.period === "dates" ? " selected" : "")+">Other dates…</option></select></label>"+
       (r.period === "dates" ? '<div class="row2"><label class="field"><span class="flabel">From</span><input class="inp" type="date" value="'+r.from+'" onchange="TN.repSet(\'from\',this.value)"></label>'+
         '<label class="field"><span class="flabel">To</span><input class="inp" type="date" value="'+r.to+'" onchange="TN.repSet(\'to\',this.value)"></label></div>' : "")+
+      TN.datesHtml(r, s)+
       '<span class="flabel">Include</span><div class="tnchecks">'+
         [["plan", "Current focus"], ["pieces", "Pieces"], ["notes", "Lesson notes"]].map(([k, l]) =>
           '<label><input type="checkbox"'+(r[k] ? " checked" : "")+' onchange="TN.repSet(\''+k+'\',this.checked)"> '+l+"</label>").join("")+"</div>"+
@@ -4597,6 +4623,7 @@ TN.reportHtml = function(){
 };
 TN.repSet = function(k, v){
   const r = TN.rep; if(!r) return;
+  if(k === "period" || k === "from" || k === "to") r.pickA = null;
   if(k === "period"){ r.period = v; if(v === "dates" && r.inv){ r.inv = null; } TN.applyPeriod(r); renderPage(); return; }
   if(k === "from" || k === "to"){ if(v) r[k] = v; if(r.from > r.to){ const t = r.from; r.from = r.to; r.to = t; } renderPage(); return; }
   r[k] = v; TN.keepRepSoon(r);
