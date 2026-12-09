@@ -418,6 +418,146 @@
   svg{flex-shrink:0}
   .center{display:flex;flex-direction:column;align-items:center;justify-content:center;
     gap:16px;color:var(--faint);text-align:center;padding:50px 20px}
+
+  /* ────────── notes area ────────── */
+  .btn.tnOn{background:#eef3f8;border-color:var(--navy)}
+  .tnbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:-6px 0 20px}
+  .tntabs{display:flex;gap:4px;background:var(--cream2);border:1px solid var(--line);border-radius:11px;padding:3px;flex-wrap:wrap}
+  .tntab{border:none;background:none;border-radius:8px;padding:8px 13px;font-size:13.5px;font-weight:600;color:var(--faint)}
+  .tntab.on{background:var(--card);color:var(--navy);box-shadow:0 1px 4px rgba(32,52,79,.12)}
+  .tnsearch{padding:0 2px 10px}
+  .tnsearch .inp{font-size:14px;min-height:38px;padding:8px 11px}
+  .tnhits{font-size:11.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--faint);padding:10px 10px 6px}
+  .tnhit .sname{font-size:13.5px}
+  .tnhit .smeta{display:block;font-size:12.5px;color:var(--navy);line-height:1.4}
+  mark{background:#f3e3b5;color:inherit;border-radius:2px;padding:0 1px}
+  .tnta{width:100%;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 12px;
+    color:var(--navy);font-size:15px;font-family:inherit;line-height:1.45;resize:vertical}
+  .tnta:focus{outline:none;border-color:var(--navy)}
+  .tnplan{background:var(--cream);font-size:14.5px}
+  .tnprep{border-color:var(--nowBorder);background:#fffdf7}
+  .tnlast{padding:10px 0;border-top:1px solid var(--lineSoft)}
+  .tnlast:first-of-type{border-top:none}
+  .tndate{font-size:12.5px;font-weight:700;color:var(--navy)}
+  .tntext{font-size:14.5px;line-height:1.5;white-space:pre-wrap;margin-top:3px}
+  .tnwork{font-size:14px;line-height:1.5;white-space:pre-wrap;margin-top:4px}
+  .tnwork b{font-size:12px;font-weight:700;color:#3f7a5a}
+  .tnpriv{font-size:13px;line-height:1.45;color:var(--faint);white-space:pre-wrap;margin-top:4px;font-style:italic}
+  .tnchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .tnchip{border:1px solid var(--line);background:var(--card);color:var(--navy);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+  .tnptag{border:1px solid var(--line);background:var(--cream);color:var(--navy);border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:600;margin-left:6px}
+  .tnsent{font-size:11.5px;font-weight:700;color:#3f7a5a;margin-left:6px}
+  .tnnote{padding:12px 2px;border-bottom:1px solid var(--lineSoft)}
+  .tnnote:last-child{border-bottom:none}
+  .tnacts{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+  .tnform .field{margin-bottom:10px}
+  .tnform details{margin:2px 0 12px}
+  .tnform summary{font-size:13px;font-weight:600;color:var(--navy);cursor:pointer}
+  .tnform details .tnta{margin-top:8px}
+  .tnbtns{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+  .tnto{font-size:12.5px;color:var(--faint);margin-top:9px;line-height:1.45}
+  .tnto strong{color:var(--navy)}
+  .tnplist{list-style:none;margin:0 0 10px;padding:0}
+  .tnplist li{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--lineSoft)}
+  .tnplist li:last-child{border-bottom:none}
+  .tnpname{font-size:14.5px;font-weight:600;background:none;border:none;color:var(--navy);padding:0;text-align:left}
+  .tnpsub{font-size:12px;color:var(--faint);margin-top:2px}
+  .tnrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .tnrow select.inp{flex:1;min-width:170px;width:auto}
+  .tnwarn{font-size:13px;color:#8a6420;background:#fbf4e6;border:1px solid #ecd9b0;border-radius:9px;padding:9px 12px;line-height:1.45}
+  .tnok{font-size:13px;color:#2f6a48;background:#f2f8f3;border:1px solid #cfe3d5;border-radius:9px;padding:9px 12px;line-height:1.45}
+  .tnempty{color:var(--faint);font-size:13.5px;line-height:1.5}
+  /* lesson summary and report on the studio's paper */
+  .paper .tnSec{font-size:14px;font-weight:700;margin:18px 0 6px}
+  .paper .tnEdit{width:100%;font:inherit;font-size:13px;color:#3f4757;line-height:1.55;background:rgba(255,255,255,.5);
+    border:1px dashed #cfccc4;border-radius:6px;padding:6px 8px;resize:vertical}
+  .paper .tnList{margin:0;padding-left:18px;font-size:13px;line-height:1.6}
+  .paper .tnRn{padding:8px 0;border-bottom:1px solid #cfccc4;font-size:12.5px;line-height:1.5}
+  .paper .tnRn b{font-weight:600}
+  .paper .tnRn.off{opacity:.35}
+  .paper .tnRn .link{float:right;font-size:11px}
+  .paper .tnPiece{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:6px 0;border-bottom:1px solid #cfccc4}
+  .paper .tnPiece span:last-child{color:#5f6574;white-space:nowrap}
+  .paper .tnMsg{font-size:13px;line-height:1.55;white-space:pre-wrap}
+  .tnctl .row2 .field{flex:1;min-width:140px}
+  .tnpresets{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+  .tnpresets .btn{padding:6px 11px;font-size:12.5px}
+  .tnchecks{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 12px;font-size:14px}
+  .tnchecks label{display:inline-flex;align-items:center;gap:6px}
+  /* music */
+  .tnlib{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;margin-bottom:8px;color:var(--navy)}
+  .tnlib:hover{border-color:var(--navy)}
+  .tnlibt{font-size:15px;font-weight:650}
+  .tnlibs{font-size:12.5px;color:var(--faint);margin-top:3px;line-height:1.4}
+  .tncheck{font-size:11px;font-weight:700;color:#8a6420;background:#fbf4e6;border:1px solid #ecd9b0;border-radius:6px;padding:1px 7px;margin-left:6px}
+  .tnfilters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;margin:0 0 12px}
+  .tnfilters .inp{font-size:14px;min-height:38px;padding:7px 10px}
+  @media(max-width:760px){ .tnfilters{grid-template-columns:1fr 1fr} .tnfilters input{grid-column:1/-1} }
+  .tnfiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin:12px 0}
+  .tntile{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:3/4;
+    background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;padding:0}
+  .tntile img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .tntile .pdfph{font-size:12px;color:var(--faint);padding:10px;text-align:center;word-break:break-word}
+  .tntile .pdfph b{display:block;font-size:18px;color:var(--navy);margin-bottom:4px}
+  .tntile .badge{position:absolute;left:6px;bottom:6px;background:var(--navy);color:var(--cream);font-size:10px;font-weight:700;border-radius:4px;padding:1px 6px}
+  .tnfmeta{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;color:var(--faint);margin-top:4px}
+  .tnviewer{position:fixed;inset:0;z-index:95;background:rgba(24,40,56,.95);display:flex;flex-direction:column;
+    padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+  .tnvbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;color:var(--cream);font-size:14px;font-weight:600}
+  .tnvbar .btn{background:rgba(255,255,255,.12);color:var(--cream);border-color:transparent}
+  .tnvbody{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start}
+  .tnvbody img{max-width:100%;height:auto;background:#fff}
+  .tnvpages{width:100%;max-width:1100px;display:grid;gap:12px;padding:0 8px 20px}
+  .tnvpages canvas{width:100%;height:auto;background:#fff;display:block}
+  .tnvmsg{color:var(--cream);padding:30px;text-align:center}
+  /* import */
+  .tnsheet{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px}
+  .tnsheet.off{opacity:.55}
+  .tnshead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .tnshcheck{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+  .tnshcheck input{margin-top:3px;width:17px;height:17px}
+  .tnsbody{margin-top:10px;padding-top:10px;border-top:1px solid var(--lineSoft)}
+  .tntable{width:100%;border-collapse:collapse;margin-top:8px}
+  .tntable th{font-size:10.5px;color:var(--faint);text-transform:uppercase;letter-spacing:1px;text-align:left;padding:6px 4px;border-bottom:2px solid var(--navy)}
+  .tntable td{font-size:12.5px;padding:7px 4px;border-bottom:1px solid var(--lineSoft);vertical-align:top;white-space:pre-wrap}
+  .tnmatch{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;align-items:center}
+  .tnmatch .inp{font-size:14px;min-height:38px;padding:7px 10px}
+  @media(max-width:560px){ .tnmatch{grid-template-columns:1fr} }
+  .tnsteps{font-size:12px;color:var(--faint);font-weight:600;margin-bottom:10px}
+  .tnsteps b{color:var(--navy)}
+
+  .tnInvRep{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);
+    border-radius:10px;padding:10px 14px;margin-top:10px;font-size:13px;color:var(--faint)}
+  .tnInvRep .lvToggle{font-weight:600}
+  .tnInvRep .btn{padding:7px 12px;font-size:13px;margin-left:auto}
+
+  .tnstutabs{display:inline-flex;margin:14px 0 4px}
+
+  /* foldable student list: a bar on phones, a slim strip at the side on wider screens */
+  .rfold{display:flex;align-items:center;gap:8px;width:100%;padding:2px 2px 10px}
+  .rfoldTog{display:flex;align-items:center;gap:8px;background:none;border:none;padding:4px 2px;color:var(--navy);font-size:14px;font-weight:700;flex-shrink:0}
+  .rfoldS{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:600;color:var(--navy);
+    background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+  .rfoldS::placeholder{color:var(--navy);opacity:.85}
+  .rfoldS:focus{outline:none;border-color:var(--navy)}
+  .rfoldS:focus::placeholder{opacity:.4}
+  .rfoldH{background:none;border:none;padding:4px 2px;font-size:12.5px;font-weight:600;color:var(--faint);text-decoration:underline;flex-shrink:0}
+  aside.folded > *:not(.rfold){display:none}
+  @media(min-width:761px){
+    aside{transition:width .18s ease,min-width .18s ease}
+    aside.folded{width:52px;min-width:52px;padding:12px 6px;overflow:hidden}
+    aside.folded .rfold{flex-direction:column;gap:12px;padding:4px 0;height:100%;justify-content:flex-start}
+    aside.folded .rfoldTog{flex-direction:column;gap:12px}
+    aside.folded .rfoldT{writing-mode:vertical-rl;letter-spacing:1px}
+    aside.folded .rfoldS,aside.folded .rfoldH{display:none}
+  }
+  @media(max-width:760px){
+    .rfold{padding:4px 2px 6px}
+    .body{align-content:flex-start}
+    aside.folded{max-height:none;overflow:visible;padding:8px 12px}
+  }
+  @media(prefers-reduced-motion:reduce){ aside{transition:none} }
 </style>
 </head>
 <body>
@@ -1065,7 +1205,7 @@ function renderPage(){
       '<div class="cycTop"><div class="cycHead">Current cycle · '+left+(left===1?" lesson":" lessons")+
         ' <span class="gcount">not yet invoiced</span></div>'+
         (left >= BLOCK
-          ? '<button class="btn primary" onclick="createInvoice('+BLOCK+')">'+I.file+" Invoice lessons "+(billedTo+1)+"–"+(billedTo+BLOCK)+"</button>"
+          ? '<button class="btn primary" onclick="createInvoice('+BLOCK+')">'+I.file+" Invoice lessons 1–"+BLOCK+"</button>"
           : "")+
       "</div>";
     if(left === 0){ /* only leave days so far this cycle */ }
@@ -1075,7 +1215,7 @@ function renderPage(){
           '<span class="small">Invoice</span>'+
           '<input class="tinp" id="invQty" style="width:64px" type="number" inputmode="numeric" min="1" max="'+max+
             '" value="'+dflt+'" onfocus="this.select()">'+
-          '<span class="small">lessons from lesson '+(billedTo+1)+" (up to "+max+")</span>"+
+          '<span class="small">lessons from #1 (up to '+max+")</span>"+
           '<button class="btn primary" style="margin-left:auto" onclick="createInvoice()">Create</button>'+
           '<button class="btn" onclick="tog(\'partial\')">Cancel</button>'+
         "</div></div>";
@@ -1084,7 +1224,7 @@ function renderPage(){
         (left >= BLOCK ? "Invoice a different number of lessons" : "Invoice "+left+(left===1?" lesson":" lessons")+" now")+"</button>";
     }
     const rows = [];
-    for(let n = done; n > billedTo; n--) rows.push({ d: s.lessons[n-1].date, html: lrow(s.lessons[n-1], n, false) });
+    for(let n = done; n > billedTo; n--) rows.push({ d: s.lessons[n-1].date, html: lrow(s.lessons[n-1], n - billedTo, false) });   // numbered from #1 in each cycle
     curLeaves.forEach(l => rows.push({ d: l.date, html: leaveRow(l) }));
     rows.sort((a,b) => b.d.localeCompare(a.d)).forEach(r => { h += r.html; });
     h += "</div>";
@@ -1110,7 +1250,7 @@ function renderPage(){
       '<div class="grpHead">'+
         '<button class="grpTog" onclick="togGroup('+id+')">'+
           '<span class="chev'+(open?" open":"")+'">›</span>'+
-          '<span class="gmain"><span class="gtitle">Lessons '+inv.from+"–"+inv.to+
+          '<span class="gmain"><span class="gtitle">Invoice '+(s.invoices.indexOf(inv) + 1)+
             ' <span class="gcount">'+cnt+(cnt===1?" lesson":" lessons")+"</span></span>"+
             '<span class="gspan">'+invSpan(s, inv)+"</span></span>"+
         "</button>"+
@@ -1140,7 +1280,7 @@ function renderPage(){
                                : "Invoice created, not sent yet · "+money(invTotal(s, inv)))+
         "</div>"+
         '<div class="grpActs">'+acts+"</div>";
-      for(let n = inv.to; n >= inv.from; n--) if(s.lessons[n-1]) h += lrow(s.lessons[n-1], n, true);
+      for(let n = inv.to; n >= inv.from; n--) if(s.lessons[n-1]) h += lrow(s.lessons[n-1], n - inv.from + 1, true);
       h += '<div class="lockNote">These lessons are on an invoice, so they can\'t be removed here. Delete the invoice first if something needs fixing.</div>';
       h += "</div>";
     }
@@ -2328,7 +2468,7 @@ function askPaid(id){
   document.getElementById("modalRoot").innerHTML =
     '<div class="overlay" onclick="if(event.target===this)closeModal()"><div class="modal">'+
     "<h2>Record payment</h2>"+
-    '<div class="small" style="margin:-8px 0 14px">Lessons '+inv.from+"–"+inv.to+" · "+money(due)+" due</div>"+
+    '<div class="small" style="margin:-8px 0 14px">Invoice '+(s.invoices.indexOf(inv) + 1)+" · "+(inv.to - inv.from + 1)+((inv.to - inv.from) ? " lessons" : " lesson")+" · "+money(due)+" due</div>"+
     '<div class="row2">'+
       '<label class="field" style="flex:1;min-width:140px"><span class="flabel">Date paid</span>'+
         '<input class="inp" id="pDate" type="date" value="'+todayISO()+'"></label>'+
@@ -2663,6 +2803,7 @@ function cloudDocs(){
   if(settings.sig) want.sig  = JSON.stringify({ data: settings.sig });
   if(logoData)     want.logo = JSON.stringify({ data: logoData });
   if(markData)     want.logoMark = JSON.stringify({ data: markData });
+  if(library.length) want.library = JSON.stringify({ items: library });
   return want;
 }
 
@@ -2717,7 +2858,7 @@ async function pullCloud(){
   const docs = {};
   snap.docs.forEach(d => { if(d.exists) docs[d.id] = clone(d.data()); });
   const stuKeys = Object.keys(docs).filter(k => k.indexOf("stu_") === 0);
-  const found = stuKeys.length || docs.settings || docs.logo || docs.sig;
+  const found = stuKeys.length || docs.settings || docs.logo || docs.sig || docs.library;
   if(!found) return false;
 
   students = stuKeys.map(k => migrate(docs[k]))
@@ -2727,6 +2868,7 @@ async function pullCloud(){
   settings.sig = docs.sig ? docs.sig.data : null;
   logoData = docs.logo ? docs.logo.data : null;
   markData = docs.logoMark ? docs.logoMark.data : null;
+  if(docs.library && Array.isArray(docs.library.items)) library = docs.library.items;
 
   // remember what's already stored, so only real changes are written back
   Cloud.written = {};
@@ -2738,12 +2880,14 @@ async function pullCloud(){
   if(docs.sig)      Cloud.written.sig = w.sig;
   if(docs.logo)     Cloud.written.logo = w.logo;
   if(docs.logoMark) Cloud.written.logoMark = w.logoMark;
+  if(docs.library)  Cloud.written.library = w.library;
 
   // refresh this browser's cache
   try{ localStorage.setItem(KEY, JSON.stringify(students)); }catch(e){}
   try{ localStorage.setItem(SET, JSON.stringify(settings)); }catch(e){}
   try{ if(logoData) localStorage.setItem(LOGO, logoData); else localStorage.removeItem(LOGO); }catch(e){}
   try{ if(markData) localStorage.setItem(LOGO_MARK, markData); else localStorage.removeItem(LOGO_MARK); }catch(e){}
+  try{ localStorage.setItem(LIB_KEY, JSON.stringify(library)); }catch(e){}
   return true;
 }
 
@@ -2847,6 +2991,1953 @@ function showTextDialog(title, text){
   document.getElementById("txClose").onclick = () => { root.innerHTML = ""; };
   const ta = document.getElementById("txOut"); ta.focus(); ta.select();
 }
+
+
+/* ────────── notes area ──────────
+   Lesson notes, lesson summaries, progress reports, music and note import,
+   opened with the Notes button. Notes live on each student's own record
+   (s.notes, s.plan, s.pieceLinks), so backups, restores and account storage
+   carry them with everything else. The music library is kept apart (LIB_KEY);
+   its files stay in this browser's file storage (IndexedDB) and travel in the
+   backup file. */
+const LIB_KEY = "lessons.library.v1";
+let library = [];
+const TN = {
+  on: false, view: "notes", q: "", editing: null, imp: null, pid: null, editPiece: false, fromSid: null,
+  rep: null, sum: null, last: Date.now(), lib: { q: "", type: "", level: "", use: "" }, undo: null,
+  musicFor: null, viewer: null, thumbTried: new Set(), urls: {}
+};
+TN.icon = {
+  lock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  note: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
+  send: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>'
+};
+const STATUS = { learning: "Learning", polishing: "Polishing", finished: "Finished" };
+const PIECE_TYPES = ["Own composition", "Arrangement", "Published piece"];
+const norm = s => String(s ?? "").trim().replace(/\s+/g, " ").toLowerCase();
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmtSize = b => b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+const firstName = s => String(s.name || "").trim().split(/\s+/)[0] || "Student";
+
+function tnMigrate(s){
+  if(!Array.isArray(s.notes)) s.notes = [];
+  if(!Array.isArray(s.pieceLinks)) s.pieceLinks = [];
+  if(typeof s.plan !== "string") s.plan = "";
+  if(typeof s.earlier !== "string") s.earlier = "";
+  return s;
+}
+function loadLibrary(){
+  try{ library = JSON.parse(localStorage.getItem(LIB_KEY)) || []; }catch(e){ library = []; }
+  if(!Array.isArray(library)) library = [];
+}
+function saveLibrary(){
+  try{ localStorage.setItem(LIB_KEY, JSON.stringify(library)); }catch(e){ toast("Could not save the music library"); }
+  if(Cloud.on) queueSync();
+}
+
+TN.close = function(){
+  if(!TN.on) return;
+  TN.on = false; TN.imp = null; TN.rep = null; TN.pid = null; TN.editing = null; TN.sum = null; TN.q = "";
+  if(document.querySelector("#modalRoot .tnModal")) closeModal();
+  if(typeof closeMail === "function") closeMail();
+  TN.closeViewer();
+  render();
+};
+
+/* ── notes helpers ── */
+/* "HW:", "Homework:", "NL:", "Practise:" lines count as things to work on (imported notes keep them inline) */
+const WORK_RE = /^\s*(hw|homework|nl|next lesson|next time|practi[cs]e|to work on|work on)\s*[:;\-–]\s*/i;
+function splitNote(n){
+  if(n.practice != null) return { learned: String(n.text || "").trim(), workOn: String(n.practice || "").trim(), priv: String(n.private || "").trim() };
+  const learned = [], work = [];
+  String(n.text || "").split("\n").forEach(l => { const m = l.match(WORK_RE); if(m) work.push(l.slice(m[0].length).trim()); else learned.push(l); });
+  return { learned: learned.join("\n").trim(), workOn: work.join("\n").trim(), priv: String(n.private || "").trim() };
+}
+// what a parent may see of a note: never the private part
+function sharedText(n){ const p = splitNote(n); return p.learned + (p.workOn ? (p.learned ? "\n" : "") + "To work on: " + p.workOn.replace(/\n/g, "; ") : ""); }
+const bulletLines = t => String(t || "").split("\n").map(x => x.replace(/^[\s•\-*]+/, "").trim()).filter(Boolean);
+const notesOf = s => (s.notes || []).slice().sort((a, b) => b.date.localeCompare(a.date) || (b.created || 0) - (a.created || 0));
+TN.piece = id => library.find(p => p.id === id);
+const linksOf = s => (s.pieceLinks || []).filter(a => TN.piece(a.pid))
+  .sort((a, b) => (a.status === "finished") - (b.status === "finished") || String(b.start || "").localeCompare(String(a.start || "")));
+const linksOfPiece = pid => { const out = []; students.forEach(s => (s.pieceLinks || []).forEach(a => { if(a.pid === pid) out.push({ s, a }); })); return out; };
+const sortedLibrary = () => library.slice().sort((a, b) => a.title.localeCompare(b.title, "en", { sensitivity: "base" }));
+
+/* ── rendering ── */
+TN.go = function(view){
+  TN.view = view; TN.editing = null; TN.editPiece = false;
+  if(view !== "music"){ TN.pid = null; TN.fromSid = null; TN.dropDrafts(); }
+  if(view === "music"){ TN.pid = null; TN.fromSid = null; }
+  renderPage(); window.scrollTo(0, 0);
+};
+TN.bar = function(){
+  const tabs = [["notes", "Lesson notes"], ["music", "Music library"], ["import", "Import notes"]];
+  const cur = TN.view === "report" ? "notes" : TN.view;
+  return '<div class="tnbar"><div class="tntabs">'+
+    tabs.map(([k, l]) => '<button class="tntab'+(cur === k ? " on" : "")+'" onclick="TN.go(\''+k+'\')">'+l+"</button>").join("")+
+    '</div><button class="btn" onclick="TN.close()">Close notes</button></div>';
+};
+TN.render = function(){
+  const el = document.getElementById("page");
+  let h = TN.bar();
+  if(TN.view === "music") h += (TN.pid && TN.piece(TN.pid)) ? TN.pieceHtml(TN.piece(TN.pid)) : TN.libraryHtml();
+  else if(TN.view === "import") h += TN.importHtml();
+  else if(TN.view === "report" && TN.rep && students.some(x => x.id === TN.rep.sid)) h += TN.reportHtml();
+  else{
+    if(TN.view === "report") TN.view = "notes";
+    const s = getSel();
+    h += s ? TN.studentHtml(s) : '<div class="center">'+mandala(72, "#d8d0bf")+"<span>Select a student to see their lesson notes.</span></div>";
+  }
+  el.innerHTML = h;
+  if(TN.view === "music") TN.loadThumbs();
+  if(TN.view === "report") TN.prepReport();
+};
+
+/* roster in the notes area: search across names and notes */
+TN.roster = function(){
+  const el = document.getElementById("roster");
+  if(document.activeElement && document.activeElement.id === "tnQ"){       // typing: refresh the list only
+    const l = document.getElementById("tnList"); if(l) l.innerHTML = TN.listHtml(); return;
+  }
+  el.innerHTML = '<div class="nowline">'+TN.icon.note+" Notes</div>"+
+    '<div class="tnsearch"><input class="inp" id="tnQ" type="search" placeholder="Search students and notes" value="'+esc(TN.q)+'" oninput="TN.search(this.value)"></div>'+
+    '<div id="tnList">'+TN.listHtml()+"</div>";
+};
+TN.search = function(v){ TN.q = v; const l = document.getElementById("tnList"); if(l) l.innerHTML = TN.listHtml(); };
+TN.snippet = function(text, q){
+  const t = String(text).replace(/\s+/g, " "), i = t.toLowerCase().indexOf(q);
+  if(i < 0) return esc(t.slice(0, 100));
+  const a = Math.max(0, i - 40), b = Math.min(t.length, i + q.length + 60);
+  return (a ? "…" : "")+esc(t.slice(a, i))+"<mark>"+esc(t.slice(i, i + q.length))+"</mark>"+esc(t.slice(i + q.length, b))+(b < t.length ? "…" : "");
+};
+TN.listHtml = function(){
+  const q = norm(TN.q);
+  if(!students.length) return '<div class="empty">No students yet.</div>';
+  const row = s => {
+    const n = notesOf(s), m = minsUntil(s.slot), soon = m <= 60 && m >= -60;
+    return '<button class="srow'+(s.id === selectedId ? " active" : "")+(soon ? " now" : "")+'" onclick="TN.pick(\''+s.id+'\')">'+
+      '<span><span class="sname">'+esc(s.name)+"</span>"+
+      '<span class="smeta">'+(n.length ? n.length+" note"+(n.length === 1 ? "" : "s")+", last "+fmtDate(n[0].date) : "No notes yet")+
+        (soon ? '<span class="nowbadge">now</span>' : "")+"</span></span></button>";
+  };
+  if(q.length < 2) return students.slice().sort((a, b) => minsUntil(a.slot) - minsUntil(b.slot)).map(row).join("");
+  const names = students.filter(s => norm(s.name).includes(q)).sort((a, b) => a.name.localeCompare(b.name));
+  const hits = [];
+  students.forEach(s => (s.notes || []).forEach(n => {
+    const pt = n.pid && TN.piece(n.pid) ? TN.piece(n.pid).title : "";
+    const hay = [n.text, n.practice, n.private, pt].filter(Boolean).join(" ").toLowerCase();
+    if(hay.includes(q)) hits.push({ s, n, where: [n.text, n.practice, n.private, pt].find(t => t && t.toLowerCase().includes(q)) || n.text });
+  }));
+  hits.sort((a, b) => b.n.date.localeCompare(a.n.date));
+  const plans = students.filter(s => (s.plan + " " + s.earlier).toLowerCase().includes(q));
+  let h = names.length ? '<div class="tnhits">Students</div>'+names.map(row).join("") : "";
+  h += '<div class="tnhits">In lesson notes ('+hits.length+")</div>";
+  h += hits.length ? hits.slice(0, 40).map(x => '<button class="srow tnhit" onclick="TN.openNote(\''+x.s.id+'\',\''+x.n.id+'\')"><span>'+
+      '<span class="sname">'+esc(x.s.name)+", "+fmtDate(x.n.date)+'</span><span class="smeta">'+TN.snippet(x.where, q)+"</span></span></button>").join("")
+    : '<div class="empty" style="padding-top:2px">No lesson notes mention “'+esc(TN.q.trim())+'”.</div>';
+  if(plans.length) h += '<div class="tnhits">In learning plans</div>'+plans.map(s => '<button class="srow tnhit" onclick="TN.pick(\''+s.id+'\')"><span>'+
+      '<span class="sname">'+esc(s.name)+'</span><span class="smeta">'+TN.snippet((s.plan.toLowerCase().includes(q) ? s.plan : s.earlier), q)+"</span></span></button>").join("");
+  return h;
+};
+TN.pick = function(id){
+  selectedId = id; TN.view = "notes"; TN.editing = null; TN.pid = null; TN.rep = null;
+  render(); if(window.innerWidth <= 760) document.getElementById("page").scrollIntoView({ behavior: "smooth" });
+};
+TN.openNote = function(sid, nid){
+  TN.pick(sid);
+  const el = document.querySelector('[data-note="'+nid+'"]');
+  if(el){ el.scrollIntoView({ block: "center" }); el.style.background = "#fdf6e3"; setTimeout(() => { el.style.background = ""; }, 2200); }
+};
+
+/* ── a student's notes page ── */
+TN.studentHtml = function(s){
+  const n = notesOf(s), cur = linksOf(s).filter(a => a.status !== "finished");
+  const to = billEmail(s);
+  let h = '<div class="tnbtns" style="justify-content:flex-end;margin-top:-4px"><button class="btn" onclick="TN.openReport()">'+I.file+" Progress report</button></div>";
+
+  // before the lesson
+  h += '<section style="margin-top:8px"><h3 class="sec">Before the lesson</h3><div class="panel tnprep">'+
+    '<label class="field"><span class="flabel">Learning plan</span>'+
+      '<textarea class="tnta tnplan" rows="3" placeholder="Current goals, pieces and techniques" oninput="TN.setPlan(this.value)">'+esc(s.plan)+"</textarea></label>"+
+    (cur.length ? '<span class="flabel">Current pieces</span><div class="tnchips">'+cur.map(a =>
+      '<button class="tnchip" onclick="TN.openPiece(\''+a.pid+'\')">'+TN.icon.note+" "+esc(TN.piece(a.pid).title)+"</button>").join("")+"</div>" : "")+
+    '<span class="flabel">Last lessons</span>'+
+    (n.length ? n.slice(0, 3).map(x => {
+      const p = splitNote(x);
+      return '<div class="tnlast"><div class="tndate">'+fmtDate(x.date)+(x.pid && TN.piece(x.pid) ? '<span class="tnptag">'+esc(TN.piece(x.pid).title)+"</span>" : "")+"</div>"+
+        (p.learned ? '<div class="tntext">'+esc(p.learned)+"</div>" : "")+
+        (p.workOn ? '<div class="tnwork"><b>To work on:</b> '+esc(p.workOn)+"</div>" : "")+
+        (p.priv ? '<div class="tnpriv">Private: '+esc(p.priv)+"</div>" : "")+"</div>";
+    }).join("") : '<div class="tnempty">No lesson notes yet.</div>')+
+    "</div></section>";
+
+  // today's note
+  const pieces = linksOf(s);
+  h += '<section><h3 class="sec">Lesson note</h3><div class="panel tnform">'+
+    '<div class="row2"><label class="field" style="width:170px"><span class="flabel">Date</span>'+
+      '<input class="inp" type="date" id="tnDate" value="'+todayISO()+'"></label>'+
+    (pieces.length ? '<label class="field" style="flex:1;min-width:170px"><span class="flabel">Piece (optional)</span><select class="inp" id="tnPiece">'+
+      '<option value="">No specific piece</option>'+pieces.map(a => '<option value="'+a.pid+'">'+esc(TN.piece(a.pid).title)+"</option>").join("")+"</select></label>" : "")+
+    "</div>"+
+    '<label class="field"><span class="flabel">What we covered</span>'+
+      '<textarea class="tnta" id="tnText" rows="4" placeholder="One thing per line: pieces, techniques, how it went"></textarea></label>'+
+    '<label class="field"><span class="flabel">To work on this week</span>'+
+      '<textarea class="tnta" id="tnPrac" rows="2" placeholder="Practice and homework, one thing per line"></textarea></label>'+
+    '<details><summary>Add a private note (never sent)</summary><textarea class="tnta" id="tnPriv" rows="2" placeholder="Only you see this"></textarea></details>'+
+    '<div class="tnbtns"><button class="btn" onclick="TN.saveNote(false)">Save note</button>'+
+      '<button class="btn primary" onclick="TN.saveNote(true)">'+TN.icon.send+" Save &amp; send to parent</button></div>"+
+    '<div class="tnto">'+(to ? "Lesson summaries go to <strong>"+esc(billName(s))+"</strong>, "+esc(to)+"."
+      : '<span class="warnTxt">No email saved for this student.</span> Add one with Edit details on the check-in page.')+"</div>"+
+    "</div></section>";
+
+  h += TN.studentPiecesHtml(s);
+
+  h += '<section><h3 class="sec">All notes ('+n.length+")</h3>"+
+    (n.length ? '<div class="panel" style="padding:4px 14px">'+n.map(x => TN.noteItem(s, x)).join("")+"</div>"
+      : '<div class="tnempty">Notes you save appear here, newest first. Old notes from Excel can be brought in with Import notes.</div>')+"</section>";
+  if(s.earlier) h += '<section><h3 class="sec">Earlier notes without a date</h3><div class="panel">'+
+    '<textarea class="tnta" rows="5" oninput="TN.setEarlier(this.value)">'+esc(s.earlier)+"</textarea></div></section>";
+  return h;
+};
+TN.noteItem = function(s, x){
+  if(TN.editing === x.id){
+    const p = splitNote(x), pieces = linksOf(s);
+    return '<div class="tnnote tnform" data-note="'+x.id+'">'+
+      '<div class="row2"><label class="field" style="width:170px"><span class="flabel">Date</span><input class="inp" type="date" id="tnEDate" value="'+x.date+'"></label>'+
+      (pieces.length ? '<label class="field" style="flex:1;min-width:170px"><span class="flabel">Piece</span><select class="inp" id="tnEPiece"><option value="">No specific piece</option>'+
+        pieces.map(a => '<option value="'+a.pid+'"'+(a.pid === x.pid ? " selected" : "")+">"+esc(TN.piece(a.pid).title)+"</option>").join("")+"</select></label>" : "")+"</div>"+
+      '<label class="field"><span class="flabel">What we covered</span><textarea class="tnta" id="tnEText" rows="4">'+esc(p.learned)+"</textarea></label>"+
+      '<label class="field"><span class="flabel">To work on</span><textarea class="tnta" id="tnEPrac" rows="2">'+esc(p.workOn)+"</textarea></label>"+
+      '<label class="field"><span class="flabel">Private note (never sent)</span><textarea class="tnta" id="tnEPriv" rows="2">'+esc(x.private || "")+"</textarea></label>"+
+      '<div class="tnbtns"><button class="btn primary" onclick="TN.saveEdit(\''+x.id+'\')">Save changes</button><button class="btn" onclick="TN.editNote(null)">Cancel</button></div></div>';
+  }
+  const p = splitNote(x);
+  return '<div class="tnnote" data-note="'+x.id+'">'+
+    '<div class="tndate">'+fmtDate(x.date)+
+      (x.pid && TN.piece(x.pid) ? '<button class="tnptag" onclick="TN.openPiece(\''+x.pid+'\')">'+esc(TN.piece(x.pid).title)+"</button>" : "")+
+      (x.src === "import" ? '<span class="mtag" style="margin-left:6px">imported</span>' : "")+
+      (x.sent ? '<span class="tnsent">'+I.checkSm+" sent "+fmtDate(x.sent.slice(0, 10))+"</span>" : "")+"</div>"+
+    (p.learned ? '<div class="tntext">'+esc(p.learned)+"</div>" : "")+
+    (p.workOn ? '<div class="tnwork"><b>To work on:</b> '+esc(p.workOn)+"</div>" : "")+
+    (p.priv ? '<div class="tnpriv">Private: '+esc(p.priv)+"</div>" : "")+
+    '<div class="tnacts"><button class="link" onclick="TN.openSummary(\''+s.id+'\',\''+x.id+'\')">Lesson summary</button>'+
+      '<button class="link" onclick="TN.editNote(\''+x.id+'\')">Edit</button>'+
+      '<button class="link" style="color:#a04a4a" onclick="TN.delNote(\''+x.id+'\')">Delete</button></div></div>';
+};
+let tnPlanTimer = null;
+TN.setPlan = function(v){ const s = getSel(); if(!s) return; s.plan = v; clearTimeout(tnPlanTimer); tnPlanTimer = setTimeout(save, 500); };
+TN.setEarlier = function(v){ const s = getSel(); if(!s) return; s.earlier = v; clearTimeout(tnPlanTimer); tnPlanTimer = setTimeout(save, 500); };
+TN.saveNote = function(send){
+  const s = getSel(); if(!s) return;
+  const v = id => ((document.getElementById(id) || {}).value || "");
+  const text = v("tnText").trim(), practice = v("tnPrac").trim();
+  if(!text && !practice){ toast("Write what you covered first"); document.getElementById("tnText").focus(); return; }
+  const note = { id: uid(), date: v("tnDate") || todayISO(), text, practice, private: v("tnPriv").trim(),
+    pid: v("tnPiece") || null, src: "manual", created: Date.now() };
+  s.notes.push(note); save(); renderPage(); renderRoster();
+  if(send) TN.openSummary(s.id, note.id);
+  else toast("Note saved");
+};
+TN.editNote = function(id){ TN.editing = id; renderPage(); if(id){ const el = document.querySelector('[data-note="'+id+'"]'); if(el) el.scrollIntoView({ block: "center" }); } };
+TN.saveEdit = function(id){
+  const s = getSel(); if(!s) return;
+  const n = s.notes.find(x => x.id === id); if(!n) return;
+  const v = k => ((document.getElementById(k) || {}).value || "");
+  const t = v("tnEText").trim(), pr = v("tnEPrac").trim();
+  if(!t && !pr){ toast("A note needs some text"); return; }
+  n.text = t; n.practice = pr; n.private = v("tnEPriv").trim(); n.date = v("tnEDate") || n.date;
+  if(document.getElementById("tnEPiece")) n.pid = v("tnEPiece") || null;
+  TN.editing = null; save(); renderPage(); renderRoster(); toast("Note updated");
+};
+TN.delNote = async function(id){
+  const s = getSel(); if(!s) return;
+  if(!(await askConfirm("Delete this lesson note?", "Delete", true))) return;
+  s.notes = s.notes.filter(x => x.id !== id); save(); renderPage(); renderRoster();
+};
+
+/* ── lesson summary: preview on the studio's paper, then email the PDF ── */
+TN.ctx = () => {
+  const c = TN.sum; if(!c) return {};
+  const s = students.find(x => x.id === c.sid), n = s && s.notes.find(x => x.id === c.nid);
+  return { s, n };
+};
+TN.paperHead = function(){
+  return logoData
+    ? '<img src="'+logoData+'" alt="'+esc(studioName() || "Logo")+'">'
+    : mandala(64, "#4b5263")+(studioParts()[0] ? '<div class="pw">'+esc(studioParts()[0].toUpperCase())+"</div>" : "")+
+      (studioParts()[1] ? '<div class="ps">'+esc(studioParts()[1].toUpperCase())+"</div>" : "");
+};
+TN.openSummary = function(sid, nid){
+  const s = students.find(x => x.id === sid), n = s && s.notes.find(x => x.id === nid); if(!n) return;
+  TN.sum = { sid, nid, pdf: null, busy: 0 };
+  const p = splitNote(n), to = billEmail(s);
+  document.getElementById("modalRoot").innerHTML =
+    '<div class="overlay tnModal" onclick="if(event.target===this)closeModal()"><div class="modal wide">'+
+    '<div class="paper">'+
+      '<div class="pLogo">'+TN.paperHead()+"</div>"+
+      '<div class="pTop">'+
+        '<div><div class="pTitle">LESSON SUMMARY</div>'+
+          '<div class="pLbl">Lesson date:</div><div class="pVal">'+fmtDate(n.date)+"</div>"+
+          (n.pid && TN.piece(n.pid) ? '<div class="pLbl">Piece:</div><div class="pVal">'+esc(TN.piece(n.pid).title)+"</div>" : "")+"</div>"+
+        '<div class="pWho"><div class="pName">'+esc(s.name)+"</div>"+(parentName(s) ? '<div class="pSub">Parent: '+esc(parentName(s))+"</div>" : "")+"</div>"+
+      "</div>"+
+      '<div class="tnSec">Today we worked on</div>'+
+      '<textarea class="tnEdit" rows="4" placeholder="One thing per line" oninput="TN.sumEdit(\'learned\',this.value)">'+esc(p.learned)+"</textarea>"+
+      '<div class="tnSec">To practise this week</div>'+
+      '<textarea class="tnEdit" rows="3" placeholder="One thing per line" oninput="TN.sumEdit(\'workOn\',this.value)">'+esc(p.workOn)+"</textarea>"+
+      '<div class="pThanks">Happy practising!</div>'+
+      (studioName() ? '<div class="pFoot">'+esc(studioName())+"</div>" : "")+
+    "</div>"+
+    '<div class="sendTo">'+
+      (to ? '<span>Send to: <strong>'+esc(billName(s))+"</strong> · "+esc(to)+"</span>"
+        : '<span class="warnTxt">No email saved — add one in Edit details on the check-in page</span>')+
+      '<span class="copyBtns"><button class="btn" onclick="TN.copyTo()">Copy email address</button>'+
+        '<button class="btn" onclick="TN.copySumText()">Copy summary text</button></span>'+
+      (to && canShareFiles() ? '<span class="sendHint">The address is also copied for you when you tap Email — in Mail, tap “To” and paste.</span>' : "")+
+      '<span class="sendHint">The wording you change here is saved to the lesson note. Private notes are never included.</span>'+
+    "</div>"+
+    '<div class="acts"><button class="btn" onclick="closeModal()">Close</button>'+
+      '<button class="btn" onclick="TN.saveSummaryPdf()">'+I.dl+" Save as PDF</button>"+
+      '<button class="btn primary" onclick="TN.emailSummary()">'+I.mail+" Email summary</button></div>"+
+    "</div></div>";
+  TN.buildSummary();
+};
+let tnSumTimer = null;
+TN.sumEdit = function(part, val){
+  const { s, n } = TN.ctx(); if(!n) return;
+  const p = splitNote(n);
+  n.text = part === "learned" ? val : p.learned;
+  n.practice = part === "workOn" ? val : p.workOn;
+  TN.sum.pdf = null;
+  clearTimeout(tnSumTimer);
+  tnSumTimer = setTimeout(() => { save(); TN.buildSummary(); if(TN.on && TN.view === "notes") renderPage(); }, 600);
+};
+TN.buildSummary = async function(){
+  const c = TN.sum; if(!c) return;
+  const ticket = ++c.busy;
+  try{
+    const { s, n } = TN.ctx(); if(!n) return;
+    const pdf = await pdfFromCanvases(await summaryPages(s, n));
+    if(TN.sum === c && c.busy === ticket) c.pdf = pdf;
+  }catch(e){ console.error(e); }
+};
+TN.sumFile = (s, n) => "Lesson summary - "+s.name.replace(/[^\p{L}\p{N} ._-]/gu, "")+" - "+fmtDate(n.date).replace(/[^\p{L}\p{N} ]/gu, "")+".pdf";
+TN.sumText = function(s, n){
+  const p = splitNote(n), out = [];
+  if(p.learned) out.push("Today we worked on:", ...bulletLines(p.learned).map(x => "• " + x));
+  if(p.workOn) out.push((out.length ? "\n" : "") + "To practise this week:", ...bulletLines(p.workOn).map(x => "• " + x));
+  return out.join("\n");
+};
+TN.sumMail = function(s, n){
+  return {
+    subject: firstName(s) + " - Lesson summary " + fmtDate(n.date),
+    body: "Hi " + billName(s) + ",\n\nHere's a summary of " + (parentName(s) ? s.name + "'s" : "your") + " guitar lesson on " + fmtDate(n.date) +
+      (n.pid && TN.piece(n.pid) ? " (" + TN.piece(n.pid).title + ")" : "") + ". The PDF is attached.\n\n" + TN.sumText(s, n) + signOff()
+  };
+};
+TN.copyTo = function(){ const { s } = TN.ctx(); if(!s) return; const e = billEmail(s); if(!e){ toast("No email saved — add one in Edit details"); return; } copyText(e, "Email address"); };
+TN.copySumText = function(){ const { s, n } = TN.ctx(); if(!n) return; const m = TN.sumMail(s, n); copyText(m.body, "Summary text"); };
+TN.markSent = function(){ const { n } = TN.ctx(); if(!n) return; n.sent = new Date().toISOString(); save(); if(TN.on && TN.view === "notes") renderPage(); };
+TN.saveSummaryPdf = async function(){
+  const { s, n } = TN.ctx(); if(!n) return;
+  if(needsReadyFile() && !TN.sum.pdf){ toast("Still preparing the PDF — tap again in a moment"); return; }
+  try{
+    const pdf = TN.sum.pdf || await pdfFromCanvases(await summaryPages(s, n));
+    const r = await saveFile(TN.sumFile(s, n), pdf);
+    if(r === "saved") toast("Lesson summary saved as PDF");
+    else if(r === "failed") toast("Couldn't save the PDF on this device");
+  }catch(e){ toast("Couldn't make the PDF"); }
+};
+TN.emailSummary = async function(){
+  const { s, n } = TN.ctx(); if(!n) return;
+  const { subject, body } = TN.sumMail(s, n), to = billEmail(s);
+  if(canShareFiles()){
+    if(!TN.sum.pdf){ toast("Still preparing the summary — tap Email again in a moment"); return; }
+    try{ await shareDoc(null, TN.sum.pdf, TN.sumFile(s, n), subject, body, to); TN.markSent(); }
+    catch(err){ if(err && err.name === "AbortError") return; toast("Couldn't open share — use Save as PDF instead"); }
+    return;
+  }
+  TN.mailOptions("Email this lesson summary", subject, body, to, "TN.saveSummaryPdf()", () => TN.markSent());
+};
+/* Mail choices for devices that can't attach files from the page (as for invoices) */
+TN.mailOptions = function(title, subject, body, to, saveCall, onSent){
+  const isMac = /Mac/.test(navigator.platform) && !/iPhone|iPad/.test(navigator.userAgent);
+  const isAndroid = /Android/.test(navigator.userAgent), isiOS = isIOSDevice();
+  const defaultLabel = isiOS ? "Apple Mail (default mail app)" : isAndroid ? "Default mail app" : isMac ? "Apple Mail / Outlook (default mail app)" : "Default mail app";
+  TN.mailCtx = { subject, body, to, onSent };
+  const opts = [
+    ["default", defaultLabel, "Opens whichever mail app this device is set to use"],
+    ["gmail", "Gmail (in browser)", "Opens a new Gmail compose window"],
+    ["outlook", "Outlook (in browser)", "Opens Outlook.com compose"],
+    ["copy", "Copy the text instead", "Paste into any app yourself"]
+  ];
+  document.getElementById("mailRoot").innerHTML =
+    '<div class="overlay" onclick="if(event.target===this)closeMail()"><div class="modal">'+
+    "<h2>"+esc(title)+"</h2>"+
+    '<div class="small" style="margin:-8px 0 14px">'+(to ? "To: "+esc(to) : "No email saved for this student — add one in Edit details")+"</div>"+
+    '<div class="step">Step 1 — save the PDF</div>'+
+    '<button class="mailopt rec" onclick="'+saveCall+'"><span class="mailname">Save as PDF</span><span class="mailsub">Saves the PDF so you can attach it</span></button>'+
+    '<div class="step">Step 2 — open your email</div>'+
+    opts.map(o => '<button class="mailopt" onclick="TN.doMail(\''+o[0]+'\')"><span class="mailname">'+o[1]+'</span><span class="mailsub">'+o[2]+"</span></button>").join("")+
+    '<div class="small" style="margin-top:12px;line-height:1.45">This browser can\'t attach files to email, so attach the saved PDF yourself before sending.</div>'+
+    '<div class="acts"><button class="btn" onclick="closeMail()">Cancel</button></div></div></div>';
+};
+TN.doMail = function(kind){
+  const c = TN.mailCtx; if(!c) return;
+  closeMail();
+  if(kind === "copy"){ copyText("To: "+(c.to || "(no email set)")+"\nSubject: "+c.subject+"\n\n"+c.body, "Email text"); if(c.onSent) c.onSent(); return; }
+  const q = (a, b) => encodeURIComponent(a) + "=" + encodeURIComponent(b);
+  let url;
+  if(kind === "gmail") url = "https://mail.google.com/mail/?view=cm&fs=1&"+[q("to", c.to), q("su", c.subject), q("body", c.body)].join("&");
+  else if(kind === "outlook") url = "https://outlook.live.com/mail/0/deeplink/compose?"+[q("to", c.to), q("subject", c.subject), q("body", c.body)].join("&");
+  else url = "mailto:"+encodeURIComponent(c.to)+"?"+[q("subject", c.subject), q("body", c.body)].join("&");
+  if(c.onSent) c.onSent();
+  if(kind === "default"){
+    window.location.href = url;
+    setTimeout(() => { if(!document.hidden) toast("No mail app opened? Try Gmail, Outlook, or Copy"); }, 1800);
+  } else {
+    const w = window.open(url, "_blank", "noopener");
+    if(!w) toast("Pop-up blocked — allow pop-ups, or use Copy the text");
+  }
+};
+
+/* ── documents on the studio's paper (same look as invoices and receipts) ──
+   Pages are drawn on A4-shaped canvases, then turned into a real PDF. */
+async function paperPages(draw){
+  await ensureFonts();
+  const SC = 2, W = 1000, H = 1414, L = 70, R = 930, BOTTOM = H - 120;
+  const INK = "#3f4757", SOFT = "#5f6574", BG = "#ebe9e4", RULE = "#cfccc4";
+  const FF = "Montserrat, 'Helvetica Neue', Arial, sans-serif";
+  const F = (sz, w) => (w || 400)+" "+sz+"px "+FF;
+  const logo = await loadImg(logoData);
+  // the SVG needs its namespace to load as a picture
+  const mark = logo ? null : await loadImg(svgData(mandala(120, "#4b5263").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')));
+  const pages = [];
+  let x = null, y = 0, title = "";
+  const newPage = () => {
+    const cv = document.createElement("canvas");
+    cv.width = W * SC; cv.height = H * SC;
+    x = cv.getContext("2d"); x.scale(SC, SC);
+    x.fillStyle = BG; x.fillRect(0, 0, W, H);
+    x.textBaseline = "alphabetic";
+    pages.push(cv);
+    if(pages.length > 1){                       // later pages: a small running header
+      x.font = F(15, 600); x.fillStyle = SOFT;
+      x.fillText(studioName() || "", L, 70);
+      x.textAlign = "right"; x.fillText(title, R, 70); x.textAlign = "left";
+      x.fillStyle = RULE; x.fillRect(L, 84, R - L, 1.5);
+      y = 130;
+    } else y = 70;
+  };
+  newPage();
+  const d = {
+    W, H, L, R, INK, SOFT, RULE, F,
+    get y(){ return y; }, set y(v){ y = v; },
+    get ctx(){ return x; },
+    setTitle(t){ title = t; },
+    room(h){ if(y + h > BOTTOM){ newPage(); return true; } return false; },
+    logoBlock(){
+      if(logo){
+        const k = Math.min(260 / logo.width, 200 / logo.height);
+        const w = logo.width * k, h = logo.height * k;
+        x.drawImage(logo, (W - w) / 2, y, w, h); y += h + 60;
+      } else {
+        if(mark) x.drawImage(mark, (W - 100) / 2, y, 100, 100);
+        y += 100;
+        const [big, rest] = studioParts();
+        x.fillStyle = INK; x.textAlign = "center";
+        if(big){ x.font = F(32, 700); y += 44; x.fillText(big.toUpperCase(), W / 2, y); }
+        if(rest){ x.font = F(13, 600); y += 26; spaced(x, rest.toUpperCase(), W / 2, y, 2.2); }
+        x.textAlign = "left"; y += 60;
+      }
+    },
+    // two columns: title + label/value pairs on the left, the person on the right
+    top(titleText, pairs, who){
+      const y0 = y;
+      x.fillStyle = INK; x.font = F(29, 700); x.fillText(titleText, L, y + 28);
+      let yl = y + 28 + 18;
+      pairs.forEach(([k, v]) => {
+        yl += 26; x.font = F(24 * 0.85, 600); x.fillStyle = INK; x.fillText(k, L, yl);
+        yl += 25; x.font = F(24 * 0.85, 400); x.fillStyle = SOFT; x.fillText(v, L, yl);
+      });
+      let yr = y0 + 60;
+      x.textAlign = "left";
+      who.forEach(([t, big]) => {
+        x.font = F(big ? 26 : 21, big ? 500 : 400); x.fillStyle = big ? INK : SOFT;
+        wrapText(x, t, R - 560).forEach(line => { x.fillText(line, 560, yr); yr += big ? 34 : 28; });
+      });
+      y = Math.max(yl, yr) + 46;
+    },
+    heading(t){
+      d.room(90);
+      x.font = F(25, 700); x.fillStyle = INK; x.fillText(t, L, y + 22); y += 22 + 20;
+    },
+    para(t, size, color, indent){
+      x.font = F(size || 21, 400); x.fillStyle = color || INK;
+      const lh = (size || 21) * 1.55;
+      String(t || "").split("\n").forEach(par => {
+        wrapText(x, par, R - L - (indent || 0)).forEach(line => { d.room(lh); x.fillText(line, L + (indent || 0), y + lh * .7); y += lh; });
+      });
+    },
+    bullets(items, size){
+      const sz = size || 21, lh = sz * 1.55;
+      x.font = F(sz, 400);
+      items.forEach(it => {
+        const lines = wrapText(x, it, R - L - 30);
+        d.room(lh * Math.min(lines.length, 3));
+        lines.forEach((line, i) => {
+          x.fillStyle = INK;
+          if(i === 0){ x.beginPath(); x.arc(L + 8, y + lh * .7 - sz * .32, 3.6, 0, Math.PI * 2); x.fill(); }
+          x.fillText(line, L + 30, y + lh * .7); y += lh;
+        });
+        y += 4;
+      });
+    },
+    rule(){ x.fillStyle = RULE; x.fillRect(L, y, R - L, 1.5); },
+    gap(h){ y += h; },
+    foot(text){
+      const lines = text ? [text] : [];
+      if(!lines.length) return;
+      d.room(80); y = Math.max(y + 30, 0);
+      x.fillStyle = RULE; x.fillRect(L, y, R - L, 1.5); y += 34;
+      x.font = F(16, 400); x.fillStyle = SOFT; spaced(x, text.toUpperCase(), W / 2, y, 2.6);
+    }
+  };
+  await draw(d);
+  if(pages.length > 1) pages.forEach((cv, i) => {
+    const c = cv.getContext("2d"); c.setTransform(SC, 0, 0, SC, 0, 0);
+    c.font = F(14, 400); c.fillStyle = SOFT; c.textAlign = "center";
+    c.fillText("Page "+(i + 1)+" of "+pages.length, W / 2, H - 50); c.textAlign = "left";
+  });
+  return pages;
+}
+/* One PDF with a page per canvas (A4), built the same way as the invoice PDFs */
+async function pdfFromCanvases(canvases){
+  const imgs = [];
+  for(const c of canvases){
+    const jpg = await new Promise(r => c.toBlob(r, "image/jpeg", 0.9));
+    if(!jpg) throw new Error("jpeg");
+    imgs.push({ data: new Uint8Array(await jpg.arrayBuffer()), w: c.width, h: c.height });
+  }
+  const enc = t => new TextEncoder().encode(t);
+  const parts = [], off = [];
+  let len = 0;
+  const push = b => { parts.push(b); len += b.length; };
+  const obj = (n, body) => { off[n] = len; push(enc(n+" 0 obj\n"+body+"\nendobj\n")); };
+  const n = imgs.length, pw = 595.28;
+  push(enc("%PDF-1.4\n")); push(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+  obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2, "<< /Type /Pages /Kids ["+imgs.map((_, i) => (3 + i * 3)+" 0 R").join(" ")+"] /Count "+n+" >>");
+  imgs.forEach((im, i) => {
+    const p = 3 + i * 3, ph = Math.round(pw * im.h / im.w * 100) / 100;
+    obj(p, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+pw+" "+ph+"] /Resources << /XObject << /Im0 "+(p + 1)+" 0 R >> >> /Contents "+(p + 2)+" 0 R >>");
+    off[p + 1] = len;
+    push(enc((p + 1)+" 0 obj\n<< /Type /XObject /Subtype /Image /Width "+im.w+" /Height "+im.h+
+      " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+im.data.length+" >>\nstream\n"));
+    push(im.data); push(enc("\nendstream\nendobj\n"));
+    const draw = "q\n"+pw+" 0 0 "+ph+" 0 0 cm\n/Im0 Do\nQ\n";
+    obj(p + 2, "<< /Length "+draw.length+" >>\nstream\n"+draw+"endstream");
+  });
+  const total = 3 + n * 3, xref = len;
+  let tail = "xref\n0 "+total+"\n0000000000 65535 f \n";
+  for(let i = 1; i < total; i++) tail += String(off[i]).padStart(10, "0")+" 00000 n \n";
+  tail += "trailer\n<< /Size "+total+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF\n";
+  push(enc(tail));
+  return new Blob(parts, { type: "application/pdf" });
+}
+async function summaryPages(s, n){
+  const p = splitNote(n);
+  return paperPages(d => {
+    d.setTitle("Lesson summary");
+    d.logoBlock();
+    const pairs = [["Lesson date:", fmtDate(n.date)]];
+    if(n.pid && TN.piece(n.pid)) pairs.push(["Piece:", TN.piece(n.pid).title]);
+    d.top("LESSON SUMMARY", pairs, [[s.name, true]].concat(parentName(s) ? [["Parent: " + parentName(s), false]] : []));
+    if(p.learned){ d.heading("Today we worked on"); d.bullets(bulletLines(p.learned)); d.gap(26); }
+    if(p.workOn){ d.heading("To practise this week"); d.bullets(bulletLines(p.workOn)); d.gap(26); }
+    d.room(80); d.ctx.font = d.F(30, 400); d.ctx.fillStyle = d.INK; d.ctx.fillText("Happy practising!", d.L, d.y + 50); d.gap(80);
+    d.foot(studioName());
+  });
+}
+
+/* ── progress report for parents ── */
+const addDays = (iso, k) => { const [y, m, dd] = iso.split("-").map(Number); return isoLocal(new Date(y, m - 1, dd + k)); };
+TN.repNotes = r => {
+  const s = students.find(x => x.id === r.sid);
+  return (s.notes || []).filter(n => n.date >= r.from && n.date <= r.to).sort((a, b) => a.date.localeCompare(b.date));
+};
+TN.repPieces = r => linksOf(students.find(x => x.id === r.sid)).filter(a => String(a.start || "") <= r.to && (!a.end || a.end >= r.from));
+TN.pieceState = (a, r) => a.status === "finished" ? "Finished " + fmtDate(a.end) : STATUS[a.status] + (a.start && a.start >= r.from ? ", started " + fmtDate(a.start) : "");
+TN.reportPaper = function(){
+  const r = TN.rep, s = students.find(x => x.id === r.sid);
+  const notes = TN.repNotes(r), shown = notes.filter(n => !r.hidden.includes(n.id)), pcs = TN.repPieces(r);
+  return '<div class="pLogo">'+TN.paperHead()+"</div>"+
+    '<div class="pTop"><div><div class="pTitle">PROGRESS REPORT</div>'+
+      '<div class="pLbl">Period:</div><div class="pVal">'+fmtDate(r.from)+" to "+fmtDate(r.to)+"</div>"+
+      '<div class="pLbl">Lessons with notes:</div><div class="pVal">'+shown.length+"</div></div>"+
+      '<div class="pWho"><div class="pName">'+esc(s.name)+"</div>"+(parentName(s) ? '<div class="pSub">Parent: '+esc(parentName(s))+"</div>" : "")+"</div></div>"+
+    (r.message.trim() ? '<div class="tnSec">Teacher’s comments</div><div class="tnMsg">'+esc(r.message.trim())+"</div>" : "")+
+    (r.plan && s.plan.trim() ? '<div class="tnSec">Current focus</div><div class="tnMsg">'+esc(s.plan.trim())+"</div>" : "")+
+    (r.pieces && pcs.length ? '<div class="tnSec">Pieces</div>'+pcs.map(a => '<div class="tnPiece"><span>'+esc(TN.piece(a.pid).title)+"</span><span>"+esc(TN.pieceState(a, r))+"</span></div>").join("") : "")+
+    (r.notes ? '<div class="tnSec">Lesson notes</div>'+(notes.length ? notes.map(n => {
+        const off = r.hidden.includes(n.id);
+        return '<div class="tnRn'+(off ? " off" : "")+'"><button class="link" onclick="TN.repHide(\''+n.id+'\')">'+(off ? "Show" : "Hide")+"</button>"+
+          "<b>"+fmtDate(n.date)+(n.pid && TN.piece(n.pid) ? ", "+esc(TN.piece(n.pid).title) : "")+"</b><br>"+esc(sharedText(n)).replace(/\n/g, "<br>")+"</div>";
+      }).join("") : '<div class="tnMsg">No lesson notes in this period.</div>') : "")+
+    (studioName() ? '<div class="pFoot">'+esc(studioName())+"</div>" : "");
+};
+let tnRepTimer = null;
+TN.prepReport = function(){
+  const r = TN.rep; if(!r) return;
+  r.pdf = null; clearTimeout(tnRepTimer);
+  tnRepTimer = setTimeout(async () => {
+    const ticket = ++r.busy;
+    try{ const pdf = await pdfFromCanvases(await reportPages(r)); if(TN.rep === r && r.busy === ticket) r.pdf = pdf; }catch(e){ console.error(e); }
+  }, 400);
+};
+async function reportPages(r){
+  const s = students.find(x => x.id === r.sid);
+  const notes = TN.repNotes(r).filter(n => !r.hidden.includes(n.id)), pcs = TN.repPieces(r);
+  return paperPages(d => {
+    d.setTitle("Progress report, " + s.name);
+    d.logoBlock();
+    d.top("PROGRESS REPORT", [["Period:", fmtDate(r.from)+" to "+fmtDate(r.to)], ["Lessons with notes:", String(notes.length)]],
+      [[s.name, true]].concat(parentName(s) ? [["Parent: " + parentName(s), false]] : []));
+    if(r.message.trim()){ d.heading("Teacher’s comments"); d.para(r.message.trim()); d.gap(24); }
+    if(r.plan && s.plan.trim()){ d.heading("Current focus"); d.para(s.plan.trim()); d.gap(24); }
+    if(r.pieces && pcs.length){
+      d.heading("Pieces");
+      pcs.forEach(a => {
+        d.room(48); const x = d.ctx;
+        x.font = d.F(21, 400); x.fillStyle = d.INK; x.fillText(TN.piece(a.pid).title, d.L, d.y + 24);
+        x.font = d.F(17, 400); x.fillStyle = d.SOFT; x.textAlign = "right"; x.fillText(TN.pieceState(a, r), d.R, d.y + 24); x.textAlign = "left";
+        d.y += 38; d.rule(); d.y += 6;
+      });
+      d.gap(24);
+    }
+    if(r.notes){
+      d.heading("Lesson notes");
+      if(!notes.length) d.para("No lesson notes in this period.");
+      notes.forEach(n => {
+        const x = d.ctx; x.font = d.F(19, 400);
+        const est = 40 + wrapText(x, sharedText(n).replace(/\n/g, " "), d.R - d.L).length * 30;
+        d.room(Math.min(est, 260));
+        d.ctx.font = d.F(17, 600); d.ctx.fillStyle = d.INK;
+        d.ctx.fillText(fmtDate(n.date)+(n.pid && TN.piece(n.pid) ? ", "+TN.piece(n.pid).title : ""), d.L, d.y + 20); d.y += 32;
+        d.para(sharedText(n), 19, d.SOFT);
+        d.y += 10; d.rule(); d.y += 14;
+      });
+    }
+    d.foot(studioName());
+  });
+}
+TN.repFile = r => { const s = students.find(x => x.id === r.sid); return "Progress report - "+s.name.replace(/[^\p{L}\p{N} ._-]/gu, "")+" - "+fmtDate(r.to).replace(/[^\p{L}\p{N} ]/gu, "")+".pdf"; };
+TN.saveReportPdf = async function(){
+  const r = TN.rep; if(!r) return;
+  if(needsReadyFile() && !r.pdf){ toast("Still preparing the PDF — tap again in a moment"); return; }
+  try{
+    const pdf = r.pdf || await pdfFromCanvases(await reportPages(r));
+    const res = await saveFile(TN.repFile(r), pdf);
+    if(res === "saved") toast("Progress report saved as PDF"); else if(res === "failed") toast("Couldn't save the PDF on this device");
+  }catch(e){ toast("Couldn't make the PDF"); }
+};
+TN.emailReport = async function(){
+  const r = TN.rep; if(!r) return;
+  const s = students.find(x => x.id === r.sid), to = billEmail(s);
+  const subject = firstName(s) + " - Progress report";
+  const body = "Hi " + billName(s) + ",\n\nPlease find attached a progress report for " + (parentName(s) ? s.name : "you") +
+    ", covering " + fmtDate(r.from) + " to " + fmtDate(r.to) + "." + signOff();
+  if(canShareFiles()){
+    if(!r.pdf){ toast("Still preparing the report — tap Email again in a moment"); return; }
+    try{ await shareDoc(null, r.pdf, TN.repFile(r), subject, body, to); }
+    catch(err){ if(err && err.name === "AbortError") return; toast("Couldn't open share — use Save as PDF instead"); }
+    return;
+  }
+  TN.mailOptions("Email this progress report", subject, body, to, "TN.saveReportPdf()");
+};
+
+/* ── music files: kept in this browser's file storage (IndexedDB) ── */
+const MDB = { name: "lessons-music", store: "files", p: null, mem: {} };
+function mdbOpen(){
+  if(MDB.p) return MDB.p;
+  MDB.p = new Promise((res, rej) => {
+    try{ const r = indexedDB.open(MDB.name, 1); r.onupgradeneeded = () => r.result.createObjectStore(MDB.store); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }
+    catch(e){ rej(e); }
+  });
+  return MDB.p;
+}
+async function mdbSet(key, val){
+  try{
+    const db = await mdbOpen();
+    await new Promise((res, rej) => { const tx = db.transaction(MDB.store, "readwrite"); tx.objectStore(MDB.store).put(val, key); tx.oncomplete = res; tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error); });
+  }catch(e){ MDB.mem[key] = val; }
+}
+async function mdbGet(key){
+  if(MDB.mem[key]) return MDB.mem[key];
+  try{
+    const db = await mdbOpen();
+    return await new Promise((res, rej) => { const q = db.transaction(MDB.store).objectStore(MDB.store).get(key); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
+  }catch(e){ return undefined; }
+}
+async function mdbKeys(){
+  let keys = [];
+  try{ const db = await mdbOpen(); keys = await new Promise((res, rej) => { const q = db.transaction(MDB.store).objectStore(MDB.store).getAllKeys(); q.onsuccess = () => res(q.result.map(String)); q.onerror = () => rej(q.error); }); }catch(e){}
+  return Array.from(new Set(keys.concat(Object.keys(MDB.mem))));
+}
+async function mdbDel(keys){
+  keys.forEach(k => delete MDB.mem[k]);
+  try{ const db = await mdbOpen(); await new Promise(res => { const tx = db.transaction(MDB.store, "readwrite"); const st = tx.objectStore(MDB.store); keys.forEach(k => st.delete(k)); tx.oncomplete = res; tx.onerror = res; }); }catch(e){}
+}
+// removes stored files that no piece uses any more
+async function mdbTidy(){
+  const used = new Set();
+  library.forEach(p => (p.files || []).forEach(f => { used.add("file:" + f.id); used.add("thumb:" + f.id); }));
+  await mdbDel((await mdbKeys()).filter(k => !used.has(k)));
+}
+const toBuf = b => b.arrayBuffer ? b.arrayBuffer() : new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsArrayBuffer(b); });
+TN.fileUrl = async function(f){
+  if(TN.urls[f.id]) return TN.urls[f.id];
+  const rec = await mdbGet("file:" + f.id); if(!rec) return null;
+  TN.urls[f.id] = URL.createObjectURL(new Blob([rec.buf], { type: rec.type || f.type }));
+  return TN.urls[f.id];
+};
+
+/* PDF and Excel tools come with the app (vendor folder); they load only when needed */
+const TN_LIBS = {
+  pdf: ["vendor/pdf.min.js", "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"],
+  worker: ["vendor/pdf.worker.min.js", "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"],
+  xlsx: ["vendor/xlsx.full.min.js", "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"]
+};
+const tnLoaded = {};
+// resolves with which source loaded (0 = the app's own copy), or -1
+function tnScript(srcs){
+  return new Promise(res => {
+    const tryAt = i => {
+      if(i >= srcs.length) return res(-1);
+      const el = document.createElement("script");
+      el.src = srcs[i]; el.onload = () => res(i); el.onerror = () => { el.remove(); tryAt(i + 1); };
+      document.head.appendChild(el);
+    };
+    tryAt(0);
+  });
+}
+async function tnNeed(kind){
+  if(kind === "pdf" && window.pdfjsLib) return window.pdfjsLib;
+  if(kind === "xlsx" && window.XLSX) return window.XLSX;
+  if(!tnLoaded[kind]) tnLoaded[kind] = tnScript(TN_LIBS[kind]);
+  const from = await tnLoaded[kind];
+  if(from < 0){ tnLoaded[kind] = null; return null; }
+  if(kind === "pdf" && window.pdfjsLib){
+    // use the helper from the same place the reader came from (the app's copy, or the library site)
+    pdfjsLib.GlobalWorkerOptions.workerSrc = from === 0 ? new URL(TN_LIBS.worker[0], location.href).href : TN_LIBS.worker[1];
+    // opened as a plain file, background workers aren't allowed: load the helper into the page instead
+    if(!/^https?:/.test(location.protocol) && !window.pdfjsWorker){
+      if(!tnLoaded.worker) tnLoaded.worker = tnScript(TN_LIBS.worker);
+      await tnLoaded.worker;
+    }
+    return pdfjsLib;
+  }
+  return kind === "xlsx" ? window.XLSX : null;
+}
+
+/* Reads page 1 of a PDF: a preview picture, the page count, and the details printed on it */
+const reEsc = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function titleFromFileName(name){
+  let t = String(name).replace(/\.[^.]+$/, "").split(/\s+[-–]\s+/)[0].replace(/_+/g, " ").replace(/\s+/g, " ").trim();
+  if(t && t === t.toLowerCase()) t = t.replace(/\b\w/g, c => c.toUpperCase());
+  return t;
+}
+async function analysePdf(buf){
+  const lib = await tnNeed("pdf"); if(!lib) return null;
+  const out = { pages: 0, thumb: null, title: "", about: "", level: "", type: "", metaTitle: "", text: "" };
+  let doc;
+  try{
+    doc = await lib.getDocument({ data: new Uint8Array(buf.slice(0)) }).promise;
+    out.pages = doc.numPages;
+    const page = await doc.getPage(1), base = page.getViewport({ scale: 1 });
+    const vp = page.getViewport({ scale: 400 / base.width });
+    const c = document.createElement("canvas"); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+    await page.render({ canvasContext: g, viewport: vp }).promise;
+    out.thumb = c.toDataURL("image/jpeg", 0.75);
+    try{ const m = await doc.getMetadata(); out.metaTitle = String(m && m.info && m.info.Title || "").trim(); }catch(e){}
+    const tc = await page.getTextContent();
+    const items = tc.items.filter(i => i.str && i.str.trim()).map(i => ({ s: i.str, x: i.transform[4], y: i.transform[5], h: Math.hypot(i.transform[2], i.transform[3]) || i.height || 0 }));
+    items.sort((a, b) => b.y - a.y || a.x - b.x);
+    const lines = [];
+    for(const it of items){
+      const L = lines.find(l => Math.abs(l.y - it.y) < Math.max(2, it.h * .35) && Math.abs(l.h - it.h) < Math.max(1.5, it.h * .25));
+      if(L) L.parts.push(it); else lines.push({ y: it.y, h: it.h, parts: [it] });
+    }
+    lines.forEach(l => { l.parts.sort((a, b) => a.x - b.x); l.text = l.parts.map(p => p.s).join(" ").replace(/\s+/g, " ").trim(); });
+    out.text = lines.map(l => l.text).join("\n");
+    const chordLine = /^([A-G][#b♯♭]?(m|maj|min|dim|aug|sus|add)?\d*(\/[A-G][#b♯♭]?)?\s*)+$/;
+    const credit = /\b(arr\.?|arranged|arrangement|music by|composed by|composer|words by|lyrics by|trad\.?|traditional)\b/i;
+    const tempo = /\b(\d{2,3}\s*bpm|tempo|andante|allegro|moderato|adagio|largo|presto|lento)\b|♩|=\s*\d{2,3}/i;
+    const junk = t => t.length < 2 || /^page\s*\d/i.test(t) || /^[\d\s./-]+$/.test(t) || /^(tab|t a b)$/i.test(t) || chordLine.test(t);
+    const top = lines.filter(l => l.y > base.height * .6 && !junk(l.text));
+    const ranked = top.slice().sort((a, b) => b.h - a.h);
+    if(ranked[0] && ranked[0].text.length <= 80 && !credit.test(ranked[0].text)) out.title = ranked[0].text;
+    const sub = ranked.slice(1).find(l => l.h < ranked[0].h && l.text.length >= 4 && l.text.length <= 140 && !credit.test(l.text) && !tempo.test(l.text));
+    if(sub) out.about = sub.text;
+    const lv = out.text.match(/\b(grade\s*\d+|preliminary|beginner|intermediate|advanced)s?\b/i);
+    if(lv) out.level = lv[1].replace(/\s+/g, " ").replace(/^\w/, c => c.toUpperCase());
+    const credits = lines.filter(l => credit.test(l.text)).map(l => l.text).join(" ");
+    if(/\b(arr\.?|arranged|arrangement|trad\.?|traditional)\b/i.test(credits)) out.type = "Arrangement";
+    else if(credits){
+      const own = [settings.payName, studioName()].map(norm).filter(Boolean).map(t => t.split(" ")[0]);
+      if(!own.some(w => w.length > 2 && norm(credits).includes(w))) out.type = "Published piece";
+    }
+  }catch(e){ console.warn("Could not read the PDF", e); }
+  finally{ if(doc) try{ doc.destroy(); }catch(e){} }
+  return out;
+}
+// students named on the page: full name, "for Mia", or "Mia's"
+function findStudents(text){
+  const found = {};
+  if(!text) return found;
+  const t = " " + text.replace(/\s+/g, " ") + " ";
+  students.forEach(s => {
+    const first = firstName(s);
+    if(new RegExp("\\b" + reEsc(s.name.trim()).replace(/\s+/g, "\\s+") + "\\b", "i").test(t)){ found[s.id] = "named in the music"; return; }
+    const unique = students.filter(x => norm(firstName(x)) === norm(first)).length === 1;
+    if(unique && first.length > 1 && new RegExp("\\b(for|to)\\s+" + reEsc(first) + "\\b|\\b" + reEsc(first) + "['’]s\\b", "i").test(t)) found[s.id] = "named in the music";
+  });
+  return found;
+}
+// phone photos are shrunk to about 2000px on the long side: still sharp, much smaller
+async function shrinkPhoto(file){
+  try{
+    const url = URL.createObjectURL(file);
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; setTimeout(() => rej(new Error("slow")), 8000); i.src = url; });
+    const k = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(url);
+    const blob = await new Promise(res => c.toBlob(res, "image/jpeg", .82));
+    if(blob && blob.size < file.size) return { blob, type: "image/jpeg", name: file.name.replace(/\.[^.]+$/, "") + ".jpg" };
+  }catch(e){}
+  return { blob: file, type: file.type || "image/jpeg", name: file.name };
+}
+TN.storeFile = async function(file, kind){
+  const item = kind === "img" ? await shrinkPhoto(file) : { blob: file, type: "application/pdf", name: file.name };
+  if(item.blob.size > 10 * 1048576 && !(await askConfirm(item.name+" is "+fmtSize(item.blob.size)+". Large files fill up the iPad and make backups slow. Add it anyway?", "Add it"))) return null;
+  const id = uid() + uid();
+  let buf;
+  try{ buf = await toBuf(item.blob); await mdbSet("file:" + id, { type: item.type, name: item.name, buf }); }
+  catch(e){ toast("Couldn't store " + item.name + " — the device may be full"); return null; }
+  const meta = { id, name: item.name, type: item.type, size: item.blob.size };
+  let info = null;
+  if(kind === "pdf"){ info = await analysePdf(buf); if(info && info.thumb){ await mdbSet("thumb:" + id, info.thumb); meta.thumb = true; meta.pages = info.pages; } }
+  return { meta, info, fileName: file.name };
+};
+TN.details = function(r){
+  const i = r.info || {};
+  const meta = i.metaTitle && !/^(untitled|untitled score|document\d*)$/i.test(i.metaTitle) && !/\.(mscz?|gpx?|gp\d|sib|musx|pdf|docx?)$/i.test(i.metaTitle) && i.metaTitle.length <= 80 ? i.metaTitle : "";
+  return { title: i.title || meta || titleFromFileName(r.fileName), about: i.about || "", level: i.level || "", type: i.type || "",
+    students: findStudents((i.text || "") + "\n" + (i.title || meta || "")) };
+};
+const isPdfFile = f => /pdf$/i.test(f.type || "") || /\.pdf$/i.test(f.name);
+const isImgFile = f => /^image\//.test(f.type || "") || /\.(jpe?g|png|heic|heif|webp|gif)$/i.test(f.name);
+/* "Add music": each file becomes a piece with its details filled in for checking */
+TN.addMusic = async function(list, forSid){
+  const made = [];
+  for(const file of list){
+    if(!isPdfFile(file) && !isImgFile(file)){ toast(file.name + " isn't a PDF or a photo"); continue; }
+    toast("Reading " + file.name + "…");
+    const r = await TN.storeFile(file, isPdfFile(file) ? "pdf" : "img"); if(!r) continue;
+    const d = TN.details(r), why = Object.assign({}, d.students);
+    if(forSid && students.some(x => x.id === forSid)) why[forSid] = why[forSid] || "added from their page";
+    made.push({ id: uid() + uid(), title: d.title, type: d.type || PIECE_TYPES[0], level: d.level, about: d.about, link: "", files: [r.meta],
+      created: Date.now(), review: true, reviewFrom: r.fileName, suggest: Object.keys(why), suggestWhy: why });
+  }
+  if(!made.length) return;
+  library.push(...made); saveLibrary();
+  TN.view = "music"; TN.fromSid = forSid || null;
+  if(made.length === 1){ TN.pid = made[0].id; TN.editPiece = true; toast("Check the details, then save"); }
+  else{ TN.pid = null; toast(made.length + " pieces added — open each one marked “Check details”"); }
+  renderPage(); window.scrollTo(0, 0);
+};
+TN.addFiles = async function(list, kind){
+  const p = TN.piece(TN.pid); if(!p) return;
+  let added = 0;
+  for(const file of list){
+    if(kind === "pdf" ? !isPdfFile(file) : !isImgFile(file)){ toast(file.name + (kind === "pdf" ? " isn't a PDF" : " isn't a photo")); continue; }
+    const r = await TN.storeFile(file, kind); if(!r) continue;
+    p.files.push(r.meta); added++;
+    if(!p.title || p.review){
+      const d = TN.details(r);
+      ["title", "about", "level"].forEach(k => { if(!p[k] && d[k]) p[k] = d[k]; });
+      if(d.type && (!p.type || p.type === PIECE_TYPES[0])) p.type = d.type;
+      p.suggest = Array.from(new Set((p.suggest || []).concat(Object.keys(d.students))));
+      p.suggestWhy = Object.assign({}, d.students, p.suggestWhy || {});
+      p.review = true; p.reviewFrom = p.reviewFrom || r.fileName; TN.editPiece = true;
+    }
+  }
+  if(added){ saveLibrary(); renderPage(); toast(added === 1 ? "Music added" : added + " files added"); }
+};
+TN.pickFiles = function(accept, multiple, cb){
+  const inp = document.createElement("input");
+  inp.type = "file"; inp.accept = accept; inp.multiple = !!multiple; inp.style.display = "none";
+  inp.onchange = () => { const l = Array.from(inp.files || []); inp.remove(); if(l.length) cb(l); };
+  document.body.appendChild(inp); inp.click();
+};
+TN.addMusicBtn = sid => TN.pickFiles("application/pdf,.pdf,image/*", true, l => TN.addMusic(l, sid || null));
+
+/* library list */
+TN.pieceUse = p => { const as = linksOfPiece(p.id); if(!as.length) return "none"; return as.some(x => x.a.status !== "finished") ? "current" : "finished"; };
+TN.libRows = function(){
+  const f = TN.lib, q = norm(f.q), all = sortedLibrary();
+  if(!all.length) return '<div class="tnempty">No music yet. Tap Add music and choose PDFs or photos of the pieces — each becomes a piece, with the title read from the PDF.</div>';
+  const list = all.filter(p => (!q || norm(p.title+" "+(p.about || "")+" "+(p.level || "")).includes(q) || linksOfPiece(p.id).some(x => norm(x.s.name).includes(q)))
+    && (!f.type || p.type === f.type) && (!f.level || norm(p.level) === f.level) && (!f.use || TN.pieceUse(p) === f.use));
+  if(!list.length) return '<div class="tnempty">No pieces match. <button class="link" onclick="TN.clearFilters()">Clear filters</button></div>';
+  return '<div class="small" style="margin-bottom:8px">'+(list.length === all.length ? all.length+" pieces" : list.length+" of "+all.length+" pieces")+"</div>"+
+    list.map(p => {
+      const st = linksOfPiece(p.id).map(x => firstName(x.s)), nf = (p.files || []).length;
+      return '<button class="tnlib" onclick="TN.openPiece(\''+p.id+'\',true)"><span class="tnlibt">'+esc(p.title || "Untitled")+"</span>"+
+        (p.review ? '<span class="tncheck">Check details</span>' : "")+
+        '<div class="tnlibs">'+esc(p.type || "Piece")+(p.level ? ", "+esc(p.level) : "")+". "+
+          (nf ? nf+" music file"+(nf > 1 ? "s" : "") : "No music attached")+". "+(st.length ? "Students: "+esc(st.join(", ")) : "Not assigned yet")+"</div></button>";
+    }).join("");
+};
+TN.libraryHtml = function(){
+  const f = TN.lib;
+  const levels = Array.from(new Map(library.filter(p => p.level).map(p => [norm(p.level), p.level])).entries()).sort((a, b) => a[1].localeCompare(b[1]));
+  const used = library.reduce((t, p) => t + (p.files || []).reduce((u, x) => u + (x.size || 0), 0), 0);
+  return '<div class="loghead"><div><div class="logname">Music library</div>'+
+      '<div class="logslot">PDFs and photos of the pieces, shared by all students</div></div>'+
+      '<div class="tnbtns"><button class="btn primary" onclick="TN.addMusicBtn()">+ Add music</button><button class="btn" onclick="TN.newPiece()">Add without music</button></div></div>'+
+    '<div style="margin-top:16px">'+
+    (library.length ? '<div class="tnfilters">'+
+      '<input class="inp" type="search" placeholder="Search title, notes or student" value="'+esc(f.q)+'" oninput="TN.libSet(\'q\',this.value,true)">'+
+      '<select class="inp" onchange="TN.libSet(\'type\',this.value)"><option value="">All types</option>'+PIECE_TYPES.map(t => "<option"+(f.type === t ? " selected" : "")+">"+t+"</option>").join("")+"</select>"+
+      '<select class="inp" onchange="TN.libSet(\'level\',this.value)"><option value="">All levels</option>'+levels.map(([k, v]) => '<option value="'+esc(k)+'"'+(f.level === k ? " selected" : "")+">"+esc(v)+"</option>").join("")+"</select>"+
+      '<select class="inp" onchange="TN.libSet(\'use\',this.value)"><option value="">Any status</option>'+
+        [["current", "Being learned now"], ["finished", "Finished by everyone"], ["none", "Not assigned"]].map(([k, v]) => '<option value="'+k+'"'+(f.use === k ? " selected" : "")+">"+v+"</option>").join("")+"</select></div>" : "")+
+    '<div id="tnLibRows">'+TN.libRows()+"</div>"+
+    (library.length ? '<div class="small" style="margin-top:10px">Music files use '+fmtSize(used)+" on this device.</div>" : "")+"</div>";
+};
+TN.libSet = function(k, v, typing){ TN.lib[k] = v; const el = document.getElementById("tnLibRows"); if(el) el.innerHTML = TN.libRows(); };
+TN.clearFilters = function(){ TN.lib = { q: "", type: "", level: "", use: "" }; renderPage(); };
+
+/* a piece */
+TN.openPiece = function(pid, fromLibrary){
+  if(!fromLibrary && TN.view === "notes") TN.fromSid = selectedId; else if(fromLibrary) TN.fromSid = null;
+  TN.view = "music"; TN.pid = pid; TN.editPiece = false; renderPage(); window.scrollTo(0, 0);
+};
+TN.pieceBack = function(){
+  TN.dropDrafts();
+  if(TN.fromSid && students.some(x => x.id === TN.fromSid)){ selectedId = TN.fromSid; TN.view = "notes"; }
+  TN.pid = null; TN.fromSid = null; TN.editPiece = false; render(); window.scrollTo(0, 0);
+};
+TN.newPiece = function(forSid){
+  const p = { id: uid() + uid(), title: "", type: PIECE_TYPES[0], level: "", about: "", link: "", files: [], created: Date.now(), draft: true,
+    suggest: forSid ? [forSid] : [], suggestWhy: forSid ? { [forSid]: "added from their page" } : {} };
+  library.push(p); TN.view = "music"; TN.pid = p.id; TN.editPiece = true; TN.fromSid = forSid || null;
+  renderPage(); window.scrollTo(0, 0); setTimeout(() => { const t = document.getElementById("tnPTitle"); if(t) t.focus(); }, 40);
+};
+TN.dropDrafts = function(){
+  const gone = library.filter(p => p.draft && !p.title && !(p.files || []).length).map(p => p.id);
+  if(gone.length){ library = library.filter(p => !gone.includes(p.id)); saveLibrary(); }
+};
+TN.tile = (p, f, i) => '<div><button class="tntile" onclick="TN.view_(\''+p.id+'\','+i+')" aria-label="Open '+esc(f.name)+'">'+
+    (f.type === "application/pdf"
+      ? (f.thumb ? '<img data-thumb="'+f.id+'" alt=""><span class="badge">PDF</span>' : '<span class="pdfph" data-pdfthumb="'+f.id+'"><b>PDF</b>'+esc(f.name)+"</span>")
+      : '<img data-img="'+f.id+'" alt="">')+"</button>"+
+  '<div class="tnfmeta"><span>'+(f.pages ? f.pages+" page"+(f.pages > 1 ? "s" : "")+", " : "")+fmtSize(f.size)+'</span><button class="link" style="color:#a04a4a" onclick="TN.delFile(\''+f.id+'\')">Remove</button></div></div>';
+TN.pieceHtml = function(p){
+  const back = TN.fromSid && students.some(x => x.id === TN.fromSid) ? students.find(x => x.id === TN.fromSid).name : "Music library";
+  const as = linksOfPiece(p.id).sort((a, b) => a.s.name.localeCompare(b.s.name));
+  const others = students.filter(s => !as.some(x => x.s.id === s.id)).sort((a, b) => a.name.localeCompare(b.name));
+  const tagged = []; students.forEach(s => (s.notes || []).forEach(n => { if(n.pid === p.id) tagged.push({ s, n }); }));
+  tagged.sort((a, b) => b.n.date.localeCompare(a.n.date));
+  const editing = TN.editPiece || p.review;
+  const suggest = (p.suggest || []).filter(id => students.some(s => s.id === id) && !as.some(x => x.s.id === id));
+  let h = '<button class="link" onclick="TN.pieceBack()">‹ '+esc(back)+"</button>"+
+    '<div class="loghead" style="margin-top:8px"><div><div class="logname">'+esc(p.title || "New piece")+"</div>"+
+      '<div class="logslot">'+esc(p.type || "")+(p.level ? " · "+esc(p.level) : "")+"</div></div>"+
+      (editing ? "" : '<div class="tnbtns"><button class="btn" onclick="TN.editPieceOn()">'+I.pencil+' Edit</button><button class="btn danger" onclick="TN.delPiece()">'+I.trash+"</button></div>")+"</div>";
+  h += '<section style="margin-top:16px"><h3 class="sec">Music</h3><div class="panel">'+
+    '<div class="tnbtns"><button class="btn primary" onclick="TN.pickFiles(\'application/pdf,.pdf\',true,l=>TN.addFiles(l,\'pdf\'))">+ Add PDF</button>'+
+      '<button class="btn" onclick="TN.pickFiles(\'image/*\',true,l=>TN.addFiles(l,\'img\'))">+ Add photo</button></div>'+
+    ((p.files || []).length ? '<div class="tnfiles">'+p.files.map((f, i) => TN.tile(p, f, i)).join("")+"</div>"
+      : '<div class="tnempty" style="margin-top:10px">No music attached yet. Add a PDF from the notation app, or take a photo of handwritten pages. A PDF fills in the details below for you.</div>')+
+    "</div></section>";
+  if(editing){
+    h += '<section><h3 class="sec">'+(p.review ? "Check the details" : "Details")+'</h3><div class="panel">'+
+      (p.review ? '<div class="tnwarn" style="margin-bottom:12px">Filled in from '+esc(p.reviewFrom || "the file")+". Correct anything that’s wrong, then save.</div>" : "")+
+      '<label class="field"><span class="flabel">Title</span><input class="inp" id="tnPTitle" value="'+esc(p.title)+'" placeholder="e.g. Mia’s Waltz"></label>'+
+      '<div class="row2"><label class="field" style="flex:1;min-width:150px"><span class="flabel">Type</span><select class="inp" id="tnPType">'+
+        PIECE_TYPES.map(t => "<option"+(p.type === t ? " selected" : "")+">"+t+"</option>").join("")+"</select></label>"+
+        '<label class="field" style="flex:1;min-width:150px"><span class="flabel">Level</span><input class="inp" id="tnPLevel" value="'+esc(p.level || "")+'" placeholder="Beginner, Grade 2…"></label></div>'+
+      '<label class="field"><span class="flabel">About this piece</span><textarea class="tnta" id="tnPAbout" rows="2" placeholder="Why it was written, what it practises">'+esc(p.about || "")+"</textarea></label>"+
+      '<label class="field"><span class="flabel">Link to the editable original (optional)</span><input class="inp" id="tnPLink" value="'+esc(p.link || "")+'" placeholder="iCloud, MuseScore or Google Drive link" inputmode="url"></label>'+
+      (suggest.length ? '<span class="flabel">Assign to</span><div class="tnchecks">'+suggest.map(id => {
+        const s = students.find(x => x.id === id);
+        return '<label><input type="checkbox" data-suggest="'+id+'" checked> '+esc(s.name)+(p.suggestWhy && p.suggestWhy[id] ? ' <span class="small">('+esc(p.suggestWhy[id])+")</span>" : "")+"</label>";
+      }).join("")+"</div>" : "")+
+      '<div class="tnbtns"><button class="btn primary" onclick="TN.savePiece()">Save piece</button>'+
+        (p.title && !p.review ? '<button class="btn" onclick="TN.editPieceOff()">Cancel</button>' : "")+
+        (p.review ? '<button class="btn danger" onclick="TN.delPiece()">Discard</button>' : "")+"</div></div></section>";
+  } else if(p.about || p.link){
+    h += '<section><h3 class="sec">About</h3><div class="panel">'+(p.about ? '<div class="tntext" style="margin:0">'+esc(p.about)+"</div>" : "")+
+      (p.link ? '<div style="margin-top:8px"><a href="'+esc(p.link)+'" target="_blank" rel="noopener" style="color:var(--navy);font-weight:600">Open the editable original</a></div>' : "")+"</div></section>";
+  }
+  h += '<section><h3 class="sec">Students ('+as.length+')</h3><div class="panel">'+
+    (as.length ? '<ul class="tnplist">'+as.map(({ s, a }) => '<li><div><button class="tnpname" onclick="TN.pick(\''+s.id+'\')">'+esc(s.name)+"</button>"+
+      '<div class="tnpsub">'+TN.linkDates(a)+' · <button class="link" onclick="TN.unlink(\''+s.id+"','"+a.id+'\')">Remove</button></div></div>'+TN.statusSel(s, a)+"</li>").join("")+"</ul>"
+      : '<div class="tnempty" style="margin-bottom:10px">Not assigned to anyone yet.</div>')+
+    (others.length ? '<div class="tnrow"><select class="inp" id="tnAssignStu"><option value="">Choose a student</option>'+others.map(s => '<option value="'+s.id+'">'+esc(s.name)+"</option>").join("")+
+      '</select><button class="btn" onclick="TN.assign(document.getElementById(\'tnAssignStu\').value,\''+p.id+'\')">Assign</button></div>' : "")+
+    "</div></section>";
+  h += '<section><h3 class="sec">Progress notes ('+tagged.length+')</h3>'+
+    (tagged.length ? '<div class="panel" style="padding:4px 14px">'+tagged.map(({ s, n }) => '<div class="tnnote"><div class="tndate">'+fmtDate(n.date)+' <span style="font-weight:500;color:var(--faint)">'+esc(s.name)+"</span></div>"+
+      '<div class="tntext">'+esc(sharedText(n))+"</div></div>").join("")+"</div>"
+      : '<div class="tnempty">Lesson notes tagged with this piece appear here.</div>')+"</section>";
+  return h;
+};
+TN.linkDates = a => a.status === "finished" && a.end ? "Started "+fmtDate(a.start)+", finished "+fmtDate(a.end) : "Started "+fmtDate(a.start);
+TN.statusSel = (s, a) => '<select class="tinp" onchange="TN.setStatus(\''+s.id+"','"+a.id+'\',this.value)">'+
+  Object.entries(STATUS).map(([k, v]) => '<option value="'+k+'"'+(a.status === k ? " selected" : "")+">"+v+"</option>").join("")+"</select>";
+TN.setStatus = function(sid, aid, v){
+  const s = students.find(x => x.id === sid), a = s && s.pieceLinks.find(x => x.id === aid); if(!a) return;
+  a.status = v; a.end = v === "finished" ? (a.end || todayISO()) : null; save(); renderPage();
+};
+TN.assign = function(sid, pid){
+  const s = students.find(x => x.id === sid); if(!s || !pid) return;
+  if(s.pieceLinks.some(a => a.pid === pid)) return;
+  s.pieceLinks.push({ id: uid(), pid, status: "learning", start: todayISO(), end: null }); save(); renderPage();
+};
+TN.unlink = async function(sid, aid){
+  if(!(await askConfirm("Remove this piece from the student? The piece stays in the library.", "Remove"))) return;
+  const s = students.find(x => x.id === sid); if(!s) return;
+  s.pieceLinks = s.pieceLinks.filter(a => a.id !== aid); save(); renderPage();
+};
+TN.editPieceOn = function(){ TN.editPiece = true; renderPage(); };
+TN.editPieceOff = function(){ TN.editPiece = false; renderPage(); };
+TN.savePiece = function(){
+  const p = TN.piece(TN.pid); if(!p) return;
+  const v = id => ((document.getElementById(id) || {}).value || "").trim();
+  if(!v("tnPTitle")){ toast("Give the piece a title"); document.getElementById("tnPTitle").focus(); return; }
+  Object.assign(p, { title: v("tnPTitle"), type: v("tnPType"), level: v("tnPLevel"), about: v("tnPAbout"), link: v("tnPLink") });
+  let n = 0;
+  document.querySelectorAll("[data-suggest]").forEach(cb => {
+    const s = students.find(x => x.id === cb.dataset.suggest);
+    if(cb.checked && s && !s.pieceLinks.some(a => a.pid === p.id)){ s.pieceLinks.push({ id: uid(), pid: p.id, status: "learning", start: todayISO(), end: null }); n++; }
+  });
+  ["draft", "review", "reviewFrom", "suggest", "suggestWhy"].forEach(k => delete p[k]);
+  TN.editPiece = false; saveLibrary(); if(n) save(); renderPage();
+  toast(n ? "Piece saved and assigned to "+n+" student"+(n > 1 ? "s" : "") : "Piece saved");
+};
+TN.delPiece = async function(){
+  const p = TN.piece(TN.pid); if(!p) return;
+  const nf = (p.files || []).length;
+  if(!(await askConfirm("Delete “"+(p.title || "this piece")+"”"+(nf ? " and its "+nf+" music file"+(nf > 1 ? "s" : "") : "")+"? Lesson notes stay, without the piece tag.", "Delete", true))) return;
+  library = library.filter(x => x.id !== p.id);
+  students.forEach(s => { s.pieceLinks = (s.pieceLinks || []).filter(a => a.pid !== p.id); (s.notes || []).forEach(n => { if(n.pid === p.id) n.pid = null; }); });
+  saveLibrary(); save(); mdbTidy(); TN.pid = null;
+  if(TN.fromSid && students.some(x => x.id === TN.fromSid)){ selectedId = TN.fromSid; TN.view = "notes"; }
+  TN.fromSid = null; render();
+};
+TN.delFile = async function(fid){
+  const p = TN.piece(TN.pid); if(!p) return;
+  const f = p.files.find(x => x.id === fid);
+  if(!(await askConfirm("Remove "+f.name+" from this piece?", "Remove", true))) return;
+  p.files = p.files.filter(x => x.id !== fid); saveLibrary(); mdbTidy(); renderPage();
+};
+TN.loadThumbs = async function(){
+  for(const img of document.querySelectorAll("img[data-thumb]")){ const t = await mdbGet("thumb:" + img.dataset.thumb); if(t) img.src = t; }
+  for(const img of document.querySelectorAll("img[data-img]")){
+    const p = library.find(x => (x.files || []).some(f => f.id === img.dataset.img));
+    const f = p && p.files.find(x => x.id === img.dataset.img);
+    if(f){ const u = await TN.fileUrl(f).catch(() => null); if(u) img.src = u; }
+  }
+  // PDFs added before previews could be made (offline, or from a backup) get one now
+  let changed = false;
+  for(const el of document.querySelectorAll("[data-pdfthumb]")){
+    const id = el.dataset.pdfthumb;
+    if(TN.thumbTried.has(id)) continue; TN.thumbTried.add(id);
+    const rec = await mdbGet("file:" + id); if(!rec) continue;
+    const info = await analysePdf(rec.buf);
+    if(info && info.thumb){
+      await mdbSet("thumb:" + id, info.thumb);
+      library.forEach(p => (p.files || []).forEach(f => { if(f.id === id){ f.thumb = true; f.pages = info.pages; } }));
+      changed = true;
+    }
+  }
+  if(changed){ saveLibrary(); if(TN.on && TN.view === "music") renderPage(); }
+};
+
+/* full-screen viewer: every PDF page drawn to fit the screen */
+TN.view_ = async function(pid, i){
+  const p = TN.piece(pid); if(!p || !p.files[i]) return;
+  const f = p.files[i], url = await TN.fileUrl(f);
+  if(!url){ toast("That file is missing on this device — restore it from a backup"); return; }
+  TN.viewer = { pid, i };
+  let v = document.getElementById("tnViewer");
+  if(!v){ v = document.createElement("div"); v.id = "tnViewer"; v.className = "tnviewer"; document.body.appendChild(v); }
+  const n = p.files.length;
+  v.innerHTML = '<div class="tnvbar"><button class="btn" onclick="TN.closeViewer()">Close</button><span>'+esc(p.title)+(n > 1 ? " ("+(i + 1)+" of "+n+")" : "")+"</span>"+
+    '<span class="tnbtns">'+(n > 1 ? '<button class="btn" '+(i ? "" : "disabled ")+'onclick="TN.view_(\''+pid+"',"+(i - 1)+')">‹</button><button class="btn" '+(i < n - 1 ? "" : "disabled ")+'onclick="TN.view_(\''+pid+"',"+(i + 1)+')">›</button>' : "")+
+    '<a class="btn" href="'+url+'" target="_blank" rel="noopener">Open</a></span></div>'+
+    '<div class="tnvbody">'+(f.type === "application/pdf" ? '<div class="tnvpages" id="tnVPages"><div class="tnvmsg">Opening…</div></div>' : '<img src="'+url+'" alt="">')+"</div>";
+  document.body.style.overflow = "hidden";
+  if(f.type === "application/pdf") TN.drawPdf(f, TN.viewer);
+};
+TN.drawPdf = async function(f, token){
+  const box = document.getElementById("tnVPages");
+  try{
+    const lib = await tnNeed("pdf");
+    if(!lib){ box.innerHTML = '<div class="tnvmsg">The PDF viewer didn’t load. Use “Open” instead.</div>'; return; }
+    const rec = await mdbGet("file:" + f.id);
+    const doc = await lib.getDocument({ data: new Uint8Array(rec.buf.slice(0)) }).promise;
+    if(TN.viewer !== token) return doc.destroy();
+    box.innerHTML = "";
+    const width = Math.min(box.clientWidth || window.innerWidth, 1100), dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    for(let k = 1; k <= doc.numPages; k++){
+      if(TN.viewer !== token) break;
+      const page = await doc.getPage(k);
+      const vp = page.getViewport({ scale: width * dpr / page.getViewport({ scale: 1 }).width });
+      const c = document.createElement("canvas"); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+      box.appendChild(c);
+      await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+    }
+    doc.destroy();
+  }catch(e){ console.error(e); if(box) box.innerHTML = '<div class="tnvmsg">This PDF couldn’t be shown here. Use “Open”.</div>'; }
+};
+TN.closeViewer = function(){ const v = document.getElementById("tnViewer"); if(v) v.remove(); TN.viewer = null; document.body.style.overflow = ""; };
+document.addEventListener("keydown", e => { if(e.key === "Escape" && TN.viewer) TN.closeViewer(); });
+
+/* the Pieces panel on a student's page */
+TN.studentPiecesHtml = function(s){
+  const list = linksOf(s), free = sortedLibrary().filter(p => !p.draft && !list.some(a => a.pid === p.id));
+  return '<section><h3 class="sec">Pieces ('+list.length+')</h3><div class="panel">'+
+    (list.length ? '<ul class="tnplist">'+list.map(a => '<li><div><button class="tnpname" onclick="TN.openPiece(\''+a.pid+'\')">'+esc(TN.piece(a.pid).title)+"</button>"+
+      '<div class="tnpsub">'+esc(TN.piece(a.pid).type || "")+" · "+TN.linkDates(a)+' · <button class="link" onclick="TN.unlink(\''+s.id+"','"+a.id+'\')">Remove</button></div></div>'+TN.statusSel(s, a)+"</li>").join("")+"</ul>"
+      : '<div class="tnempty" style="margin-bottom:10px">No pieces yet.</div>')+
+    '<div class="tnrow">'+(free.length ? '<select class="inp" id="tnAssignPick"><option value="">Choose from the music library</option>'+free.map(p => '<option value="'+p.id+'">'+esc(p.title)+"</option>").join("")+"</select>"+
+      '<button class="btn" onclick="TN.assign(\''+s.id+'\',document.getElementById(\'tnAssignPick\').value)">Assign</button>' : "")+
+      '<button class="btn primary" onclick="TN.addMusicBtn(\''+s.id+'\')">+ Add music for '+esc(firstName(s))+"</button></div></div></section>";
+};
+
+/* ── import old lesson notes from Excel ──
+   Handles one list for everyone, a tab per student, and dates across the top
+   with each lesson's notes underneath (the studio's own layout). */
+function tnValidISO(y, m, d){
+  if(y < 100) y += 2000;
+  const dt = new Date(y, m - 1, d);
+  if(dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+  return isoLocal(dt);
+}
+function tnGuessYear(month, day){   // a day and month with no year: this year, unless that's over 2 months ahead
+  const now = new Date(), y = now.getFullYear(), iso = tnValidISO(y, month, day); if(!iso) return null;
+  return (new Date(y, month - 1, day) - now) / 86400000 > 60 ? tnValidISO(y - 1, month, day) : iso;
+}
+function tnDate(v){
+  if(v == null || v === "") return null;
+  if(v instanceof Date && !isNaN(v)) return isoLocal(v);
+  if(typeof v === "number"){
+    if(v < 20000 || v > 80000) return null;                     // Excel's day numbers (1954–2119)
+    const d = new Date(Date.UTC(1899, 11, 30) + Math.round(v) * 86400000);
+    return d.getUTCFullYear()+"-"+String(d.getUTCMonth() + 1).padStart(2, "0")+"-"+String(d.getUTCDate()).padStart(2, "0");
+  }
+  const s = String(v).trim(); let m;
+  const mi = t => MONTHS.findIndex(x => t.toLowerCase().startsWith(x.toLowerCase())) + 1;
+  if((m = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/))) return tnValidISO(+m[1], +m[2], +m[3]);
+  if((m = s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2}|\d{4})$/))) return tnValidISO(+m[3], +m[2], +m[1]);   // day/month/year
+  if((m = s.match(/^(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,})\.?,?\s+(\d{4})$/)) && mi(m[2])) return tnValidISO(+m[3], mi(m[2]), +m[1]);
+  if((m = s.match(/^([A-Za-z]{3,})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})$/)) && mi(m[1])) return tnValidISO(+m[3], mi(m[1]), +m[2]);
+  if((m = s.match(/^(\d{1,2})(?:st|nd|rd|th)?[-\s.\/]+([A-Za-z]{3,})\.?$/)) && mi(m[2])) return tnGuessYear(mi(m[2]), +m[1]);
+  if((m = s.match(/^([A-Za-z]{3,})\.?[-\s]+(\d{1,2})(?:st|nd|rd|th)?$/)) && mi(m[1])) return tnGuessYear(mi(m[1]), +m[2]);
+  if(/^\d+(\.\d+)?$/.test(s)) return tnDate(Number(s));
+  return null;
+}
+const tnNoYear = v => typeof v === "string" && !/\d{4}/.test(v) && !/^\s*\d+(\.\d+)?\s*$/.test(v);
+const colLetter = i => { let s = ""; i++; while(i > 0){ const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+const GENERIC_TAB = /^(sheet|tab|page|notes?|lessons?|lesson notes|term|week|data|students?|guitar|copy|untitled|book|workbook|summary|main)\s*\d*$/i;
+function tnCleanName(t){
+  return String(t || "").replace(/\.[^.\s]+$/, "").replace(/_+/g, " ")
+    .replace(/\b(guitar|lessons?|notes?|students?|records?|progress|tracker|term\s*\d+|t\d|20\d\d|copy|final|v\d+)\b/gi, " ")
+    .replace(/[-–(),.]+/g, " ").replace(/\s+/g, " ").trim();
+}
+function tnNameGuess(tab, file){
+  const okTab = tab && !GENERIC_TAB.test(String(tab).trim()) && !tnDate(tab) && tnCleanName(tab);
+  return okTab ? tnCleanName(tab) : tnCleanName(file) || String(tab || file || "Student");
+}
+const BILLING = /\b(invoice[sd]?|bill(ed|ing)?|payments?|paid|pay|fees?)\b|\$\s?\d/i;
+const LABEL_ONLY = /^(no lesson|lesson\s*\d+|\d+)$/i;
+function tnRowsOf(sh){ return sh.rows.slice(sh.headerRow + 1).filter(r => r.some(v => String(v ?? "").trim() !== "")); }
+function tnDateRows(rows){
+  const out = [];
+  rows.forEach((r, i) => {
+    const cells = (r || []).slice(1).filter(v => String(v ?? "").trim() !== "");
+    const n = cells.filter(v => tnDate(v)).length;
+    if(n >= 2 && n / cells.length >= .6) out.push(i);
+  });
+  return out;
+}
+/* The lines under one date become a readable note: "Revision:" with items below
+   becomes "Revision: Ode to Joy, Aura Lee"; "(played through all)" joins the line above. */
+function tnTidy(lines, dropBilling, counter){
+  const groups = []; let g = null, last = -9;
+  for(const { row, t } of lines){
+    if(dropBilling && BILLING.test(t)){ counter.billing++; continue; }
+    if(!g || row > last + 1){ g = []; groups.push(g); }
+    if(/^\(/.test(t) && g.length) g[g.length - 1] += " " + t; else g.push(t);
+    last = row;
+  }
+  const isHead = t => /[:;]\s*$/.test(t), item = t => t.replace(/[\s,.]+$/, "");
+  return groups.map(gr => {
+    const out = []; let cur = null;
+    for(const t of gr){
+      if(isHead(t)){ cur = { head: t.replace(/\s*[:;]\s*$/, ""), items: [] }; out.push(cur); }
+      else if(cur) cur.items.push(item(t));
+      else out.push({ line: t });
+    }
+    return out.map(x => x.line !== undefined ? x.line : !x.items.length ? x.head + ":" : x.head + ": " + x.items.join(x.items.some(i => i.includes(",")) ? "; " : ", ")).join("\n");
+  }).filter(Boolean).join("\n");
+}
+function tnAcross(sh){
+  const notes = [], counter = { billing: 0 }, rows = sh.rows;
+  const single = (sh.names || []).length <= 1, anyNames = (sh.names || []).length > 0;
+  const nameOf = a => single ? (sh.student || a || sh.name) : a;
+  let dates = null, block = null, expectLabel = false;
+  const flush = () => {
+    if(!block) return;
+    Object.keys(block.cols).map(Number).sort((a, b) => a - b).forEach(c => {
+      const text = tnTidy(block.cols[c], sh.dropBilling, counter);
+      if(text) notes.push({ name: block.name, key: norm(block.name), date: block.dates[c], text });
+    });
+    block = null;
+  };
+  rows.forEach((r, i) => {
+    const row = r || [];
+    if(sh.dateRows.includes(i)){
+      flush(); dates = {}; let prev = null;
+      row.forEach((v, c) => {
+        if(c === 0) return;
+        let d = tnDate(v); if(!d) return;
+        if(tnNoYear(v) && prev && d < prev){ const [y, m, dd] = d.split("-").map(Number); d = tnValidISO(y + 1, m, dd); }
+        dates[c] = d; prev = d;
+      });
+      if(!anyNames){ block = { name: nameOf(""), dates, cols: {} }; expectLabel = true; }
+      return;
+    }
+    if(!dates) return;
+    const a = String(row[0] ?? "").trim();
+    if(a && anyNames){ flush(); block = { name: nameOf(a), dates, cols: {} }; return; }   // the name row holds lesson labels
+    if(!block) return;
+    if(expectLabel){
+      const cells = Object.keys(dates).map(c => String(row[c] ?? "").trim()).filter(Boolean);
+      if(cells.length){ expectLabel = false; if(cells.filter(t => /lesson/i.test(t) || /^\d+$/.test(t)).length / cells.length >= .5) return; }
+    }
+    Object.keys(dates).forEach(c => {
+      const t = String(row[c] ?? "").replace(/\s+/g, " ").trim();
+      if(!t || LABEL_ONLY.test(t)) return;
+      (block.cols[c] = block.cols[c] || []).push({ row: i, t });
+    });
+  });
+  flush();
+  return { notes, billing: counter.billing };
+}
+function tnSheet(name, rows, file){
+  const dateRows = tnDateRows(rows);
+  if(dateRows.length){
+    const names = Array.from(new Set(rows.map((r, i) => dateRows.includes(i) ? "" : String((r || [])[0] ?? "").trim()).filter(a => a && !tnDate(a))));
+    const sh = { name, file, rows, layout: "across", dateRows, names, headerRow: -1, cols: [], include: true, dropBilling: true, dateCol: -1, studentCol: "sheet", noteCols: [],
+      student: names.length === 1 ? names[0] : tnNameGuess(name, file) };
+    sh.include = tnAcross(sh).notes.length > 0;
+    return sh;
+  }
+  let headerRow = -1;
+  for(let i = 0; i < Math.min(10, rows.length); i++){
+    if((rows[i] || []).filter(v => typeof v === "string" && v.trim() && !tnDate(v)).length >= 2){ headerRow = i; break; }
+  }
+  let width = 0; rows.slice(0, 200).forEach(r => { if(r) width = Math.max(width, r.length); });
+  const head = headerRow >= 0 ? rows[headerRow] : [], cols = [];
+  for(let c = 0; c < width; c++){ const h = String(head[c] ?? "").trim(); cols.push(h || "Column " + colLetter(c)); }
+  const find = re => cols.findIndex((h, i) => headerRow >= 0 && re.test(String(head[i] ?? "")));
+  const studentCol = find(/student|name|pupil/i);
+  const sh = { name, file, rows, headerRow, cols, include: true, dateCol: find(/date|day|when/i), studentCol: studentCol >= 0 ? studentCol : "sheet", noteCols: [], student: tnNameGuess(name, file) };
+  const data = tnRowsOf(sh);
+  if(sh.dateCol < 0){
+    for(let c = 0; c < width; c++){ const vals = data.slice(0, 20).map(r => r[c]).filter(v => v !== "" && v != null); if(vals.length && vals.filter(tnDate).length / vals.length > .6){ sh.dateCol = c; break; } }
+  }
+  const others = cols.map((_, i) => i).filter(i => i !== sh.dateCol && i !== sh.studentCol);
+  let notes = others.filter(i => /note|comment|progress|lesson|covered|homework|remark|feedback|practi/i.test(String(head[i] ?? "")));
+  if(!notes.length && others.length){
+    const avg = i => data.reduce((t, r) => t + String(r[i] ?? "").length, 0) / (data.length || 1);
+    notes = [others.sort((a, b) => avg(b) - avg(a))[0]];
+  }
+  sh.noteCols = notes;
+  sh.include = data.length > 0 && notes.length > 0 && sh.dateCol >= 0;   // tabs without dates (totals, summaries) start unticked
+  return sh;
+}
+function tnSheetNotes(sh){
+  if(sh.layout === "across") return tnAcross(sh);
+  const out = [];
+  if(!sh.noteCols.length) return { notes: out, billing: 0 };
+  let lastName = "";
+  for(const row of tnRowsOf(sh)){
+    let name = sh.studentCol === "sheet" ? (sh.student || sh.name) : String(row[sh.studentCol] ?? "").trim();
+    if(sh.studentCol !== "sheet"){ if(name) lastName = name; else name = lastName; }
+    const parts = sh.noteCols.map(c => { const t = String(row[c] ?? "").trim(); return t ? { c, t } : null; })
+      .filter(Boolean).map((x, i) => i === 0 ? x.t : sh.cols[x.c] + ": " + x.t);
+    if(!parts.length || !name) continue;
+    const raw = sh.dateCol >= 0 ? row[sh.dateCol] : "";
+    out.push({ name, key: norm(name), date: tnDate(raw), rawDate: raw === "" || raw == null ? "" : String(raw).trim(), text: parts.join("\n") });
+  }
+  return { notes: out, billing: 0 };
+}
+TN.impRows = () => TN.imp.sheets.filter(sh => sh.include).flatMap(sh => tnSheetNotes(sh).notes);
+TN.autoMatch = function(label){
+  const k = norm(label);
+  let hit = students.filter(s => norm(s.name) === k || (s.aliases || []).includes(k));
+  if(hit.length === 1) return hit[0].id;
+  hit = students.filter(s => norm(firstName(s)) === k); if(hit.length === 1) return hit[0].id;
+  hit = students.filter(s => norm(s.name).startsWith(k)); if(hit.length === 1) return hit[0].id;
+  return "__new";
+};
+TN.readExcel = async function(files){
+  const X = await tnNeed("xlsx");
+  if(!X){ toast("The Excel reader didn't load — check the internet connection once, then try again"); return; }
+  const adding = TN.imp && TN.imp.step === "map", have = adding ? TN.imp.sheets : [], add = [], bad = [];
+  for(const file of files){
+    try{
+      const wb = X.read(await toBuf(file), { type: "array", raw: true });
+      for(const n of wb.SheetNames){
+        if(have.some(sh => sh.file === file.name && sh.name === n)) continue;
+        const ws = wb.Sheets[n]; let rows = [];
+        if(ws && ws["!ref"]){   // read from A1, so an empty column A doesn't shift the other columns left
+          const rg = X.utils.decode_range(ws["!ref"]); rg.s.r = 0; rg.s.c = 0;
+          rows = X.utils.sheet_to_json(ws, { header: 1, raw: true, defval: "", range: rg, blankrows: true });
+        }
+        add.push(tnSheet(n, rows, file.name));
+      }
+    }catch(e){ console.error(e); bad.push(file.name); }
+  }
+  if(bad.length) toast("Couldn't read " + bad.join(", ") + ". Save it as .xlsx and try again.");
+  if(!add.some(sh => tnRowsOf(sh).length)){ if(!bad.length) toast(adding ? "Those files are already added" : "Those files have no rows to import"); if(!adding) return; }
+  if(adding){ TN.imp.sheets.push(...add); TN.imp.files = Array.from(new Set(TN.imp.files.concat(files.map(f => f.name)))); }
+  else TN.imp = { files: files.map(f => f.name), sheets: add, step: "map", names: [] };
+  TN.imp.fileName = TN.imp.files.length === 1 ? TN.imp.files[0] : TN.imp.files.length + " files";
+  renderPage();
+};
+TN.pickExcel = () => TN.pickFiles(".xlsx,.xls,.csv", true, l => TN.readExcel(l));
+TN.steps = cur => '<div class="tnsteps">'+["Choose files", "Check tabs", "Match names", "Import"].map((t, i) => i === cur ? "<b>"+(i + 1)+" "+t+"</b>" : (i + 1)+" "+t).join(" › ")+"</div>";
+TN.importHtml = function(){
+  const imp = TN.imp;
+  const head = '<div class="loghead"><div><div class="logname">Import notes</div><div class="logslot">Bring in earlier lesson notes from Excel. Files are read on this device only.</div></div></div><div style="margin-top:16px">';
+  if(!imp) return head+'<div class="panel">'+TN.steps(0)+
+    '<div style="font-size:14.5px;line-height:1.55;margin-bottom:12px">Choose one or more Excel files. Every tab is checked: dates across the top with each lesson’s notes underneath, a tab per student, or one list for everyone. Lines about invoices and billing are left out.</div>'+
+    '<button class="btn primary" onclick="TN.pickExcel()">Choose Excel files</button>'+
+    (TN.undo ? '<div class="tnok" style="margin-top:14px">Last import: '+esc(TN.undo.label)+'. <button class="link" onclick="TN.undoImport()">Undo it</button></div>' : "")+
+    "</div></div>";
+  if(imp.step === "map"){
+    const list = imp.sheets.map((sh, si) => ({ sh, si, ex: tnSheetNotes(sh) }));
+    const empty = x => !tnRowsOf(x.sh).length || (x.sh.layout === "across" && !x.ex.notes.length);
+    const shown = list.filter(x => !empty(x)), none = list.filter(empty), chosen = shown.filter(x => x.sh.include);
+    const total = chosen.reduce((t, x) => t + x.ex.notes.length, 0), people = new Set(chosen.flatMap(x => x.ex.notes.map(n => n.key)));
+    const openAll = imp.openAll = shown.length <= 2;
+    const where = sh => (imp.files.length > 1 ? esc(sh.file)+", tab " : "Tab ")+esc(sh.name);
+    const row = ({ sh, si, ex }) => {
+      const names = Array.from(new Set(ex.notes.map(n => n.name)));
+      const single = sh.layout === "across" ? (sh.names || []).length <= 1 : sh.studentCol === "sheet";
+      const who = single ? (sh.student || sh.name) : names.length ? names.slice(0, 4).join(", ")+(names.length > 4 ? " and "+(names.length - 4)+" more" : "") : "No student found";
+      const open = sh.open ?? openAll;
+      let body = "";
+      if(open && sh.include){
+        const nameBox = single ? '<label class="field"><span class="flabel">Student</span><input class="inp" value="'+esc(sh.student)+'" onchange="TN.impSet('+si+',\'student\',this.value)"></label>' : "";
+        if(sh.layout === "across"){
+          body = nameBox+'<label class="lvToggle" style="margin-bottom:6px"><input type="checkbox"'+(sh.dropBilling ? " checked" : "")+' onchange="TN.impSet('+si+',\'billing\',this.checked)"> Leave out billing lines (invoices, “Bill as…”, prices)</label>';
+        } else {
+          const opts = (sel, none_) => (none_ ? '<option value="-1"'+(sel === -1 ? " selected" : "")+">No date column</option>" : "")+sh.cols.map((c, ci) => '<option value="'+ci+'"'+(sel === ci ? " selected" : "")+">"+esc(c)+"</option>").join("");
+          body = '<div class="row2"><label class="field" style="flex:1;min-width:140px"><span class="flabel">Date</span><select class="inp" onchange="TN.impSet('+si+',\'dateCol\',this.value)">'+opts(sh.dateCol, true)+"</select></label>"+
+            '<label class="field" style="flex:1;min-width:140px"><span class="flabel">Student</span><select class="inp" onchange="TN.impSet('+si+',\'studentCol\',this.value)"><option value="sheet"'+(sh.studentCol === "sheet" ? " selected" : "")+">The whole tab is one student</option>"+
+              sh.cols.map((c, ci) => '<option value="'+ci+'"'+(sh.studentCol === ci ? " selected" : "")+">Column: "+esc(c)+"</option>").join("")+"</select></label></div>"+nameBox+
+            '<span class="flabel">Note text</span><div class="tnchecks">'+sh.cols.map((c, ci) => (ci === sh.dateCol || ci === sh.studentCol) ? "" :
+              '<label><input type="checkbox"'+(sh.noteCols.includes(ci) ? " checked" : "")+' onchange="TN.impNoteCol('+si+','+ci+',this.checked)"> '+esc(c)+"</label>").join("")+"</div>";
+        }
+        body += ex.notes.length ? '<table class="tntable"><thead><tr><th>Student</th><th>Date</th><th>Note</th></tr></thead><tbody>'+
+          ex.notes.slice(0, 3).map(n => "<tr><td>"+esc(n.name)+'</td><td style="white-space:nowrap">'+(n.date ? fmtDate(n.date) : esc(n.rawDate || "No date"))+"</td><td>"+esc(n.text)+"</td></tr>").join("")+"</tbody></table>"
+          : '<div class="tnwarn">No notes found with these settings.</div>';
+        body = '<div class="tnsbody">'+body+"</div>";
+      }
+      const bill = sh.layout === "across" && ex.billing && sh.dropBilling ? ", "+ex.billing+" billing line"+(ex.billing === 1 ? "" : "s")+" left out" : "";
+      return '<div class="tnsheet'+(sh.include ? "" : " off")+'"><div class="tnshead"><label class="tnshcheck"><input type="checkbox"'+(sh.include ? " checked" : "")+' onchange="TN.impSet('+si+',\'include\',this.checked)">'+
+        '<span><span class="invname">'+esc(who)+'</span><span class="invsub" style="display:block">'+where(sh)+". "+ex.notes.length+" note"+(ex.notes.length === 1 ? "" : "s")+bill+"</span></span></label>"+
+        (sh.include ? '<button class="link" onclick="TN.impOpen('+si+')">'+(open ? "Hide details" : "Details")+"</button>" : "")+"</div>"+body+"</div>";
+    };
+    return head+TN.steps(1)+'<div class="invname" style="margin-bottom:4px">'+esc(imp.fileName)+"</div>"+
+      '<div class="small" style="margin-bottom:12px;line-height:1.5">'+shown.length+" tab"+(shown.length === 1 ? "" : "s")+" with notes"+(none.length ? ", "+none.length+" with nothing to import" : "")+
+        ". Selected: <b>"+total+" notes for "+people.size+" student"+(people.size === 1 ? "" : "s")+"</b>. Open Details to check a tab or correct a name.</div>"+
+      '<div class="tnbtns" style="margin-bottom:12px">'+(shown.length > 1 ? '<button class="btn" onclick="TN.impAll(true)">Select all</button><button class="btn" onclick="TN.impAll(false)">Select none</button>' : "")+
+        '<button class="btn" onclick="TN.pickExcel()">Add more files</button></div>'+
+      shown.map(row).join("")+
+      (none.length ? '<details style="margin:6px 0 12px;font-size:13px;color:var(--faint)"><summary>'+none.length+" tab"+(none.length === 1 ? "" : "s")+" with nothing to import</summary>"+none.map(x => where(x.sh)).join("<br>")+"</details>" : "")+
+      '<div class="acts" style="justify-content:flex-start"><button class="btn primary"'+(total ? "" : " disabled")+' onclick="TN.toMatch()">Next: match names</button><button class="btn" onclick="TN.impCancel()">Cancel</button></div></div>';
+  }
+  if(imp.step === "match"){
+    const opts = sel => '<option value="__new"'+(sel === "__new" ? " selected" : "")+">Add as a new student</option>"+
+      '<option value="__skip"'+(sel === "__skip" ? " selected" : "")+">Don’t import</option>"+
+      students.slice().sort((a, b) => a.name.localeCompare(b.name)).map(s => '<option value="'+s.id+'"'+(sel === s.id ? " selected" : "")+">"+esc(s.name)+"</option>").join("");
+    const un = imp.names.filter(n => n.target === "__new").length;
+    return head+'<div class="panel">'+TN.steps(2)+
+      '<div class="small" style="margin-bottom:12px;line-height:1.5">Each name in the spreadsheet is linked to a student in the app, so notes join their existing record. '+
+        (un ? un+" name"+(un > 1 ? "s" : "")+" didn’t match anyone — check "+(un > 1 ? "those" : "that one")+" first." : "Everyone matched.")+"</div>"+
+      '<div class="tnmatch">'+imp.names.map((n, i) => '<div><span class="invname">'+esc(n.label)+'</span> <span class="small">'+n.count+" note"+(n.count > 1 ? "s" : "")+"</span></div>"+
+        '<select class="inp" onchange="TN.impTarget('+i+',this.value)">'+opts(n.target)+"</select>").join("")+"</div>"+
+      '<div class="acts" style="justify-content:flex-start"><button class="btn primary" onclick="TN.toReview()">Next: check</button><button class="btn" onclick="TN.impStep(\'map\')">Back</button></div></div></div>';
+  }
+  if(imp.step === "review"){
+    const p = imp.plan = TN.planImport();
+    return head+'<div class="panel">'+TN.steps(3)+'<div class="invname" style="margin-bottom:8px">Ready to import</div>'+
+      '<ul style="margin:0 0 12px;padding-left:18px;font-size:14.5px;line-height:1.7">'+
+        "<li><b>"+p.dated.length+"</b> dated notes go onto student timelines</li>"+
+        (p.undated.length ? "<li><b>"+p.undated.length+"</b> notes without a date go into “Earlier notes”</li>" : "")+
+        (p.newNames.length ? "<li><b>"+p.newNames.length+"</b> new student"+(p.newNames.length > 1 ? "s" : "")+": "+p.newNames.map(esc).join(", ")+"</li>" : "")+
+        (p.dup ? "<li><b>"+p.dup+"</b> already in the app, so they’re skipped</li>" : "")+
+        (p.skipped ? "<li><b>"+p.skipped+"</b> left out by your choice</li>" : "")+"</ul>"+
+      (p.badDates ? '<div class="tnwarn" style="margin-bottom:12px">'+p.badDates+" date"+(p.badDates > 1 ? "s" : "")+" couldn’t be read. Those notes go into Earlier notes with the date text kept.</div>" : "")+
+      (p.newNames.length ? '<div class="tnwarn" style="margin-bottom:12px">New students also appear on the check-in page, with Monday 4pm as their lesson time until you change it.</div>' : "")+
+      '<div class="small">You can undo this import afterwards.</div>'+
+      '<div class="acts" style="justify-content:flex-start"><button class="btn primary"'+(p.dated.length + p.undated.length ? "" : " disabled")+' onclick="TN.doImport()">Import notes</button><button class="btn" onclick="TN.impStep(\'match\')">Back</button></div></div></div>';
+  }
+  if(imp.step === "done"){
+    const r = imp.result;
+    return head+'<div class="panel"><div class="tnok" style="margin-bottom:12px">Imported '+r.dated+" dated notes"+(r.undated ? " and "+r.undated+" earlier notes" : "")+(r.newStudents ? ", plus "+r.newStudents+" new student"+(r.newStudents > 1 ? "s" : "") : "")+".</div>"+
+      '<div class="tnbtns"><button class="btn primary" onclick="TN.seeImported()">See the notes</button><button class="btn" onclick="TN.undoImport()">Undo this import</button><button class="btn" onclick="exportData()">Back up now</button></div></div></div>';
+  }
+  return head + "</div>";
+};
+TN.impSet = function(si, k, v){
+  const sh = TN.imp.sheets[si];
+  if(k === "include") sh.include = v;
+  if(k === "billing") sh.dropBilling = v;
+  if(k === "student") sh.student = String(v).trim().replace(/\s+/g, " ") || tnNameGuess(sh.name, sh.file);
+  if(k === "dateCol"){ sh.dateCol = +v; sh.noteCols = sh.noteCols.filter(c => c !== sh.dateCol); }
+  if(k === "studentCol"){ sh.studentCol = v === "sheet" ? "sheet" : +v; sh.noteCols = sh.noteCols.filter(c => c !== sh.studentCol); }
+  renderPage();
+};
+TN.impNoteCol = function(si, ci, on){ const sh = TN.imp.sheets[si]; sh.noteCols = on ? Array.from(new Set(sh.noteCols.concat(ci))).sort((a, b) => a - b) : sh.noteCols.filter(c => c !== ci); renderPage(); };
+TN.impOpen = function(si){ const sh = TN.imp.sheets[si]; sh.open = !(sh.open ?? TN.imp.openAll); renderPage(); };
+TN.impAll = function(on){ TN.imp.sheets.forEach(sh => { sh.include = on && tnSheetNotes(sh).notes.length > 0; }); renderPage(); };
+TN.impCancel = function(){ TN.imp = null; renderPage(); };
+TN.seeImported = function(){ const sid = TN.imp && TN.imp.result && TN.imp.result.sid; TN.imp = null; if(sid) TN.pick(sid); else TN.go("notes"); };
+TN.impStep = function(step){ TN.imp.step = step; renderPage(); };
+TN.impTarget = function(i, v){ TN.imp.names[i].target = v; };
+TN.toMatch = function(){
+  const prev = {}; (TN.imp.names || []).forEach(n => { prev[n.key] = n.target; });
+  const m = new Map();
+  TN.impRows().forEach(r => { if(!m.has(r.key)) m.set(r.key, { key: r.key, label: r.name, count: 0 }); m.get(r.key).count++; });
+  TN.imp.names = Array.from(m.values()).map(n => Object.assign(n, { target: prev[n.key] || TN.autoMatch(n.label) }))
+    .sort((a, b) => (a.target === "__new" ? 0 : 1) - (b.target === "__new" ? 0 : 1) || a.label.localeCompare(b.label));
+  TN.imp.step = "match"; renderPage(); window.scrollTo(0, 0);
+};
+TN.toReview = function(){ TN.imp.step = "review"; renderPage(); window.scrollTo(0, 0); };
+TN.planImport = function(){
+  const imp = TN.imp, rows = TN.impRows(), tmap = {};
+  imp.names.forEach(n => { tmap[n.key] = n; });
+  const key = (sid, d, t) => sid + "|" + d + "|" + norm(t);
+  const have = new Set(); students.forEach(s => (s.notes || []).forEach(n => have.add(key(s.id, n.date, n.text + (n.practice ? "\n" + n.practice : "")))));
+  students.forEach(s => (s.notes || []).forEach(n => have.add(key(s.id, n.date, n.text))));
+  const seen = new Set(), p = { dated: [], undated: [], dup: 0, skipped: 0, badDates: 0, newNames: [] };
+  rows.forEach(r => {
+    const n = tmap[r.key];
+    if(!n || n.target === "__skip"){ p.skipped++; return; }
+    const target = n.target === "__new" ? "new:" + n.key : n.target;
+    if(r.date){
+      const k = key(target, r.date, r.text);
+      if(have.has(k) || seen.has(k)){ p.dup++; return; }
+      seen.add(k); p.dated.push({ target, date: r.date, text: r.text });
+    } else {
+      const bad = !!r.rawDate; if(bad) p.badDates++;
+      const text = bad ? r.rawDate + ": " + r.text : r.text, s = students.find(x => x.id === target);
+      if((s && (s.earlier || "").includes(text)) || seen.has(target + "|" + norm(text))){ p.dup++; return; }
+      seen.add(target + "|" + norm(text)); p.undated.push({ target, text });
+    }
+  });
+  p.newNames = imp.names.filter(n => n.target === "__new" && rows.some(r => r.key === n.key)).map(n => n.label);
+  return p;
+};
+TN.doImport = function(){
+  const imp = TN.imp, p = imp.plan || TN.planImport();
+  TN.undo = { label: imp.fileName, students: JSON.stringify(students) };
+  const made = {};
+  const resolve = t => {
+    if(!t.startsWith("new:")) return students.find(s => s.id === t);
+    if(!made[t]){
+      const n = imp.names.find(x => "new:" + x.key === t);
+      const s = tnMigrate({ id: uid(), name: n.label, email: "", parent: "", rate: 0, blockRate: 0, slot: { day: 1, time: "16:00" },
+        lessons: [], invoices: [], leaves: [], created: todayISO() });
+      students.push(s); made[t] = s;
+    }
+    return made[t];
+  };
+  const now = Date.now();
+  p.dated.forEach(d => { const s = resolve(d.target); s.notes.push({ id: uid(), date: d.date, text: d.text, src: "import", created: now }); });
+  p.undated.forEach(u => { const s = resolve(u.target); s.earlier = (s.earlier ? s.earlier + "\n\n" : "") + u.text; });
+  imp.names.forEach(n => {   // remember spreadsheet names like "Tom" so the next import matches by itself
+    const s = students.find(x => x.id === n.target);
+    if(s && norm(s.name) !== n.key) s.aliases = Array.from(new Set((s.aliases || []).concat(n.key)));
+  });
+  save(); renderRoster();
+  const firstHit = p.dated.concat(p.undated).map(x => resolve(x.target)).find(Boolean);
+  imp.result = { dated: p.dated.length, undated: p.undated.length, newStudents: Object.keys(made).length, sid: firstHit ? firstHit.id : null };
+  imp.step = "done"; renderPage(); window.scrollTo(0, 0);
+};
+TN.undoImport = async function(){
+  if(!TN.undo) return;
+  if(!(await askConfirm("Undo the import of “"+TN.undo.label+"”? Students and notes go back to how they were just before it.", "Undo import", true))) return;
+  students = JSON.parse(TN.undo.students); students.forEach(migrate);
+  if(selectedId && !students.some(s => s.id === selectedId)) selectedId = null;
+  TN.undo = null; TN.imp = null; save(); render(); toast("Import undone");
+};
+
+/* Opening the notes area: a plain tap. "after" runs once it's open. */
+TN.open = function(after){
+  if(TN.on){ if(after) after(); else TN.close(); return; }
+  TN.on = true; TN.view = "notes"; TN.pid = null; TN.rep = null;
+  if(after){ after(); TN.header(); renderRoster(); return; }
+  render(); window.scrollTo(0, 0);
+};
+
+/* ── progress report periods: an invoice's lessons, lessons not invoiced yet, or other dates ── */
+TN.periods = function(s){
+  const out = (s.invoices || []).map(inv => {
+    const a = s.lessons[inv.from - 1], b = s.lessons[inv.to - 1];
+    return a && b ? { key: "inv:" + inv.id, label: "Invoice " + (s.invoices.indexOf(inv) + 1) + " · " + (inv.to - inv.from + 1) + " lessons (" + invSpan(s, inv) + ")", from: a.date, to: b.date, inv } : null;
+  }).filter(Boolean).reverse();
+  const open = s.lessons.slice(invoicedTo(s));
+  if(open.length) out.unshift({ key: "open", label: "Lessons not invoiced yet (" + open.length + ")", from: open[0].date, to: todayISO() });
+  return out;
+};
+TN.applyPeriod = function(r){
+  const s = students.find(x => x.id === r.sid), p = TN.periods(s).find(x => x.key === r.period);
+  if(p){ r.from = p.from; r.to = p.to; }
+  else if(r.period !== "dates"){ r.period = "dates"; }
+  // an invoice's report keeps its own comments and hidden notes, so the attached copy matches
+  r.inv = p && p.inv ? p.inv : null;
+  if(r.inv){ const o = r.inv.tnRep || {}; ["message", "hidden", "plan", "pieces", "notes"].forEach(k => { if(o[k] !== undefined) r[k] = Array.isArray(o[k]) ? o[k].slice() : o[k]; }); }
+};
+TN.keepRep = function(r){
+  if(!r.inv) return;
+  r.inv.tnRep = { message: r.message, hidden: r.hidden.slice(), plan: r.plan, pieces: r.pieces, notes: r.notes };
+  save();
+};
+TN.newRep = function(s, period){
+  const to = todayISO();
+  const r = { sid: s.id, period: period || (TN.periods(s)[0] || {}).key || "dates", from: addDays(to, -91), to,
+    plan: true, pieces: true, notes: true, hidden: [], message: "", pdf: null, busy: 0, inv: null };
+  TN.applyPeriod(r);
+  return r;
+};
+TN.openReport = function(){
+  const s = getSel(); if(!s) return;
+  TN.rep = TN.newRep(s); TN.rep.back = null;
+  TN.view = "report"; renderPage(); window.scrollTo(0, 0);
+};
+TN.openInvReport = function(sid, iid){
+  const s = students.find(x => x.id === sid); if(!s) return;
+  closeModal(); selectedId = sid;
+  s.tnInvReport = true; save();
+  TN.rep = TN.newRep(s, "inv:" + iid); TN.rep.back = iid;
+  TN.view = "report"; render(); window.scrollTo(0, 0);
+};
+TN.backToInvoice = function(){
+  const r = TN.rep; if(!r) return;
+  TN.keepRep(r);
+  const sid = r.sid, iid = r.back;
+  TN.close();
+  select(sid); openInvoice(iid);
+};
+
+TN.reportHtml = function(){
+  const r = TN.rep, s = students.find(x => x.id === r.sid), to = billEmail(s), periods = TN.periods(s);
+  return '<div class="loghead"><div>'+
+      (r.back ? '<button class="link" onclick="TN.backToInvoice()">‹ Back to invoice</button>' : '<button class="link" onclick="TN.repToNotes()">‹ Notes</button>')+
+      '<div class="logname" style="margin-top:6px">Progress report</div>'+
+      '<div class="logslot">Billing and attendance are never included. Hide any note you’d rather keep private.</div></div></div>'+
+    '<div class="panel tnctl" style="margin-top:16px">'+
+      '<label class="field"><span class="flabel">Lessons</span><select class="inp" onchange="TN.repSet(\'period\',this.value)">'+
+        periods.map(p => '<option value="'+p.key+'"'+(r.period === p.key ? " selected" : "")+">"+esc(p.label)+"</option>").join("")+
+        '<option value="dates"'+(r.period === "dates" ? " selected" : "")+">Other dates…</option></select></label>"+
+      (r.period === "dates" ? '<div class="row2"><label class="field"><span class="flabel">From</span><input class="inp" type="date" value="'+r.from+'" onchange="TN.repSet(\'from\',this.value)"></label>'+
+        '<label class="field"><span class="flabel">To</span><input class="inp" type="date" value="'+r.to+'" onchange="TN.repSet(\'to\',this.value)"></label></div>' : "")+
+      '<span class="flabel">Include</span><div class="tnchecks">'+
+        [["plan", "Current focus"], ["pieces", "Pieces"], ["notes", "Lesson notes"]].map(([k, l]) =>
+          '<label><input type="checkbox"'+(r[k] ? " checked" : "")+' onchange="TN.repSet(\''+k+'\',this.checked)"> '+l+"</label>").join("")+"</div>"+
+      '<label class="field"><span class="flabel">Comments for the parents (optional)</span>'+
+        '<textarea class="tnta" rows="3" placeholder="A few words about how these lessons went" oninput="TN.repSet(\'message\',this.value)">'+esc(r.message)+"</textarea></label>"+
+      (r.inv ? '<div class="small">Comments and hidden notes are kept with this invoice, so the copy sent with it matches.</div>' : "")+
+    "</div>"+
+    '<div class="paper" id="tnRepPaper">'+TN.reportPaper()+"</div>"+
+    '<div class="sendTo">'+(to ? "<span>Send to: <strong>"+esc(billName(s))+"</strong> · "+esc(to)+"</span>"
+      : '<span class="warnTxt">No email saved — add one in Edit details on the check-in page</span>')+
+      (to && canShareFiles() ? '<span class="sendHint">The address is also copied for you when you tap Email — in Mail, tap “To” and paste.</span>' : "")+"</div>"+
+    '<div class="acts">'+(r.back ? '<button class="btn" onclick="TN.backToInvoice()">Back to invoice</button>' : "")+
+      '<button class="btn" onclick="TN.saveReportPdf()">'+I.dl+" Save as PDF</button>"+
+      (r.back ? "" : '<button class="btn primary" onclick="TN.emailReport()">'+I.mail+" Email report</button>")+"</div>";
+};
+TN.repSet = function(k, v){
+  const r = TN.rep; if(!r) return;
+  if(k === "period"){ r.period = v; if(v === "dates" && r.inv){ r.inv = null; } TN.applyPeriod(r); renderPage(); return; }
+  if(k === "from" || k === "to"){ if(v) r[k] = v; if(r.from > r.to){ const t = r.from; r.from = r.to; r.to = t; } renderPage(); return; }
+  r[k] = v; TN.keepRepSoon(r);
+  document.getElementById("tnRepPaper").innerHTML = TN.reportPaper();
+  TN.prepReport();
+};
+let tnKeepTimer = null;
+TN.keepRepSoon = r => { clearTimeout(tnKeepTimer); tnKeepTimer = setTimeout(() => TN.keepRep(r), 500); };
+TN.repHide = function(id){
+  const h = TN.rep.hidden, i = h.indexOf(id); if(i < 0) h.push(id); else h.splice(i, 1);
+  TN.keepRep(TN.rep);
+  document.getElementById("tnRepPaper").innerHTML = TN.reportPaper(); TN.prepReport();
+};
+
+/* ── a progress report sent with an invoice ── */
+TN.invRep = function(s, inv){ const r = TN.newRep(s, "inv:" + inv.id); return r.inv ? r : null; };
+TN.invRepCount = (s, inv) => { const r = TN.invRep(s, inv); return r ? TN.repNotes(r).filter(n => !r.hidden.includes(n.id)).length : 0; };
+TN.invRepOn = (s, inv) => !!(s && inv && s.tnInvReport && TN.invRepCount(s, inv) > 0);
+TN.invRepRow = function(s, inv){
+  const n = TN.invRepCount(s, inv), on = TN.invRepOn(s, inv);
+  return '<div class="tnInvRep" id="tnInvRep">'+
+    '<label class="lvToggle"><input type="checkbox" id="tnInvRepBox"'+(on ? " checked" : "")+(n ? "" : " disabled")+' onchange="TN.invRepToggle(this.checked)"> Include a progress report for these lessons</label>'+
+    '<span class="small">'+(n ? n+" lesson note"+(n === 1 ? "" : "s")+" from these lessons" : "No lesson notes for these lessons yet")+"</span>"+
+    (n ? '<button class="btn" onclick="TN.stuOpen = true; TN.openInvReport(\''+s.id+"','"+inv.id+'\')">Preview &amp; add comments</button>' : "")+
+  "</div>";
+};
+TN.invRepToggle = function(on){
+  const s = ctxStudent(), inv = ctxInv(); if(!s || !inv) return;
+  s.tnInvReport = !!on; save();
+  invCtx.tnRepPdf = null;
+  if(on) TN.buildInvRep();
+};
+TN.buildInvRep = async function(){
+  const c = invCtx, s = ctxStudent(), inv = ctxInv(); if(!s || !inv) return;
+  c.tnRepPdf = null;
+  try{
+    const r = TN.invRep(s, inv); if(!r) return;
+    const pdf = await pdfFromCanvases(await reportPages(r));
+    if(invCtx === c) c.tnRepPdf = pdf, c.tnRepName = TN.repFile(r);
+  }catch(e){ console.error(e); }
+};
+TN.saveInvReportPdf = async function(){
+  const s = ctxStudent(), inv = ctxInv(); if(!s || !inv) return;
+  if(needsReadyFile() && !invCtx.tnRepPdf){ toast("Still preparing the report — tap again in a moment"); return; }
+  try{
+    const r = TN.invRep(s, inv), pdf = invCtx.tnRepPdf || await pdfFromCanvases(await reportPages(r));
+    const res = await saveFile(TN.repFile(r), pdf);
+    if(res === "saved") toast("Progress report saved as PDF"); else if(res === "failed") toast("Couldn't save the PDF on this device");
+  }catch(e){ toast("Couldn't make the PDF"); }
+};
+{
+  const baseOpenInvoice = openInvoice;
+  openInvoice = function(id){
+    baseOpenInvoice(id);
+    const s = ctxStudent(), inv = ctxInv(), box = document.querySelector("#modalRoot .sendTo");
+    if(!s || !inv || !box) return;
+    box.insertAdjacentHTML("afterend", TN.invRepRow(s, inv));
+    if(TN.invRepOn(s, inv)) TN.buildInvRep();
+  };
+  const baseEmailText = emailText;
+  emailText = function(s, inv){
+    const t = baseEmailText(s, inv);
+    if(TN.invRepOn(s, inv)){
+      const i = t.body.indexOf("\n\n", t.body.indexOf("Please find attached"));
+      if(i > 0) t.body = t.body.slice(0, i) + "\n\nI've also attached a progress report covering these lessons." + t.body.slice(i);
+    }
+    return t;
+  };
+  const baseShareInvoice = shareInvoice;
+  shareInvoice = async function(){
+    const s = ctxStudent(), inv = ctxInv(); if(!s || !inv) return;
+    if(!TN.invRepOn(s, inv)) return baseShareInvoice();
+    if(!invCtx.pdf){ toast("Still preparing the invoice — tap Email again in a moment"); return; }
+    if(!invCtx.tnRepPdf){ toast("Still preparing the progress report — tap Email again in a moment"); return; }
+    const { subject, body } = emailText(s, inv);
+    const files = [new File([invCtx.pdf], pdfName(invFileName(s, inv)), { type: "application/pdf" }),
+                   new File([invCtx.tnRepPdf], invCtx.tnRepName, { type: "application/pdf" })];
+    if(navigator.canShare && !navigator.canShare({ files })){ toast("This device can't attach two files — use Save as PDF for the report"); return; }
+    const sharing = navigator.share({ files, title: subject, text: body });
+    const to = billEmail(s);
+    if(to) try{ if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(to).catch(() => {}); }catch(e){}
+    try{ await sharing; }
+    catch(err){ if(err && err.name === "AbortError") return; toast("Couldn't open share — use Save as PDF instead"); }
+  };
+  const baseEmailInvoice = emailInvoice;
+  emailInvoice = function(){
+    baseEmailInvoice();
+    const s = ctxStudent(), inv = ctxInv();
+    const first = document.querySelector("#mailRoot .mailopt.rec");
+    if(first && TN.invRepOn(s, inv)) first.insertAdjacentHTML("afterend",
+      '<button class="mailopt rec" onclick="TN.saveInvReportPdf()"><span class="mailname">Save the progress report as PDF</span>'+
+      '<span class="mailsub">Attach it to the same email as the invoice</span></button>');
+  };
+}
+
+/* ── Notes tab on each student's page ──
+   Opened with a tap; it stays open, also when moving between students,
+   until Lessons is tapped. The top-bar Notes
+   button opens the shared area: search all notes, music library, import. */
+TN.stuOpen = false; TN.stuView = "notes";
+TN.holdAction = function(action){
+  if(action === "stunotes"){ TN.stuOpen = true; TN.stuView = "notes"; TN.rep = null; renderPage(); return; }
+  if(action.indexOf("invrep:") === 0){ const [, sid, iid] = action.split(":"); TN.stuOpen = true; TN.openInvReport(sid, iid); }
+};
+TN.stuLessons = function(){ TN.stuOpen = false; TN.rep = null; TN.editing = null; renderPage(); };
+TN.stuTabs = () => '<div class="tntabs tnstutabs">'+
+  '<button class="tntab'+(TN.stuOpen ? "" : " on")+'" onclick="TN.stuLessons()">Lessons</button>'+
+  '<button class="tntab'+(TN.stuOpen ? " on" : "")+'" onclick="TN.holdAction(\'stunotes\')">'+TN.icon.note+" Notes</button></div>";
+/* draws the student page: Lessons as before, or the Notes tab */
+TN.stuPage = function(){
+  const s = getSel(), el = document.getElementById("page"); if(!s || !el) return;
+  tnMigrate(s);
+  const head = el.querySelector(".loghead"); if(!head) return;
+  head.insertAdjacentHTML("afterend", TN.stuTabs());
+  if(!TN.stuOpen) return;
+  const tabs = head.nextElementSibling;
+  while(tabs.nextSibling) tabs.nextSibling.remove();
+  const wrap = document.createElement("div");
+  wrap.innerHTML = (TN.stuView === "report" && TN.rep && TN.rep.sid === s.id) ? TN.reportHtml() : TN.studentHtml(s);
+  el.appendChild(wrap);
+  if(TN.stuView === "report") TN.prepReport();
+};
+TN.goStudent = function(sid){
+  TN.stuOpen = true; TN.stuView = "notes"; TN.rep = null; TN.editing = null;
+  select(sid); window.scrollTo(0, 0);
+};
+
+/* ── the shared area from the top bar: search, music library, import ── */
+TN.open = function(){ if(TN.on){ TN.close(); return; } TN.on = true; TN.view = "search"; TN.pid = null; render(); window.scrollTo(0, 0); };
+TN.go = function(view){
+  TN.view = view; TN.editPiece = false; TN.pid = null; TN.fromSid = null; TN.dropDrafts();
+  renderPage(); window.scrollTo(0, 0);
+};
+TN.bar = function(){
+  const tabs = [["search", "Search notes"], ["music", "Music library"], ["import", "Import notes"]];
+  return '<div class="tnbar"><div class="tntabs">'+
+    tabs.map(([k, l]) => '<button class="tntab'+(TN.view === k ? " on" : "")+'" onclick="TN.go(\''+k+'\')">'+l+"</button>").join("")+
+    '</div><button class="btn" onclick="TN.close()">Close</button></div>';
+};
+TN.render = function(){
+  const el = document.getElementById("page");
+  if(!["search", "music", "import"].includes(TN.view)) TN.view = "search";
+  let h = TN.bar();
+  if(TN.view === "music") h += (TN.pid && TN.piece(TN.pid)) ? TN.pieceHtml(TN.piece(TN.pid)) : TN.libraryHtml();
+  else if(TN.view === "import") h += TN.importHtml();
+  else h += TN.searchHtml();
+  el.innerHTML = h;
+  if(TN.view === "music") TN.loadThumbs();
+};
+TN.searchHtml = function(){
+  return '<div class="loghead"><div><div class="logname">Search notes</div><div class="logslot">Find a word in every student’s lesson notes, learning plans and pieces</div></div></div>'+
+    '<div style="margin-top:16px"><input class="inp" id="tnQ" type="search" placeholder="e.g. barre, Jingle Bells, metronome" value="'+esc(TN.q)+'" oninput="TN.search(this.value)"></div>'+
+    '<div id="tnList" style="margin-top:8px">'+TN.listHtml()+"</div>";
+};
+TN.search = function(v){ TN.q = v; const l = document.getElementById("tnList"); if(l) l.innerHTML = TN.listHtml(); };
+const tnBaseList = TN.listHtml;
+TN.listHtml = function(){
+  if(norm(TN.q).length < 2) return '<div class="tnempty" style="padding:10px 2px">Type at least two letters.</div>';
+  return tnBaseList();
+};
+TN.pick = sid => TN.goStudent(sid);
+TN.openNote = function(sid, nid){
+  TN.goStudent(sid);
+  const el = document.querySelector('[data-note="'+nid+'"]');
+  if(el){ el.scrollIntoView({ block: "center" }); el.style.background = "#fdf6e3"; setTimeout(() => { el.style.background = ""; }, 2200); }
+};
+TN.close = function(){
+  if(!TN.on) return;
+  TN.on = false; TN.imp = null; TN.pid = null; TN.q = "";
+  if(typeof closeMail === "function") closeMail();
+  TN.closeViewer(); render();
+};
+
+/* pieces open in the music library; Back returns to the student's Notes tab */
+TN.openPiece = function(pid, fromLibrary){
+  TN.fromSid = (!fromLibrary && !TN.on && TN.stuOpen) ? selectedId : (fromLibrary ? null : TN.fromSid);
+  TN.on = true; TN.view = "music"; TN.pid = pid; TN.editPiece = false; render(); window.scrollTo(0, 0);
+};
+TN.pieceBack = function(){
+  TN.dropDrafts();
+  const sid = TN.fromSid && students.some(x => x.id === TN.fromSid) ? TN.fromSid : null;
+  TN.pid = null; TN.fromSid = null; TN.editPiece = false;
+  if(sid){ TN.on = false; TN.goStudent(sid); } else { render(); window.scrollTo(0, 0); }
+};
+const tnBaseAddMusic = TN.addMusic;
+TN.addMusic = async function(list, forSid){ if(forSid) TN.on = true; await tnBaseAddMusic(list, forSid); TN.header(); };
+const tnBaseNewPiece = TN.newPiece;
+TN.newPiece = function(forSid){ TN.on = true; tnBaseNewPiece(forSid); TN.header(); };
+const tnBaseDelPiece = TN.delPiece;
+TN.delPiece = async function(){
+  const sid = TN.fromSid;
+  await tnBaseDelPiece();
+  if(sid && !TN.piece(TN.pid)){ TN.on = false; TN.goStudent(sid); }
+};
+TN.seeImported = function(){ const sid = TN.imp && TN.imp.result && TN.imp.result.sid; TN.imp = null; TN.on = false; if(sid) TN.goStudent(sid); else render(); };
+
+/* progress report inside the student's Notes tab */
+TN.openReport = function(){
+  const s = getSel(); if(!s) return;
+  TN.rep = TN.newRep(s); TN.rep.back = null;
+  TN.stuView = "report"; renderPage(); window.scrollTo(0, 0);
+};
+TN.repToNotes = function(){ if(TN.rep) TN.keepRep(TN.rep); TN.rep = null; TN.stuView = "notes"; renderPage(); };
+TN.openInvReport = function(sid, iid){
+  const s = students.find(x => x.id === sid); if(!s) return;
+  closeModal();
+  s.tnInvReport = true; save();
+  if(selectedId !== sid){ selectedId = sid; }
+  TN.on = false; TN.stuOpen = true;
+  TN.rep = TN.newRep(s, "inv:" + iid); TN.rep.back = iid;
+  TN.stuView = "report"; render(); window.scrollTo(0, 0);
+};
+TN.backToInvoice = function(){
+  const r = TN.rep; if(!r) return;
+  TN.keepRep(r);
+  const iid = r.back;
+  TN.rep = null; TN.stuView = "notes"; renderPage(); openInvoice(iid);
+};
+
+/* ── a foldable student list on phones (side by side on wider screens, as before) ── */
+TN.rosterOpen = null;   // null: open only while no student is chosen
+TN.rq = "";             // what's typed in the student search
+TN.isOpen = () => TN.rosterOpen === null ? !getSel() && !TN.on : TN.rosterOpen;
+TN.rosterFold = function(){
+  const el = document.getElementById("roster"); if(!el) return;
+  const s = getSel(), open = TN.isOpen();
+  el.classList.toggle("folded", !open);
+  el.insertAdjacentHTML("afterbegin",
+    '<div class="rfold">'+
+      '<button class="rfoldTog" onclick="TN.rosterTog()" aria-expanded="'+open+'"><span class="chev'+(open ? " open" : "")+'">›</span>'+
+        '<span class="rfoldT">Students <span class="gcount">'+students.length+"</span></span></button>"+
+      '<input class="rfoldS" id="rFind" type="search" autocomplete="off" enterkeyhint="go" aria-label="Find a student" value="'+esc(TN.rq)+'"'+
+        ' placeholder="'+esc(s ? s.name : "Find a student")+'" oninput="TN.find(this.value)" onkeydown="TN.findKey(event)">'+
+      '<button class="rfoldH" onclick="TN.rosterTog()">'+(open ? "Hide" : "Show")+"</button></div>");
+  // each row remembers its student, so typing can filter the list in place
+  el.querySelectorAll(".srow").forEach(b => {
+    const m = /select\('([^']+)'\)/.exec(b.getAttribute("onclick") || "");
+    const st = m && students.find(x => x.id === m[1]);
+    if(st){ b.dataset.sid = st.id; b.dataset.find = norm(st.name + " " + (st.parent || "")); }
+  });
+  if(TN.rq) TN.filterRows();
+};
+TN.filterRows = function(){
+  const q = norm(TN.rq), el = document.getElementById("roster"); if(!el) return 0;
+  let n = 0;
+  // match the start of any word in the student's or parent's name: "eli" finds Eliza, not Katelin
+  el.querySelectorAll(".srow").forEach(b => { const hit = !q || (" " + (b.dataset.find || "")).includes(" " + q); b.style.display = hit ? "" : "none"; if(hit) n++; });
+  let none = el.querySelector(".rnone");
+  if(q && !n){ if(!none) el.insertAdjacentHTML("beforeend", '<div class="empty rnone">No student matches “'+esc(TN.rq.trim())+'”.</div>'); else none.textContent = "No student matches “"+TN.rq.trim()+"”."; }
+  else if(none) none.remove();
+  return n;
+};
+TN.find = function(v){
+  TN.rq = v;
+  const el = document.getElementById("roster");
+  if(v.trim() && el && el.classList.contains("folded")){       // typing opens the list without redrawing (keeps the keyboard up)
+    TN.rosterOpen = true; el.classList.remove("folded");
+    const h = el.querySelector(".rfoldH"); if(h) h.textContent = "Hide";
+    const c = el.querySelector(".rfoldTog .chev"); if(c) c.classList.add("open");
+  }
+  TN.filterRows();
+};
+TN.findKey = function(e){
+  if(e.key === "Enter"){
+    const first = Array.from(document.querySelectorAll("#roster .srow")).find(b => b.style.display !== "none" && b.dataset.sid);
+    if(first && TN.rq.trim()){ e.preventDefault(); TN.rq = ""; e.target.blur(); select(first.dataset.sid); }
+  } else if(e.key === "Escape"){ TN.rq = ""; e.target.value = ""; TN.filterRows(); }
+};
+TN.rosterTog = function(){ TN.rosterOpen = !TN.isOpen(); if(!TN.rosterOpen) TN.rq = ""; renderRoster(); };
+
+/* ── connecting the notes area to the rest of the app ──
+   The existing functions are wrapped, not changed, so check-in, invoices
+   and receipts work exactly as before when the notes area is closed. */
+{
+  const baseMigrate = migrate;
+  migrate = function(s){ return tnMigrate(baseMigrate(s)); };
+  const baseLoad = load;
+  load = function(){ baseLoad(); loadLibrary(); };
+  const baseRoster = renderRoster, basePage = renderPage, baseRender = render;
+  renderRoster = function(){
+    if(document.activeElement && document.activeElement.id === "rFind") return;   // typing a name: leave the list as it is
+    baseRoster(); TN.rosterFold();
+  };
+  renderPage = function(){
+    if(TN.on){ students.forEach(tnMigrate); return TN.render(); }
+    basePage(); TN.stuPage();
+  };
+  const baseSelect = select;
+  select = function(id){
+    TN.rosterOpen = false; TN.rq = "";           // the list folds away once a student is picked
+    if(document.activeElement && document.activeElement.id === "rFind") document.activeElement.blur();
+    if(TN.on){ TN.on = false; TN.imp = null; TN.pid = null; TN.q = ""; TN.closeViewer(); }
+    if(id !== selectedId){ TN.rep = null; TN.stuView = "notes"; TN.editing = null; }
+    baseSelect(id);
+  };
+  render = function(){ baseRender(); TN.header(); };
+  /* one backup file holds everything: students and their notes, settings, logos, music */
+  exportData = async function(){
+    toast("Preparing the backup…");
+    const music = {};
+    for(const p of library) for(const f of (p.files || [])){
+      const rec = await mdbGet("file:" + f.id);
+      if(!rec) continue;
+      const url = await blobToDataURL(new Blob([rec.buf], { type: rec.type || f.type }));
+      music[f.id] = { name: rec.name || f.name, type: rec.type || f.type, b64: url.slice(url.indexOf(",") + 1) };
+      const t = await mdbGet("thumb:" + f.id); if(t) music[f.id].thumb = t;
+    }
+    const payload = { app: "lesson-tracker", version: 3, exported: new Date().toISOString(), students, logo: logoData, mark: markData, settings, library, music };
+    const blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
+    const r = await saveFile("lesson-backup-" + todayISO() + ".json", blob);
+    if(r === "saved"){
+      try{ localStorage.setItem(LASTBACKUP, new Date().toISOString()); }catch(e){}
+      refreshBackupLabel(); toast("Backup saved");
+    } else if(r === "failed") toast("Couldn't save the backup on this device");
+  };
+  const basePreview = previewBackup;
+  previewBackup = function(text){
+    basePreview(text);
+    const d = pendingRestore, box = document.querySelector("#rsPreview .rsOk .rsWarn");
+    if(!d || !box) return;
+    const notes = (d.students || []).reduce((t, s) => t + ((s.notes || []).length), 0);
+    const pieces = Array.isArray(d.library) ? d.library.length : 0, files = d.music ? Object.keys(d.music).length : 0;
+    if(notes || pieces) box.insertAdjacentHTML("beforebegin", "<div>Includes "+notes+" lesson note"+(notes === 1 ? "" : "s")+
+      (pieces ? " and "+pieces+" piece"+(pieces === 1 ? "" : "s")+" of music ("+files+" file"+(files === 1 ? "" : "s")+")" : "")+"</div>");
+  };
+  const baseRestore = doRestore;
+  doRestore = async function(){
+    const d = pendingRestore; if(!d) return;
+    baseRestore();
+    if(Array.isArray(d.library)){
+      library = d.library; saveLibrary();
+      const music = d.music || {};
+      for(const id of Object.keys(music)){
+        const m = music[id];
+        try{
+          const bin = atob(m.b64), u = new Uint8Array(bin.length);
+          for(let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+          await mdbSet("file:" + id, { name: m.name, type: m.type, buf: u.buffer });
+          if(m.thumb) await mdbSet("thumb:" + id, m.thumb);
+        }catch(e){ console.error(e); }
+      }
+      TN.urls = {}; TN.thumbTried.clear(); mdbTidy();
+    }
+    render();
+  };
+}
+TN.header = function(){
+  const box = document.querySelector("header .hbtns"); if(!box) return;
+  let b = document.getElementById("tnBtn");
+  if(!b){ box.insertAdjacentHTML("afterbegin", '<span id="tnBtn"></span>'); b = document.getElementById("tnBtn"); }
+  b.outerHTML = TN.on
+    ? '<button class="btn tnOn" id="tnBtn" onclick="TN.close()">Close notes</button>'
+    : '<button class="btn" id="tnBtn" onclick="TN.open()">'+TN.icon.note+" Notes</button>";
+  const [, rest] = studioParts();
+  document.getElementById("brandSub").textContent = (rest ? rest + " · " : "") + (TN.on ? "notes" : "lesson check-in");
+};
 
 /* ────────── boot ────────── */
 // reminders for unrecorded lesson days start from the first day this version is used
