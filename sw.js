@@ -1,7 +1,8 @@
 /* Lesson tracker — offline support.
    Network first: when online you always get the latest upload; offline, the last copy is used. */
-const CACHE = "lessons-v1";
-const FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
+const CACHE = "lessons-v2";
+const FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png",
+  "vendor/pdf.min.js", "vendor/pdf.worker.min.js", "vendor/xlsx.full.min.js"];   // PDF and Excel tools for the teacher area
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
