@@ -579,6 +579,29 @@
   .tnBulk .btn.primary.dangerFill{background:#a2463c;border-color:#a2463c;color:#fff}
   .toast.undo{display:flex;align-items:center;gap:14px;white-space:nowrap}
   .tnUndo{background:none;border:none;color:var(--cream);font:inherit;font-weight:700;text-decoration:underline;padding:0}
+  .tnWkNav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+  .tnWkNav .btn{min-width:44px;font-size:18px;line-height:1;padding:8px 12px}
+  .tnWkIn{width:auto;min-width:0;flex:0 1 160px;padding:8px 10px}
+  .tnWkTo{color:var(--faint);font-size:14px}
+  .tnWkArr:disabled{opacity:.4}
+  @media(max-width:760px){
+    .tnWkNav{flex-wrap:wrap;gap:6px}
+    .tnWkIn{flex:1 1 0;padding:8px 6px;font-size:14px}
+    .tnWkNav .btn.tnWkArr{min-width:38px;padding:8px 9px}
+    .tnWkNav .link{flex-basis:100%;text-align:left}
+  }
+  .tnWkSpan{font-weight:600;color:var(--navy);font-size:14px}
+  .tnWkSum{font-size:14px;font-weight:600;color:var(--navy);margin:10px 2px 4px}
+  .tnWkS{font-weight:700;color:var(--navy);font-size:15px;margin:12px 2px 6px}
+  .tnWk{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:6px}
+  .tnWk input{width:22px;height:22px;margin:0;flex-shrink:0;accent-color:var(--navy)}
+  .tnWkB{flex:1;min-width:0}
+  .tnWkT{font-size:14.5px;line-height:1.45;color:var(--ink,#22324a);white-space:pre-wrap}
+  .tnWkL{font-size:12.5px;color:var(--faint);margin-top:3px;text-align:left}
+  .tnWkD{font-size:12px;color:#5d7f5a;margin-left:8px}
+  .tnWk.done .tnWkT{text-decoration:line-through;color:var(--faint)}
+  .tnWk.done{opacity:.75}
+  .tnWkN{display:inline-block;min-width:18px;padding:1px 6px;margin-left:4px;border-radius:999px;background:#c9a24a;color:#fff;font-size:11.5px;line-height:16px;text-align:center}
 </style>
 </head>
 <body>
@@ -3188,7 +3211,7 @@ TN.studentHtml = function(s){
       return '<div class="tnlast"><div class="tndate">'+fmtDate(x.date)+(x.pid && TN.piece(x.pid) ? '<span class="tnptag">'+esc(TN.piece(x.pid).title)+"</span>" : "")+"</div>"+
         (p.learned ? '<div class="tntext">'+esc(p.learned)+"</div>" : "")+
         (p.workOn ? '<div class="tnwork"><b>To work on:</b> '+esc(p.workOn)+"</div>" : "")+
-        (p.priv ? '<div class="tnpriv">Private: '+esc(p.priv)+"</div>" : "")+"</div>";
+        (p.priv ? '<div class="tnpriv">Private: '+esc(p.priv)+(x.privDone ? ' <span class="tnWkD" style="font-style:normal">✓ done</span>' : "")+"</div>" : "")+"</div>";
     }).join("") : '<div class="tnempty">No lesson notes yet.</div>')+
     "</div></section>";
 
@@ -3240,7 +3263,7 @@ TN.noteItem = function(s, x){
       (x.sent ? '<span class="tnsent">'+I.checkSm+" sent "+fmtDate(x.sent.slice(0, 10))+"</span>" : "")+"</div>"+
     (p.learned ? '<div class="tntext">'+esc(p.learned)+"</div>" : "")+
     (p.workOn ? '<div class="tnwork"><b>To work on:</b> '+esc(p.workOn)+"</div>" : "")+
-    (p.priv ? '<div class="tnpriv">Private: '+esc(p.priv)+"</div>" : "")+
+    (p.priv ? '<div class="tnpriv">Private: '+esc(p.priv)+(x.privDone ? ' <span class="tnWkD" style="font-style:normal">✓ done</span>' : "")+"</div>" : "")+
     '<div class="tnacts"><button class="link" onclick="TN.openSummary(\''+s.id+'\',\''+x.id+'\')">Lesson summary</button>'+
       '<button class="link" onclick="TN.editNote(\''+x.id+'\')">Edit</button>'+
       '<button class="link" style="color:#a04a4a" onclick="TN.delNote(\''+x.id+'\')">Delete</button></div></div>';
@@ -4213,8 +4236,8 @@ function tnTidy(lines, dropBilling, counter){
     const out = []; let cur = null;
     for(const t of gr){
       if(isHead(t)){ cur = { head: t.replace(/\s*[:;]\s*$/, ""), items: [] }; out.push(cur); }
-      else if(cur) cur.items.push(item(t));
-      else out.push({ line: t });
+      else if(cur && !PRIV_RE.test(t)) cur.items.push(item(t));
+      else { if(PRIV_RE.test(t)) cur = null; out.push({ line: t }); }
     }
     return out.map(x => x.line !== undefined ? x.line : !x.items.length ? x.head + ":" : x.head + ": " + x.items.join(x.items.some(i => i.includes(",")) ? "; " : ", ")).join("\n");
   }).filter(Boolean).join("\n");
@@ -4351,7 +4374,7 @@ TN.importHtml = function(){
   const imp = TN.imp;
   const head = '<div class="loghead"><div><div class="logname">Import notes</div><div class="logslot">Bring in earlier lesson notes from Excel. Files are read on this device only.</div></div></div><div style="margin-top:16px">';
   if(!imp) return head+'<div class="panel">'+TN.steps(0)+
-    '<div style="font-size:14.5px;line-height:1.55;margin-bottom:12px">Choose one or more Excel files. Every tab is checked: dates across the top with each lesson’s notes underneath, a tab per student, or one list for everyone. Lines about invoices and billing are left out.</div>'+
+    '<div style="font-size:14.5px;line-height:1.55;margin-bottom:12px">Choose one or more Excel files. Every tab is checked: dates across the top with each lesson’s notes underneath, a tab per student, or one list for everyone. Lines about invoices and billing are left out. Lines starting with “Private:”, “Note to self:” or “Reminder:” become private notes, which are never sent to parents.</div>'+
     '<button class="btn primary" onclick="TN.pickExcel()">Choose Excel files</button>'+
     (TN.undo ? '<div class="tnok" style="margin-top:14px">Last import: '+esc(TN.undo.label)+'. <button class="link" onclick="TN.undoImport()">Undo it</button></div>' : "")+
     "</div></div>";
@@ -4497,7 +4520,8 @@ TN.doImport = function(){
     return made[t];
   };
   const now = Date.now();
-  p.dated.forEach(d => { const s = resolve(d.target); s.notes.push({ id: uid(), date: d.date, text: d.text, src: "import", created: now }); });
+  p.dated.forEach(d => { const s = resolve(d.target), sp = TN.splitPrivate(d.text); if(!sp.text && !sp.private) return;
+    const n = { id: uid(), date: d.date, text: sp.text, src: "import", created: now }; if(sp.private) n.private = sp.private; s.notes.push(n); });
   p.undated.forEach(u => { const s = resolve(u.target); s.earlier = (s.earlier ? s.earlier + "\n\n" : "") + u.text; });
   imp.names.forEach(n => {   // remember spreadsheet names like "Tom" so the next import matches by itself
     const s = students.find(x => x.id === n.target);
@@ -5049,6 +5073,107 @@ removeStudent = async function(){
   if(!(await askConfirm("Delete "+s.name+"? You can restore them from Recently deleted, at the bottom of the student list, for "+TRASH_DAYS+" days.", "Delete student", true))) return;
   TN.binStudents([s.id]);
 };
+
+/* ── This week: every private note (her reminders to herself) in one place, ticked off when done ── */
+TN.wkFrom = null; TN.wkTo = null;   // null = this week (Monday to Sunday)
+TN.weekStart = function(off){
+  const d = new Date(); d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + 7 * (off || 0));   // back to Monday
+  return isoLocal(d);
+};
+TN.wkRange = () => TN.wkFrom ? [TN.wkFrom, TN.wkTo] : [TN.weekStart(0), addDays(TN.weekStart(0), 6)];
+TN.privAll = () => {
+  const out = [];
+  students.forEach(s => (s.notes || []).forEach(n => { if(n.date && String(n.private || "").trim()) out.push({ s, n }); }));
+  return out.sort((a, b) => a.n.date.localeCompare(b.n.date) || a.s.name.localeCompare(b.s.name));
+};
+TN.weekOpen = () => { const a = TN.weekStart(0); return TN.privAll().filter(x => !x.n.privDone && x.n.date < addDays(a, 7)).length; };
+TN.weekHtml = function(){
+  const [a, b] = TN.wkRange(), today = todayISO(), all = TN.privAll();
+  const thisWk = a === TN.weekStart(0) && b === addDays(a, 6), lastWk = a === TN.weekStart(-1) && b === addDays(a, 6);
+  const hasToday = a <= today && today <= b;
+  const inRange = all.filter(x => x.n.date >= a && x.n.date <= b);
+  const carried = hasToday ? all.filter(x => x.n.date < a && !x.n.privDone) : [];
+  const doneEarlier = all.filter(x => x.n.date < a && x.n.privDone && x.n.privDone >= a && x.n.privDone <= b);
+  const left = inRange.filter(x => !x.n.privDone).length + carried.length;
+  const doneN = inRange.filter(x => x.n.privDone).length + doneEarlier.length;
+  const item = x => '<div class="tnWk'+(x.n.privDone ? " done" : "")+'">'+
+    '<input type="checkbox"'+(x.n.privDone ? " checked" : "")+' onchange="TN.privTick(\''+x.s.id+'\',\''+x.n.id+'\',this.checked)" aria-label="Done">'+
+    '<div class="tnWkB"><div class="tnWkT">'+esc(String(x.n.private).trim())+"</div>"+
+    '<button class="link tnWkL" onclick="TN.openNote(\''+x.s.id+'\',\''+x.n.id+'\')">Lesson on '+fmtDate(x.n.date)+" ›</button>"+
+    (x.n.privDone ? '<span class="tnWkD">done '+fmtDate(x.n.privDone)+"</span>" : "")+"</div></div>";
+  const group = list => {
+    const by = {}; list.forEach(x => (by[x.s.id] = by[x.s.id] || []).push(x));
+    return Object.values(by).sort((p, q) => p[0].s.name.localeCompare(q[0].s.name))
+      .map(g => '<div class="tnWkS">'+esc(g[0].s.name)+"</div>"+g.map(item).join("")).join("");
+  };
+  const title = thisWk ? "This week" : lastWk ? "Last week" : "Private notes";
+  let h = '<div class="loghead"><div><div class="logname">'+title+"</div>"+
+      '<div class="logslot">Your private notes from every student. Tick them off when they’re done.</div></div></div>'+
+    '<div class="tnWkNav">'+
+      '<button class="btn tnWkArr" onclick="TN.wkGo(-7)" aria-label="A week earlier">‹</button>'+
+      '<input class="inp tnWkIn" type="date" value="'+a+'" onchange="TN.wkSet(\'from\',this.value)" aria-label="From">'+
+      '<span class="tnWkTo">to</span>'+
+      '<input class="inp tnWkIn" type="date" value="'+b+'" onchange="TN.wkSet(\'to\',this.value)" aria-label="To">'+
+      '<button class="btn tnWkArr" onclick="TN.wkGo(7)" aria-label="A week later"'+(b >= addDays(TN.weekStart(0), 6) ? " disabled" : "")+">›</button>"+
+      (thisWk ? "" : '<button class="link" onclick="TN.wkGo(0)">Back to this week</button>')+"</div>";
+  if(!inRange.length && !carried.length && !doneEarlier.length)
+    return h + '<div class="empty" style="padding:18px 2px">No private notes '+(thisWk ? "this week yet" : "in these dates")+'. Write them in the “Private note” box when you add a lesson note.</div>';
+  const sum = [hasToday ? (left ? left + " still to do" : "All done") : "", doneN ? doneN + " done" : ""].filter(Boolean).join(" · ");
+  if(sum) h += '<div class="tnWkSum">'+sum+"</div>";
+  if(carried.length) h += '<div class="tnhits">Still to do from earlier ('+carried.length+")</div>"+group(carried);
+  const label = thisWk ? "This week" : lastWk ? "Last week" : fmtDate(a) + " – " + fmtDate(b);
+  const todo = inRange.filter(x => !x.n.privDone), done = doneEarlier.concat(inRange.filter(x => x.n.privDone));
+  if(todo.length) h += '<div class="tnhits">'+label+" ("+todo.length+")</div>"+group(todo);
+  if(done.length) h += '<div class="tnhits">Done ('+done.length+")</div>"+group(done);
+  return h;
+};
+TN.wkGo = function(d){
+  if(d === 0){ TN.wkFrom = TN.wkTo = null; }
+  else { const [a, b] = TN.wkRange(); TN.wkFrom = addDays(a, d); TN.wkTo = addDays(b, d); }
+  renderPage();
+};
+TN.wkSet = function(k, v){
+  if(!v) return;
+  let [a, b] = TN.wkRange();
+  if(k === "from") a = v; else b = v;
+  if(a > b){ const t = a; a = b; b = t; }
+  TN.wkFrom = a; TN.wkTo = b;
+  if(a === TN.weekStart(0) && b === addDays(a, 6)) TN.wkFrom = TN.wkTo = null;
+  renderPage();
+};
+TN.privTick = function(sid, nid, on){
+  const s = students.find(x => x.id === sid), n = s && (s.notes || []).find(x => x.id === nid); if(!n) return;
+  const was = n.privDone;
+  if(on) n.privDone = todayISO(); else delete n.privDone;
+  save(); renderPage();
+  if(on) TN.undoToast("Marked as done", () => { if(was) n.privDone = was; else delete n.privDone; save(); renderPage(); }, true);
+};
+
+/* Excel import: lines starting "Private:", "Note to self:" or "Reminder:" become the note's private part */
+const PRIV_RE = /^\s*(private( note)?|note to self|reminder)\s*[:;\-–]\s*/i;
+TN.splitPrivate = function(text){
+  const keep = [], priv = [];
+  String(text || "").split("\n").forEach(l => { const m = l.match(PRIV_RE); if(m){ const t = l.slice(m[0].length).trim(); if(t) priv.push(t); } else keep.push(l); });
+  return { text: keep.join("\n").trim(), private: priv.join("\n") };
+};
+
+/* the Notes area opens on This week */
+TN.open = function(){ if(TN.on){ TN.close(); return; } TN.on = true; TN.view = "week"; TN.wkFrom = TN.wkTo = null; TN.pid = null; render(); window.scrollTo(0, 0); };
+TN.bar = function(){
+  const k = TN.weekOpen();
+  const tabs = [["week", "This week" + (k ? ' <span class="tnWkN">' + k + "</span>" : "")], ["search", "Search notes"], ["music", "Music library"], ["import", "Import notes"]];
+  return '<div class="tnbar"><div class="tntabs">'+
+    tabs.map(([v, l]) => '<button class="tntab'+(TN.view === v ? " on" : "")+'" onclick="TN.go(\''+v+'\')">'+l+"</button>").join("")+
+    '</div><button class="btn" onclick="TN.close()">Close</button></div>';
+};
+{
+  const baseHub = TN.render;
+  TN.render = function(){
+    if(TN.view !== "week") return baseHub();
+    document.getElementById("page").innerHTML = TN.bar() + TN.weekHtml();
+  };
+}
 
 /* ── connecting the notes area to the rest of the app ──
    The existing functions are wrapped, not changed, so check-in, invoices
